@@ -435,6 +435,7 @@
 #view-review .card .acts{ display: flex; gap: 0.7rem; margin-top: 0.5rem; }
 #view-review .card .acts button{ font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.03em; color: var(--ink-light); text-transform: uppercase; }
 #view-review .card .acts button:hover{ color: var(--accent); }
+#view-review .card .edit-ta{ width: 100%; min-height: 4.5rem; box-sizing: border-box; font: inherit; font-size: 0.9rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line, #ccc); border-radius: 6px; resize: vertical; }
 #view-review .card .acts .del:hover{ color: var(--hl); }
 #view-review .replies{ margin-top: 0.55rem; border-top: 1px dashed var(--rule); padding-top: 0.45rem; display: grid; gap: 0.45rem; }
 #view-review .reply .body{ font-size: 0.76rem; }
@@ -1434,6 +1435,7 @@ const gapCache = new Map();     // 의견 id → 단락 사이 기하 정보
 let composerEl = null, composerFor = null;
 const cardEls = new Map();      // 제안 id → 카드 엘리먼트 (+ 서명)
 const replyDrafts = new Map();
+let editingId = null;
 let pendingSel = null;
 
 /* ═══ 좌측 리포트 목록 ═══ */
@@ -1493,8 +1495,9 @@ frame.addEventListener("load", () => {
   textIndex = buildIndex(idoc);
   fitFrame();
   new iwin.ResizeObserver(() => { fitFrame(); relayout(); }).observe(idoc.body);
-  idoc.addEventListener("selectionchange", onSelection);
-  idoc.addEventListener("mouseup", onSelection);
+  idoc.addEventListener("mousedown", () => { mouseDown = true; hideSelBtn(); });
+  idoc.addEventListener("selectionchange", onSelectionChange);
+  idoc.addEventListener("mouseup", () => { mouseDown = false; setTimeout(onSelection, 0); });
   idoc.addEventListener("touchend", () => setTimeout(onSelection, 50));
   idoc.addEventListener("click", onFrameClick, true);
   if (window.matchMedia("(hover: hover)").matches) {
@@ -1678,6 +1681,16 @@ $("btnDoc").addEventListener("click", () => { state.draft = { kind: "doc" }; hid
 
 /* ═══ 선택 → 제안 버튼 ═══ */
 function hideSelBtn() { selBtn.classList.remove("show"); pendingSel = null; }
+// 마우스로 드래그하는 중에 버튼이 뜨면 포인터가 버튼 위로 올라가 선택이 끊긴다 → 드래그가 끝난 뒤에만 표시.
+// (모바일 길게 눌러 선택은 mouseup이 없으므로 selectionchange를 잠시 기다렸다가 처리)
+let mouseDown = false, selTimer = null;
+function onSelectionChange() {
+  clearTimeout(selTimer);
+  const sel = iwin?.getSelection();
+  if (!sel || sel.isCollapsed) return hideSelBtn();
+  if (mouseDown) return;
+  selTimer = setTimeout(onSelection, 350);
+}
 function onSelection() {
   if (!idoc) return;
   const sel = iwin.getSelection();
@@ -1705,7 +1718,7 @@ selBtn.addEventListener("click", () => {
 const visible = () => state.all.filter((s) => s.report === state.cur && (state.showResolved || !s.resolved)).sort((a, b) => a.createdAt - b.createdAt);
 function clearCards() { rail.replaceChildren(); cardEls.clear(); }
 
-function sign(s) { return JSON.stringify([s.text, s.resolved, s.replies || [], state.active === s.id, topCache.get(s.id) === null ? 0 : 1]); }
+function sign(s) { return JSON.stringify([editingId === s.id, s.text, s.resolved, s.replies || [], state.active === s.id, topCache.get(s.id) === null ? 0 : 1]); }
 
 function anchorLabel(s, lost) {
   if (s.kind === "doc") return h("div", { class: "tag" }, "글 전체");
@@ -1722,8 +1735,19 @@ function buildCard(s) {
     onclick: (e) => { if (!e.target.closest("button,input,textarea,a")) setActive(s.id, false); } });
   if (lost) card.append(h("div", { class: "lost-note" }, "원문 위치를 찾지 못함 (본문이 수정됐을 수 있어요)"));
   card.append(anchorLabel(s, lost));
+  if (editingId === s.id) {
+    const ta = h("textarea", { maxlength: "2000", class: "edit-ta" }); ta.value = s.text;
+    const save = async () => {
+      const t = ta.value.trim(); if (!t) return ta.focus();
+      try { await store.patch(s.id, { text: t.slice(0, 2000), edited: Date.now() }); editingId = null; rebuild(); }
+      catch (err) { console.error(err); alert("수정하지 못했어요. firestore.rules에 text/edited 수정 허용이 필요할 수 있어요.\n\n" + (err?.code || err?.message || "")); }
+    };
+    card.append(ta, h("div", { class: "acts" }, h("button", { onclick: save }, "저장"), h("button", { onclick: () => { editingId = null; rebuild(); } }, "취소")));
+    setTimeout(() => ta.focus({ preventScroll: true }), 30);
+    return card;
+  }
   card.append(h("div", { class: "body" }, linkify(s.text)));
-  card.append(h("div", { class: "meta" }, h("b", {}, s.name), ago(s.createdAt), s.resolved ? "· 해결됨" : null));
+  card.append(h("div", { class: "meta" }, h("b", {}, s.name), ago(s.createdAt), s.edited ? "· 수정됨" : null, s.resolved ? "· 해결됨" : null));
   if (s.replies?.length) {
     card.append(h("div", { class: "replies" }, s.replies.map((r) =>
       h("div", { class: "reply" }, h("div", { class: "body" }, linkify(r.text)), h("div", { class: "meta" }, h("b", {}, r.name), ago(r.at))))));
@@ -1736,6 +1760,7 @@ function buildCard(s) {
   }
   card.append(h("div", { class: "acts" },
     h("button", { onclick: () => { if (!s.resolved && state.active === s.id) state.active = null; store.patch(s.id, { resolved: !s.resolved }); } }, s.resolved ? "다시 열기" : "해결됨"),
+    own ? h("button", { onclick: () => { editingId = s.id; rebuild(); } }, "수정") : null,
     own ? h("button", { class: "del", onclick: () => { if (confirm("이 의견을 삭제할까요?")) store.remove(s.id); } }, "삭제") : null));
   return card;
 }

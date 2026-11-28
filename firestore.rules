@@ -12,7 +12,8 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
         && (!('kind' in request.resource.data) || request.resource.data.kind in ['doc','gap'])
         && (!('bi' in request.resource.data) || request.resource.data.bi is int);
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolved','replies']);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolved','replies','text','edited'])
+        && request.resource.data.text is string && request.resource.data.text.size() <= 2000;
       allow delete: if true;
     }
   }
