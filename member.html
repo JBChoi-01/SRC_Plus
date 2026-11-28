@@ -397,6 +397,7 @@
 #view-review .badge{ font-family: var(--font-mono); font-size: 0.75rem; background: var(--ink-light); color: #fff; border-radius: 999px; padding: 0.05rem 0.42rem; flex: none; }
 #view-review .wk{ display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.4rem; border-radius: 4px; background: var(--hl); color: #fff;
     font-size: 0.7rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; vertical-align: 0.08em; white-space: nowrap; }
+#view-review .wk.past{ background: var(--ink-faint); }
 #view-review .stage{ position: relative; padding-top: 1rem; }
 #view-review .stage iframe{ display: block; width: 100%; height: 80vh; border: 0; background: var(--bg); }
 #view-review .loading{ position: absolute; inset: 3rem 0 auto; text-align: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-faint); letter-spacing: 0.03em; }
@@ -1440,10 +1441,16 @@ let pendingSel = null;
 const VISIBLE = REPORTS.filter((r) => r.published);
 // '이번주' 리뷰 대상 — 매주 이 목록의 href만 바꾸면 된다. (REPORTS는 build.py가 덮어쓰므로 여기서 관리)
 const THIS_WEEK = new Set([
+  "reports_insights_pf-regulation-shift.html",
+  "reports_issues_construction-costs-stay-high-despite-stable-materials.html",
+  "reports_sectors_micro-fulfillment-center_final.html",
+]);
+// 지난 회의에서 리뷰한 리포트 — 회색 버튼에 회의 날짜 표시
+const LAST_MEETING = { date: "11/23", hrefs: new Set([
   "reports_issues_asset-lite-revised.html",
   "reports_insights_private-credit.html",
   "reports_sectors_land-reclamation.html",
-]);
+]) };
 function openCount(href) { return state.all.filter((s) => s.report === href && !s.resolved).length; }
 function renderList() {
   const box = $("list"); box.replaceChildren(h("div", { class: "list-title" }, "Reports"));
@@ -1454,7 +1461,7 @@ function renderList() {
     for (const r of items) {
       const n = openCount(r.href);
       g.append(h("button", { class: "item" + (state.cur === r.href ? " active" : ""), onclick: () => { selectReport(r.href); closeDrawers(); } },
-        h("div", { class: "row" }, h("span", { class: "ttl" }, r.title || r.topic, THIS_WEEK.has(r.href) ? h("span", { class: "wk" }, "이번주") : null), n ? h("span", { class: "badge" }, n) : null),
+        h("div", { class: "row" }, h("span", { class: "ttl" }, r.title || r.topic, THIS_WEEK.has(r.href) ? h("span", { class: "wk" }, "이번주") : LAST_MEETING.hrefs.has(r.href) ? h("span", { class: "wk past" }, LAST_MEETING.date) : null), n ? h("span", { class: "badge" }, n) : null),
         h("small", {}, r.date + " · " + r.author)));
     }
     box.append(g);
