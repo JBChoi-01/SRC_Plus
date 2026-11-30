@@ -1732,7 +1732,7 @@ function buildCard(s) {
   const lost = topCache.get(s.id) === null;
   const own = s.cid === CID;
   const card = h("div", { class: "card" + (s.resolved ? " done" : "") + (state.active === s.id ? " active" : ""), "data-id": s.id,
-    onclick: (e) => { if (!e.target.closest("button,input,textarea,a")) setActive(s.id, false); } });
+    onclick: (e) => { if (e.target.closest("button,input,textarea,a")) return; if (!getSelection().isCollapsed) return; /* 텍스트 드래그 선택 중이면 카드를 다시 그리지 않는다 */ setActive(s.id, false); } });
   if (lost) card.append(h("div", { class: "lost-note" }, "원문 위치를 찾지 못함 (본문이 수정됐을 수 있어요)"));
   card.append(anchorLabel(s, lost));
   if (editingId === s.id) {
