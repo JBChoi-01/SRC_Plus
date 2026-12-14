@@ -1441,16 +1441,19 @@ let pendingSel = null;
 const VISIBLE = REPORTS.filter((r) => r.published);
 // '이번주' 리뷰 대상 — 매주 이 목록의 href만 바꾸면 된다. (REPORTS는 build.py가 덮어쓰므로 여기서 관리)
 const THIS_WEEK = new Set([
-  "reports_insights_pf-regulation-shift.html",
-  "reports_issues_construction-costs-stay-high-despite-stable-materials.html",
-  "reports_sectors_micro-fulfillment-center_final.html",
+  "reports_insights_industrial-complex-datacenter.html",
+  "reports_insights_kb-balhae.html",
+  "reports_sectors_retail-developer.html",
 ]);
-// 지난 회의에서 리뷰한 리포트 — 회색 버튼에 회의 날짜 표시
-const LAST_MEETING = { date: "11/23", hrefs: new Set([
-  "reports_issues_asset-lite-revised.html",
-  "reports_insights_private-credit.html",
-  "reports_sectors_land-reclamation.html",
-]) };
+// 지난 회의에서 리뷰한 리포트 — 회색 버튼에 회의 날짜 표시 (href → 날짜)
+const PAST_MEETINGS = new Map([
+  ["reports_issues_asset-lite-revised.html", "11/23"],
+  ["reports_insights_private-credit.html", "11/23"],
+  ["reports_sectors_land-reclamation.html", "11/23"],
+  ["reports_insights_pf-regulation-shift.html", "11/30"],
+  ["reports_issues_construction-costs-stay-high-despite-stable-materials.html", "11/30"],
+  ["reports_sectors_micro-fulfillment-center_final.html", "11/30"],
+]);
 function openCount(href) { return state.all.filter((s) => s.report === href && !s.resolved).length; }
 function renderList() {
   const box = $("list"); box.replaceChildren(h("div", { class: "list-title" }, "Reports"));
@@ -1461,7 +1464,7 @@ function renderList() {
     for (const r of items) {
       const n = openCount(r.href);
       g.append(h("button", { class: "item" + (state.cur === r.href ? " active" : ""), onclick: () => { selectReport(r.href); closeDrawers(); } },
-        h("div", { class: "row" }, h("span", { class: "ttl" }, r.title || r.topic, THIS_WEEK.has(r.href) ? h("span", { class: "wk" }, "이번주") : LAST_MEETING.hrefs.has(r.href) ? h("span", { class: "wk past" }, LAST_MEETING.date) : null), n ? h("span", { class: "badge" }, n) : null),
+        h("div", { class: "row" }, h("span", { class: "ttl" }, r.title || r.topic, THIS_WEEK.has(r.href) ? h("span", { class: "wk" }, "이번주") : PAST_MEETINGS.has(r.href) ? h("span", { class: "wk past" }, PAST_MEETINGS.get(r.href)) : null), n ? h("span", { class: "badge" }, n) : null),
         h("small", {}, r.date + " · " + r.author)));
     }
     box.append(g);
