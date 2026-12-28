@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "GPU를 사는 돈은 어디서 올까",
+  "cat": "insights",
+  "date": "261224",
+  "author": "yhlee",
+  "published": true,
+  "topic": "GPU 파이낸싱의 개념과 유형"
+}
+</script>
+
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GPU를 사는 돈은 어디서 올까 | GPU 파이낸싱 1부</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets_report.css">
+
+<style>
+  .toc-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+  }
+  .toc a::before { content: none; }
+
+  .callout-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  /* 요약 불릿을 예전 요약 문단과 같은 크기·색으로 */
+  .prose .callout ul { margin: 0; }
+  .prose .callout li {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+    margin-bottom: 0.7rem;
+  }
+  .prose .callout li:last-child { margin-bottom: 0; }
+
+  .formula { background: #2c2e30; }
+  .formula .eq {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    line-height: 1.9;
+  }
+  .formula .eq b { color: var(--accent-bright); font-weight: 700; }
+  .formula .eq-note {
+    color: rgba(237, 237, 236, 0.75);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .mini-card {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.62);
+    padding: 1.15rem 1.2rem;
+  }
+  .mini-card .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .mini-card strong { display: block; margin-bottom: 0.35rem; }
+  .mini-card p { margin: 0; font-size: 0.92rem; }
+
+  /* 표 */
+  .prose .table-wrap table { font-variant-numeric: tabular-nums; }
+  .prose .table-wrap td.num,
+  .prose .table-wrap th.num { text-align: right; white-space: nowrap; }
+  .prose .table-wrap table.matrix td,
+  .prose .table-wrap table.matrix th { vertical-align: top; line-height: 1.65; }
+  .prose .table-wrap table.matrix td:first-child { background: rgba(0, 0, 0, 0.025); white-space: nowrap; }
+  .prose .table-wrap table.matrix td.cell-muted { color: var(--ink-light); }
+  .prose .table-wrap table.matrix .cell-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.84rem;
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+  .prose .table-caption {
+    margin: 0.7rem 0 0;
+    font-size: 0.78rem;
+    color: rgba(0, 0, 0, 0.58);
+    line-height: 1.7;
+  }
+
+  /* 그림 */
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+  }
+  .chart text { font-family: var(--font-sans); }
+  .chart .c-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .chart .c-sub { font-size: 11px; fill: var(--ink-light); }
+  .chart .c-lab { font-size: 12px; fill: var(--ink); }
+  .chart .c-pay { font-size: 12px; font-weight: 700; fill: #3d63a8; }
+  .chart .c-svc { font-size: 12px; fill: #3d63a8; }
+  .chart .c-val { font-family: var(--font-mono); font-size: 12px; font-weight: 500; fill: var(--ink); }
+  .chart .n1 { font-size: 14px; font-weight: 700; fill: #18191a; }
+  .chart .n2 { font-size: 11px; fill: #3a3c3f; }
+  .chart .d1 { font-size: 14px; font-weight: 700; fill: #ffffff; }
+  .chart .d2 { font-size: 11px; fill: #d8d9d8; }
+  .prose figure.fig figcaption { display: block; line-height: 1.7; }
+
+  /* 수식 박스 */
+  .fgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1.6rem 0 2rem;
+  }
+  .fbox {
+    background: #2c2e30;
+    color: #ededec;
+    padding: 1.15rem 1.25rem 1.05rem;
+    border-left: 3px solid var(--accent-bright);
+    display: flex;
+    flex-direction: column;
+  }
+  .fbox .f-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .fbox .f-name { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+  .fbox .f-name small {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: rgba(237, 237, 236, 0.6);
+    margin-left: 0.35rem;
+  }
+  .fbox .f-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--accent-bright); }
+  .fbox .frac { display: flex; align-items: center; gap: 0.9rem; margin: 1rem 0 0.85rem; }
+  .fbox .fr {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .fbox .fr .n { padding: 0 0.2rem 0.4rem; border-bottom: 1.5px solid rgba(237, 237, 236, 0.85); }
+  .fbox .fr .d { padding: 0.4rem 0.2rem 0; }
+  .fbox .cmp { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; color: var(--accent-bright); white-space: nowrap; }
+  .prose .fbox .f-note {
+    margin: auto 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: rgba(237, 237, 236, 0.72);
+  }
+
+  /* 참고문헌 */
+  .prose .ref-lead { font-size: 0.82rem; color: rgba(0, 0, 0, 0.62); line-height: 1.7; }
+  .refs {
+    padding: 0;
+    margin: 1.2rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .refs .ref-item {
+    display: grid;
+    grid-template-columns: 2.4rem 5.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: rgba(0, 0, 0, 0.78);
+    margin: 0;
+    scroll-margin-top: 70px;
+  }
+  .refs .ref-item:target { background: var(--accent-soft); }
+  .refs .rn { font-family: var(--font-mono); color: var(--accent); }
+  .refs .rt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.02em;
+    padding-top: 0.1rem;
+  }
+  .refs .rx em { font-style: normal; font-weight: 400; color: rgba(0, 0, 0, 0.9); }
+  .refs .rx a { display: block; color: rgba(0, 0, 0, 0.5); word-break: break-all; font-size: 0.74rem; }
+
+  /* 연재 이동 줄, 본문 출처 번호 (3부작에서 새로 쓰는 요소) */
+  .series-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    padding: 0.75rem 0;
+    margin: 0 0 2rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .series-strip .series-kicker { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--ink-faint); }
+  .series-strip a { color: var(--ink-light); text-decoration: none; }
+  .series-strip a:hover { color: var(--accent); }
+  .series-strip a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  sup.cite { font-family: var(--font-mono); font-size: 0.62em; line-height: 0; margin-left: 0.12em; white-space: nowrap; }
+  sup.cite a { color: var(--accent); text-decoration: none; }
+  sup.cite a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .mini-grid { grid-template-columns: 1fr; }
+    .prose .table-wrap table.matrix td:first-child { white-space: normal; }
+    .refs .ref-item { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    .refs .rt { grid-column: 2; padding-top: 0; }
+    .refs .rx { grid-column: 2; }
+    .prose figure.fig.chart { overflow-x: auto; }
+    .chart svg { min-width: 600px; }
+  }
+  @media print {
+    .series-strip { display: none; }
+    .ref-item, .chart, .formula, .callout, .mini-grid, .fgrid { break-inside: avoid; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+
+    <a class="brand" href="index.html">
+      <span class="brand-arrow">←</span>
+      <span>
+        <span class="brand-mark">RE &amp; Infra</span>
+        Report Archive
+      </span>
+    </a>
+
+    <div class="crumb">
+      <span class="dot"></span>
+      <span>Insights</span>
+      <span class="crumb-hide">— 개념·유형 해설</span>
+    </div>
+
+  </div>
+
+  <div class="progress"></div>
+</header>
+
+
+<article class="article">
+
+<header class="article-head">
+
+  <div class="a-eyebrow">
+    <span>Insights</span>
+    <span class="idx">GPU Financing · 01 / 03</span>
+    <span class="bar"></span>
+  </div>
+
+  <p class="a-topic">
+</p> <h1 class="a-title"></h1>
+
+  <p class="a-standfirst">
+    장비값은 한꺼번에 나가고 사용료는 몇 년에 걸쳐 들어온다. 그 사이를 메우는 돈은 GPU를 보고 모일까, GPU를 쓰겠다는 약속을 보고 모일까.
+  </p>
+
+  <div class="a-meta">
+    <span>2026 · 12</span>
+  </div>
+
+</header>
+
+
+<div class="prose">
+
+<nav class="series-strip" aria-label="GPU 파이낸싱 연재 목록">
+  <span class="series-kicker">SERIES</span>
+  <a aria-current="page" href="reports_insights_gpu-financing_1.html">1부 · 개념과 유형</a>
+  <a href="reports_insights_gpu-financing_2.html">2부 · 코어위브 DDTL</a>
+  <a href="reports_insights_gpu-financing_3.html">3부 · 국내 사례와 위험</a>
+</nav>
+
+<p class="lead">
+2026년 6월, 데이터센터 사업자 아이렌(IREN)은 마이크로소프트에 공급할 GPU 설비 58억 1,000만 달러어치의 구매 자금을 마련했다. 고객인 마이크로소프트가 19억 4,000만 달러를 먼저 냈고, 36억 5,000만 달러는 대출과 사채로 빌렸다.&#8288;<sup class="cite"><a href="#ref-1" title="IREN Limited (2026.06.01). &quot;IREN Closes $3.65bn Investment-Grade GPU Financing.&quot;">[1]</a></sup>
+</p>
+
+<p>
+남의 돈으로 장비를 산 셈이다. 그렇다면 돈을 빌려준 쪽은 무엇을 믿었을까. 담보로 잡은 GPU일까, 그 GPU를 쓰겠다고 서명한 마이크로소프트일까. GPU 파이낸싱을 이해하는 일은 이 질문에서 시작한다.
+</p>
+
+<div class="callout">
+  <div class="callout-label">핵심 요약</div>
+  <ul>
+    <li>GPU 파이낸싱은 GPU와 부속 장비를 살 돈을, 그 장비와 장비가 벌어들일 현금을 근거로 마련하는 금융입니다. 장비값은 먼저 나가고 사용료는 몇 년에 걸쳐 들어오는 시차를 메우려는 구조입니다.</li>
+    <li>한 거래에는 장비 공급사, 자산 보유자, 운영사, 고객, 대주, 신용보강 제공자에 더해 전력·상면을 맡는 인프라 제공자까지 일곱 역할이 놓입니다. 한 회사가 여러 역할을 겸하기도 하며, 전력이 끊기면 금융 구조도 함께 멈춥니다.</li>
+    <li>거래는 ‘신용의 중심’과 ‘소유·운영 주체’라는 두 축으로 나누고, 장비 공급사의 직접 지원이나 보증은 그 위에 얹히는 별도의 장치로 떼어 봐야 겹치지 않습니다. 현실의 대형 거래는 이 축들을 겹쳐 씁니다.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <div class="toc-label">목차</div>
+  <ol>
+    <li><a href="#sec-background">클라우드 회사가 남의 GPU를 빌리기 시작했다</a></li>
+    <li><a href="#sec-gap">장비값은 먼저 나가고 사용료는 나중에 들어온다</a></li>
+    <li><a href="#sec-definition">GPU 파이낸싱은 하나의 상품이 아니다</a></li>
+    <li><a href="#sec-players">한 거래에 일곱 역할이 들어간다</a></li>
+    <li><a href="#sec-types">두 가지 축으로 나누고, 공급사의 지원은 따로 떼어 본다</a></li>
+    <li><a href="#sec-mix">실제 거래는 한 칸에만 머물지 않는다</a></li>
+    <li><a href="#sec-glossary">핵심 용어</a></li>
+    <li><a href="#sec-sources">참고문헌</a></li>
+  </ol>
+</nav>
+
+
+<h2 id="sec-background">클라우드 회사가 남의 GPU를 빌리기 시작했다</h2>
+
+<p>
+생성형 AI를 학습시키고 이용자의 질문에 답을 내놓는 계산은 GPU가 맡는다. 이 계산을 서비스로 파는 클라우드 매출은 빠르게 불어났다. 구글 클라우드는 전년 대비 103%, 마이크로소프트 애저는 48%, 아마존 AWS는 39% 증가했다. 구글·아마존은 2026년 3분기, 마이크로소프트는 자체 회계연도 기준 FY2027 1분기 수치다.&#8288;<sup class="cite"><a href="#ref-2" title="Alphabet Inc. (2026.10.28). &quot;Alphabet Announces Third Quarter 2026 Results.&quot; Form 8-K, Exhibit 99.1.">[2]</a></sup>&#8288;<sup class="cite"><a href="#ref-3" title="Microsoft Corp. (2026.10.28). FY2027 1분기 실적 발표. Azure 매출 증가율과 상업용 잔여이행의무.">[3]</a></sup>&#8288;<sup class="cite"><a href="#ref-4" title="Amazon.com, Inc. (2026.10). Form 10-Q (2026.09.30 종료 분기). AWS 매출과 장기 계약의 미인식 약정액.">[4]</a></sup>
+</p>
+
+<p>
+앞으로 제공하기로 계약해 둔 물량은 더 크다. 2026년 9월 말 기준 구글 클라우드의 계약 잔고는 5,608억 달러, 마이크로소프트의 상업용 잔여이행의무는 6,770억 달러다. 서비스를 제공해야 매출이 되는 금액이지 확정된 현금은 아니다. 다만 이 물량을 제때 이행하려면 연산 설비를 어딘가에서 구해 와야 한다.&#8288;<sup class="cite"><a href="#ref-5" title="Alphabet Inc. (2026.10). Form 10-Q (2026.09.30 종료 분기). Revenue Backlog와 집계 기준 변경.">[5]</a></sup>&#8288;<sup class="cite"><a href="#ref-3" title="Microsoft Corp. (2026.10.28). FY2027 1분기 실적 발표. Azure 매출 증가율과 상업용 잔여이행의무.">[3]</a></sup>
+</p>
+
+<p>
+구글·마이크로소프트·아마존처럼 대규모 데이터센터를 직접 운영하는 기업을 하이퍼스케일러라고 부른다. 자금이 넉넉한 이들도 자체 설비만으로는 수요를 따라가지 못해 외부 용량을 함께 빌려 쓴다. 2025년 10월 보도 기준으로 마이크로소프트가 코어위브·네비우스·엔스케일·람다 등과 맺은 용량 계약은 약 330억 달러였다.&#8288;<sup class="cite"><a href="#ref-6" title="Data Center Dynamics (2025.10). 마이크로소프트가 네오클라우드와 맺은 330억 달러 규모 용량 계약(Bloomberg 인용).">[6]</a></sup>
+</p>
+
+<h3>직접 짓지 않고 빌리는 세 가지 이유</h3>
+
+<div class="mini-grid">
+  <div class="mini-card">
+    <div class="kicker">01 · 속도</div>
+    <strong>기다리는 시간을 줄인다</strong>
+    <p>데이터센터를 새로 지으려면 부지와 전력, 공사 기간이 필요하다. 이미 갖춘 곳의 용량을 빌리면 더 빨리 쓸 수 있다.</p>
+  </div>
+  <div class="mini-card">
+    <div class="kicker">02 · 자산 부담</div>
+    <strong>목돈 대신 사용료를 낸다</strong>
+    <p>장비를 사서 보유하는 부담은 빌려주는 쪽이 진다. 쓰는 쪽은 몇 년에 걸쳐 사용료를 나눠 낸다.</p>
+  </div>
+  <div class="mini-card">
+    <div class="kicker">03 · 세대교체</div>
+    <strong>낡아지는 위험을 나눈다</strong>
+    <p>빌리는 쪽은 낡는 위험을 덜어 내고, 빌려주는 쪽은 놀리는 위험을 덜어 낸다. 수요가 줄어도 약정한 돈은 남는다.</p>
+  </div>
+</div>
+
+<p>
+빌려 쓴다고 위험이 사라지지는 않는다. 장비를 가진 쪽과 쓰는 쪽이 서로 다른 위험을 나눠 질 뿐이다. 눈여겨볼 것은 이 지점이다. 쓰는 쪽이 몇 년 치 사용료를 약속하면, 빌려주는 쪽은 그 약속을 들고 은행을 찾아갈 수 있다.
+</p>
+
+
+<h2 id="sec-gap">장비값은 먼저 나가고 사용료는 나중에 들어온다</h2>
+
+<p>
+외부 용량을 공급하는 대표 주자는 네오클라우드다. AI 연산에 특화한 GPU 클라우드 사업자를 가리키며, 코어위브와 람다, 네비우스 등이 여기에 속한다. GPU를 대량으로 사서 데이터센터에 설치하고, 그 연산 용량을 여러 해짜리 계약으로 판다.
+</p>
+
+<p>
+사업의 시간표는 단순하다. 장비 대금은 설치를 전후해 한꺼번에 나가고, 사용료는 계약 기간에 걸쳐 조금씩 들어온다. 문제는 시간이다. GPU는 건물보다 훨씬 빨리 낡는다.
+</p>
+
+<p>
+이 시차를 자기 돈으로 메우기는 벅차고, 회사의 신용으로 빌리기도 만만치 않다. 코어위브의 S&amp;P 신용등급은 투자등급의 맨 아래보다 네 단계 낮은 B+다. 2026년 12월 초 이 회사가 담보 없이 발행한 채권 하나는 연 14.8% 안팎의 수익률에 거래됐다.&#8288;<sup class="cite"><a href="#ref-7" title="PitchBook (2026.12.07). &quot;Choosing equity over more debt, CoreWeave raises $3B to continue buildout.&quot; S&amp;P 신용등급과 무담보 채권 수익률.">[7]</a></sup>
+</p>
+
+<p>
+그 회사에 돈을 낼 고객은 사정이 다르다. 메타는 2025년 9월 최대 약 142억 달러, 2026년 3월 약 210억 달러 규모의 주문서를 코어위브와 맺었다. 빌리는 회사의 신용은 낮다. 그 회사에 사용료를 낼 고객의 신용은 높다.&#8288;<sup class="cite"><a href="#ref-8" title="CoreWeave, Inc. (2025.09.30). Form 8-K. Meta Platforms 주문서(2025.09.25 체결, 최대 약 142억 달러).">[8]</a></sup>&#8288;<sup class="cite"><a href="#ref-9" title="CoreWeave, Inc. (2026.04). Form 8-K (Item 8.01). Meta Platforms 주문서(2026.03.31 체결, 약 210억 달러).">[9]</a></sup>
+</p>
+
+<p>
+그렇다면 회사 전체를 보고 빌려주는 대신, GPU와 그 GPU를 쓰기로 한 계약만 따로 떼어 그 신용으로 빌려주면 어떨까. GPU 파이낸싱은 이 간극에서 자리를 잡았다.
+</p>
+
+
+<h2 id="sec-definition">GPU 파이낸싱은 하나의 상품이 아니다</h2>
+
+<p>
+GPU 파이낸싱은 GPU와 서버, 네트워크 같은 부속 장비를 사는 돈을 그 장비와 장비가 벌어들일 현금을 근거로 마련하는 금융을 두루 가리킨다. ‘칩 담보대출’이라는 별명이 붙었지만 대출만 있는 것은 아니다. 사채도 있고 리스도 있다. 세 가지 질문을 던지면 거래의 성격이 드러난다.
+</p>
+
+<ul>
+  <li><strong>무엇을 근거로 빌리는가.</strong> GPU를 되팔 값인지, 고객 계약에서 들어올 사용료인지, 장비 공급사의 지원인지를 묻는다.</li>
+  <li><strong>누가 빌리는가.</strong> 운영사가 직접 빌리는지, 운영사가 세운 법인이나 외부 투자자 쪽 법인이 빌리는지를 묻는다.</li>
+  <li><strong>어떤 방식으로 빌리는가.</strong> 한 번에 받는 대출, 나눠 꺼내 쓰는 대출, 사채, 리스 중 어느 수단인지를 묻는다.</li>
+</ul>
+
+<h3>기업금융, 부동산 금융과 어디가 다를까</h3>
+
+<figure class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>구분</th><th>기업금융</th><th>부동산·데이터센터 PF</th><th>GPU 파이낸싱</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>갚는 돈</td><td>회사 전체가 버는 돈</td><td>건물 임대료</td><td>GPU 사용료나 리스료</td></tr>
+      <tr><td>담보</td><td>없거나 회사 자산 전반</td><td>토지와 건물, 임대차계약</td><td>GPU와 서버, 고객에게서 돈을 받을 권리, 입금 계좌</td></tr>
+      <tr><td>담보의 수명</td><td>해당 없음</td><td>수십 년</td><td>회계상 5~6년&#8288;<sup class="cite"><a href="#ref-10" title="Amazon.com, Inc. (2026.02). Form 10-K (2025 회계연도). 일부 서버·네트워크 장비 내용연수 6년→5년 변경.">[10]</a></sup>&#8288;<sup class="cite"><a href="#ref-11" title="CoreWeave, Inc. (2026.02). Form 10-K (2025 회계연도). 기술 장비 내용연수 6년(2023년 5년에서 변경).">[11]</a></sup></td></tr>
+      <tr><td>먼저 보는 것</td><td>빌리는 회사의 신용</td><td>입지와 임차인</td><td>고객의 신용과 계약 기간, 장비가 낡는 속도</td></tr>
+    </tbody>
+  </table>
+  <p class="table-caption">일반적인 특징을 견준 표다. 같은 데이터센터 안에서도 건물은 PF로, 그 안의 GPU는 GPU 파이낸싱으로 조달할 수 있다.</p>
+</figure>
+
+<p>
+구조만 보면 임차인이 정해진 건물을 담보로 빌리는 부동산 금융과 닮았다. 갈리는 지점은 시간이다. 임차인이 나가도 땅과 건물은 남는다. GPU는 계약이 끝날 무렵 이미 여러 세대 뒤처져 있을 수 있다.
+</p>
+
+<h3>담보로서 GPU는 까다로운 자산이다</h3>
+
+<p>
+GPU가 얼마나 오래 제값을 하는지는 장비를 직접 굴리는 기업들도 다르게 본다. 아마존은 AI 기술의 발전 속도를 이유로 2025년부터 일부 서버와 네트워크 장비의 회계상 수명을 6년에서 5년으로 줄였다. 코어위브는 반대로 2023년에 5년에서 6년으로 늘렸다.&#8288;<sup class="cite"><a href="#ref-10" title="Amazon.com, Inc. (2026.02). Form 10-K (2025 회계연도). 일부 서버·네트워크 장비 내용연수 6년→5년 변경.">[10]</a></sup>&#8288;<sup class="cite"><a href="#ref-11" title="CoreWeave, Inc. (2026.02). Form 10-K (2025 회계연도). 기술 장비 내용연수 6년(2023년 5년에서 변경).">[11]</a></sup>
+</p>
+
+<p>
+대주에게 이 차이는 장부 위의 숫자로 끝나지 않는다. 빌린 쪽이 돈을 갚지 못해 GPU를 처분해야 할 때 얼마를 건질 수 있는지가 달라지기 때문이다. 그래서 대주는 GPU의 값에만 기대지 않는다. 값이 떨어지기 전에 원금을 돌려줄 현금이 들어오는지까지 함께 살핀다. 이 판단의 무게중심이 거래의 갈래를 정한다.
+</p>
+
+
+<h2 id="sec-players">한 거래에 일곱 역할이 들어간다</h2>
+
+<p>
+거래마다 이름은 달라도 맡는 일은 일곱 가지로 정리된다. 기업 이름이 아니라 기능으로 나눈 구분이다.
+</p>
+
+<figure class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>역할</th><th>하는 일</th><th>예</th><th>주로 지는 위험</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>장비 공급사</td><td>GPU와 서버를 판다. 대금을 나눠 받거나 수요를 보장하기도 한다</td><td>엔비디아, 서버 제조사</td><td>지원해 준 만큼의 손실</td></tr>
+      <tr><td>자산 보유자</td><td>GPU를 소유하고 돈을 빌린다. 대개 이 거래만을 위해 세운 법인이다</td><td>코어위브의 자회사, 투자 펀드</td><td>장비값 하락, 계약이 끝난 뒤의 공백</td></tr>
+      <tr><td>운영사</td><td>GPU를 설치해 돌리고 고객을 확보한다</td><td>코어위브, 람다</td><td>설치 지연, 운영 장애</td></tr>
+      <tr><td>고객(오프테이커)</td><td>연산 용량을 쓰고 사용료를 낸다</td><td>마이크로소프트, 메타</td><td>수요가 줄어도 남는 지급 의무</td></tr>
+      <tr><td>대주</td><td>대출이나 사채로 돈을 댄다</td><td>은행, 사모신용 운용사, 보험사</td><td>빌려준 돈을 돌려받지 못할 위험</td></tr>
+      <tr><td>신용보강 제공자</td><td>보증이나 매입 약속으로 상환 가능성을 높인다</td><td>모회사, 장비 공급사</td><td>약속을 실제로 이행해야 할 위험</td></tr>
+      <tr><td>인프라 제공자</td><td>GPU가 돌아갈 부지·전력·냉각 설비(상면)를 제공한다</td><td>자체 데이터센터, 외부 코로케이션 사업자</td><td>전력·공사 지연, 설비 장애, 계약 해지 위험</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>
+한 회사가 여러 자리에 앉기도 한다. 코어위브는 운영사이면서 GPU를 보유한 자회사의 모회사다. 엔비디아는 장비를 파는 공급사이면서, 코어위브가 팔지 못한 용량을 사 주기로 약속한 신용보강 제공자이기도 하다.&#8288;<sup class="cite"><a href="#ref-12" title="CoreWeave, Inc. (2025.09). Form 8-K. 엔비디아 주문서(초기 금액 63억 달러, 미판매 잔여 용량 매입 의무).">[12]</a></sup>
+</p>
+
+<p>
+눈여겨볼 것은 일곱 번째 역할이다. GPU는 창고에 쌓아 두면 돈을 벌지 못한다. 전력과 냉각이 들어오는 상면에 올라가야 비로소 현금흐름이 생긴다. 데이터센터를 직접 갖춘 사업자라면 인프라 제공자와 운영사를 함께 맡는다. 반대로 외부 상면을 빌려 쓴다면 계약 상대가 하나 더 늘어난다. 그 까닭에 대주는 상면·전력 계약의 기간과 해지 조건을 살피고, 문제가 생겼을 때 계약을 대신 이어받을 권한(개입권)까지 따져 본다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 444" role="img" aria-label="GPU 파이낸싱의 일반 구조. 운영사가 자산 보유 법인에 출자하고 대주가 대출한다. 법인은 장비 공급사에서 GPU를 사고 인프라 제공자에게서 전력과 상면을 확보해 고객에게 연산 용량을 제공한다. 고객이 낸 사용료로 대주에게 원리금을 갚고 남은 돈을 배당한다. 신용보강 제공자는 보증이나 매입 약속으로 상환 가능성을 보완한다.">
+<defs>
+  <marker id="p1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker>
+  <marker id="p1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker>
+  <marker id="p1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker>
+</defs>
+<text class="c-title" x="24" y="24">GPU 파이낸싱에 등장하는 일곱 역할</text>
+
+<polyline points="325,102 325,166" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#p1-ink)"/>
+<text class="c-lab" x="317" y="138" text-anchor="end">① 출자</text>
+<polyline points="395,168 395,104" fill="none" stroke="#8a8c8f" stroke-width="1.4" marker-end="url(#p1-gray)"/>
+<text class="c-lab" x="403" y="138" text-anchor="start">⑥ 남은 돈 배당</text>
+
+<polyline points="172,198 268,198" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#p1-ink)"/>
+<text class="c-lab" x="221" y="190" text-anchor="middle">① 대출금</text>
+<polyline points="270,232 174,232" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#p1-blue)"/>
+<text class="c-pay" x="221" y="250" text-anchor="middle">⑤ 원리금 상환</text>
+
+<polyline points="450,198 546,198" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#p1-blue)"/>
+<text class="c-svc" x="499" y="190" text-anchor="middle">③ 연산 용량</text>
+<polyline points="548,232 452,232" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#p1-blue)"/>
+<text class="c-pay" x="499" y="250" text-anchor="middle">④ 사용료</text>
+
+<polyline points="305,268 305,350" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#p1-ink)"/>
+<text class="c-lab" x="297" y="326" text-anchor="end">② 장비 대금</text>
+<polyline points="355,352 355,270" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#p1-blue)"/>
+<text class="c-svc" x="363" y="326" text-anchor="start">② GPU 납품</text>
+
+<polyline points="98,352 98,254" fill="none" stroke="#8a8c8f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#p1-gray)"/>
+<text class="c-lab" x="106" y="326" text-anchor="start">상환 가능성 보완</text>
+
+<polyline points="622,352 622,286 436,286 436,270" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#p1-blue)"/>
+<text class="c-svc" x="530" y="304" text-anchor="middle">전력·상면 제공</text>
+
+<rect x="270" y="46" width="180" height="56" fill="#c9eed3" stroke="#8fcca0"/>
+<text class="n1" x="360" y="69" text-anchor="middle">운영사 (스폰서)</text>
+<text class="n2" x="360" y="89" text-anchor="middle">설치·운영, 고객 확보</text>
+
+<rect x="270" y="168" width="180" height="100" fill="#3a3c3f" stroke="#18191a"/>
+<text class="d1" x="360" y="200" text-anchor="middle">자산 보유자 (SPV)</text>
+<text class="d2" x="360" y="220" text-anchor="middle">GPU·서버 소유</text>
+<text class="d2" x="360" y="238" text-anchor="middle">돈을 빌리는 차주</text>
+
+<rect x="24" y="176" width="148" height="76" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="98" y="208" text-anchor="middle">대주</text>
+<text class="n2" x="98" y="228" text-anchor="middle">은행·사모신용·보험</text>
+
+<rect x="548" y="176" width="148" height="76" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="622" y="208" text-anchor="middle">고객</text>
+<text class="n2" x="622" y="228" text-anchor="middle">오프테이커</text>
+
+<rect x="24" y="352" width="148" height="58" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="98" y="376" text-anchor="middle">신용보강 제공자</text>
+<text class="n2" x="98" y="396" text-anchor="middle">보증·매입 약속</text>
+
+<rect x="270" y="352" width="180" height="58" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="360" y="376" text-anchor="middle">장비 공급사</text>
+<text class="n2" x="360" y="396" text-anchor="middle">GPU·서버 판매</text>
+
+<rect x="548" y="352" width="148" height="58" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="622" y="376" text-anchor="middle">인프라 제공자</text>
+<text class="n2" x="622" y="396" text-anchor="middle">데이터센터·전력·냉각</text>
+
+<text class="c-sub" x="696" y="432" text-anchor="end">굵은 파란 글자는 빚을 갚을 돈이 움직이는 길이다.</text>
+</svg>
+<figcaption><b>Figure 1</b> 번호는 돈과 장비가 움직이는 순서다. 한 회사가 자산 보유자와 운영사, 인프라 제공자를 겸하는 거래도 있다. 인프라 제공자에 지급하는 임차료·전력비 흐름은 생략했다.</figcaption>
+</figure>
+
+<p>
+그림의 순서를 따라가면 한 가지가 눈에 띈다. 빌린 돈의 쓰임새와 빚을 갚을 돈, 담보가 모두 같은 GPU에 묶여 있다. 일이 잘 풀릴 때는 단단한 구조지만, 전력 공급이 늦어지거나 장비가 멈추면 셋이 함께 흔들린다.
+</p>
+
+<h3>왜 굳이 별도 법인을 세울까</h3>
+
+<p>
+그림 가운데의 자산 보유자는 대부분 특수목적법인(SPV)이다. 특정 GPU와 특정 고객 계약만 담으려고 세운 법인이다. 담긴 것이 정해져 있으니 대주가 살펴야 할 위험의 범위도 좁아진다.
+</p>
+
+<p>
+모회사가 파산하더라도 SPV의 자산이 모회사의 채권자에게 넘어가지 않도록 선을 긋는 효과도 노린다. 이를 파산격리라고 한다. 담보를 한데 모으는 구실도 한다. 대주가 SPV의 지분까지 담보로 잡아 두면, 문제가 생겼을 때 GPU를 한 대씩 압류하는 대신 장비와 계약, 계좌를 통째로 넘겨받을 수 있다. 건물 대신 건물을 가진 회사의 주식을 담보로 잡는 것과 같은 원리다.
+</p>
+
+<p>
+다만 이 선이 늘 지켜지는 것은 아니다. 고객 계약을 다른 회사에 넘길 수 없게 돼 있거나 모회사가 SPV의 빚을 보증했다면, 법인을 따로 세웠다는 사실만으로 위험이 분리되지는 않는다. 관건은 형식보다 계약의 이전 가능성과 보증의 범위다.
+</p>
+
+
+<h2 id="sec-types">두 가지 축으로 나누고, 공급사의 지원은 따로 떼어 본다</h2>
+
+<p>
+시장은 흔히 GPU 파이낸싱을 네 갈래로 묶어 부른다. 하지만 담보대출, 계약 현금흐름 기반, 리스, 벤더 금융을 한 줄에 세우면 기준이 섞인다. 앞의 둘은 ‘무엇을 믿고 빌려주는가’를 묻고, 리스는 ‘누가 장비를 보유하는가’를 묻기 때문이다. 벤더 금융은 아예 ‘누가 돈을 대거나 위험을 떠안는가’의 문제다.
+</p>
+
+<figure class="table-wrap">
+  <table class="matrix">
+    <thead>
+      <tr><th>신용의 중심 ＼ 소유·운영</th><th>운영사 보유형<span class="cell-sub">사업자·자회사 SPV</span></th><th>외부 보유형<span class="cell-sub">투자자·임대인 법인</span></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>자산 가치 중심</strong><span class="cell-sub">되팔 값·재임대 값</span></td>
+        <td><strong>GPU 담보대출</strong><span class="cell-sub">람다(2024년), 장비금융사의 GPU 대출·ABS</span></td>
+        <td class="cell-muted"><strong>장기 계약 없는 단기 대여</strong><span class="cell-sub">이론상 가능하나 감가상각 위험 탓에 대형 거래는 드묾</span></td>
+      </tr>
+      <tr>
+        <td><strong>계약 현금흐름 중심</strong><span class="cell-sub">장기 사용료·리스료</span></td>
+        <td><strong>계약 현금흐름 기반 금융</strong><span class="cell-sub">코어위브 DDTL, 아이렌, 람다(2026년)</span></td>
+        <td><strong>리스·GPUaaS 기반 금융</strong><span class="cell-sub">밸러–xAI, 스페이스X–아폴로, 네이버×브룩필드</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-caption">기본 거래의 두 축을 교차한 표다. 장비 공급사가 대금을 나눠 받거나 수요·잔존가치를 보장하는 벤더·공급망 금융은 이 칸들 위에 얹히는 별도의 조달·신용보강 축으로 다룬다.</p>
+</figure>
+
+<h3>자산 가치 중심 · 운영사 보유: GPU 담보대출</h3>
+
+<p>
+GPU를 담보로 잡고 그 값의 일부를 빌려주는 가장 기본적인 형태다. 자동차를 담보로 돈을 빌리는 것과 비슷하다. 특정 고객의 계약 한 건에 기대지 않으므로, 대주는 GPU를 되팔거나 다시 빌려줄 때 받을 값을 먼저 따진다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 204" role="img" aria-label="GPU 담보대출 구조. 대주가 GPU 사업자에게 대출하고, 사업자는 여러 고객에게 연산 용량을 팔아 받은 사용료로 원리금을 갚는다. 대주는 담보인 GPU의 값을 본다.">
+<defs><marker id="t1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker><marker id="t1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker><marker id="t1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker></defs>
+<text class="c-title" x="24" y="24">GPU 담보대출 (자산 가치 중심 · 운영사 보유)</text>
+<polyline points="170,91.0 273,91.0" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t1-ink)"/><text class="c-lab" x="222" y="83.0" text-anchor="middle">대출금</text><polyline points="275,125.0 172,125.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t1-blue)"/><text class="c-pay" x="222" y="143.0" text-anchor="middle">원리금 상환</text><polyline points="455,91.0 558,91.0" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#t1-blue)"/><text class="c-svc" x="507" y="83.0" text-anchor="middle">연산 용량</text><polyline points="560,125.0 457,125.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t1-blue)"/><text class="c-pay" x="507" y="143.0" text-anchor="middle">사용료</text><rect x="24" y="73.0" width="146" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="97" y="113" text-anchor="middle">대주</text><rect x="275" y="56" width="180" height="104" fill="#3a3c3f" stroke="#18191a"/><text class="d1" x="365" y="95" text-anchor="middle">GPU 사업자 (차주)</text><text class="d2" x="365" y="115" text-anchor="middle">GPU·서버 소유·운영</text><text class="d2" x="365" y="133" text-anchor="middle">담보: GPU·서버</text><rect x="560" y="73.0" width="136" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="628" y="104" text-anchor="middle">여러 고객</text><text class="n2" x="628" y="124" text-anchor="middle">단기·주문형 이용</text><text class="c-sub" x="24" y="190" text-anchor="start">대주가 보는 것: 가운데 상자의 GPU를 되팔 값</text>
+</svg>
+<figcaption><b>Figure 2</b> GPU 담보대출. 고객이 바뀌어도 담보인 GPU는 그대로 남는다는 전제에 기댄다.</figcaption>
+</figure>
+
+<p>
+람다는 2024년 GPU를 담보로 최대 5억 달러를 조달했다. 장기 계약을 맺지 않은 고객도 쓸 수 있는 주문형 클라우드를 늘리려는 돈이었다. 형식은 별도 법인을 거쳤지만, 특정 고객의 장기 계약을 근거로 세우지 않았다는 점에서 이 칸에 놓인다.&#8288;<sup class="cite"><a href="#ref-13" title="Lambda, Inc. (2024.04.02). 주문형 클라우드 확장을 위한 최대 5억 달러 GPU 담보 자금 조달 발표.">[13]</a></sup>
+</p>
+
+<p>
+이런 대출은 증권으로도 묶이기 시작했다. 2026년 하반기 장비금융사 윙스파이어와 스톤브라이어가 내놓은 자산유동화증권(ABS)에는 GPU 대출이 각각 약 20%와 15% 담겼다고 블룸버그는 전했다. 다만 이 모델이 잘 버티려면 중고 시장의 가격과 수요가 받쳐 줘야 한다. 세대교체가 빨라져 처분가치가 예상보다 가파르게 떨어지면 담보의 여력은 얇아진다.&#8288;<sup class="cite"><a href="#ref-14" title="Bloomberg (2026.10.06). &quot;GPU financing filters into ABS with Stonebriar, Wingspire deals.&quot; Equipment Finance News 게재.">[14]</a></sup>
+</p>
+
+<p>
+표를 다시 보면 오른쪽 위 칸이 비어 있다. 외부 투자자가 장기 계약 없이 GPU를 먼저 사서 단기·주문형으로 빌려주는 구조다. 이론상 가능하지만, 감가상각 속도가 빠른 자산에 큰돈을 빌려주는 대주가 장기 약정 없이 버티기는 어렵다. 대형 거래가 나머지 세 칸에 몰리는 까닭이 여기에 있다.
+</p>
+
+<h3>계약 현금흐름 중심 · 운영사 보유: 계약 현금흐름 기반 금융</h3>
+
+<p>
+운영사가 SPV를 세워 GPU와 고객 계약을 함께 담고, 계약에서 들어오는 사용료로 빚을 갚는다. 담보에는 GPU도 들어가지만 신용의 중심은 고객이다. 실제로 얼마나 썼는지와 관계없이 약정한 금액을 내기로 한 계약이라면 약속은 한층 단단해진다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 312" role="img" aria-label="계약 현금흐름 기반 금융 구조. 운영사가 SPV에 출자하고 대주단이 SPV에 대출한다. SPV는 한 고객에게 장기 계약으로 연산 용량을 제공하고 받은 사용료로 원리금을 갚는다. 대주는 고객의 신용과 계약 기간을 본다.">
+<defs><marker id="t2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker><marker id="t2-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker><marker id="t2-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker></defs>
+<text class="c-title" x="24" y="24">계약 현금흐름 기반 금융 (계약 중심 · 운영사 보유)</text>
+<polyline points="170,189.0 273,189.0" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t2-ink)"/><text class="c-lab" x="222" y="181.0" text-anchor="middle">대출금</text><polyline points="275,223.0 172,223.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t2-blue)"/><text class="c-pay" x="222" y="241.0" text-anchor="middle">원리금 상환</text><polyline points="455,189.0 558,189.0" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#t2-blue)"/><text class="c-svc" x="507" y="181.0" text-anchor="middle">연산 용량</text><polyline points="560,223.0 457,223.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t2-blue)"/><text class="c-pay" x="507" y="241.0" text-anchor="middle">약정한 사용료</text><rect x="24" y="171.0" width="146" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="97" y="211" text-anchor="middle">대주단</text><rect x="275" y="146" width="180" height="120" fill="#3a3c3f" stroke="#18191a"/><text class="d1" x="365" y="184" text-anchor="middle">SPV (차주)</text><text class="d2" x="365" y="204" text-anchor="middle">GPU·서버</text><text class="d2" x="365" y="222" text-anchor="middle">고객 계약상 권리</text><text class="d2" x="365" y="240" text-anchor="middle">사용료 입금 계좌</text><rect x="560" y="171.0" width="136" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="628" y="202" text-anchor="middle">고객</text><text class="n2" x="628" y="222" text-anchor="middle">장기 사용계약</text><rect x="275" y="42" width="180" height="54" fill="#c9eed3" stroke="#8fcca0"/><text class="n1" x="365" y="74" text-anchor="middle">운영사 (스폰서)</text><polyline points="340,96 340,144" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t2-ink)"/><text class="c-lab" x="332" y="125.0" text-anchor="end">출자·운영</text><polyline points="390,146 390,98" fill="none" stroke="#8a8c8f" stroke-width="1.4" marker-end="url(#t2-gray)"/><text class="c-lab" x="398" y="125.0" text-anchor="start">배당</text><text class="c-sub" x="24" y="298" text-anchor="start">대주가 보는 것: 오른쪽 고객이 약속한 사용료와 그 기간</text>
+</svg>
+<figcaption><b>Figure 3</b> 계약 현금흐름 기반 금융. SPV가 장비를 보유하고, 빚을 갚을 돈은 특정 고객의 장기 계약에서 나온다.</figcaption>
+</figure>
+
+<p>
+아이렌의 조달이 여기에 속한다. 마이크로소프트 계약을 바탕으로 사채 21억 달러와 대출 15억 5,000만 달러를 묶었고, 피치에서 A, DBRS에서 A(low) 등급을 받았다. 코어위브의 DDTL 시리즈도 같은 구조이며, 횟수와 규모가 커서 2부에서 따로 다룬다.&#8288;<sup class="cite"><a href="#ref-1" title="IREN Limited (2026.06.01). &quot;IREN Closes $3.65bn Investment-Grade GPU Financing.&quot;">[1]</a></sup>
+</p>
+
+<p>
+같은 회사라도 어느 칸을 택하느냐는 거래마다 달라진다. 람다는 2026년 8월 투자등급 고객과 맺은 계약을 SPV에 담아 9억 2,600만 달러를 빌렸다. 2년 전에는 GPU를 앞세웠고, 이번에는 고객 계약을 앞세웠다. 다만 장기 계약이 있다고 위험이 사라지지는 않는다. 설비 인도가 늦어지거나 가동 품질을 맞추지 못하면 지급 의무의 전제 자체가 흔들린다.&#8288;<sup class="cite"><a href="#ref-15" title="Lambda, Inc. (2026.08.27). 투자등급 고객 계약 기반 9억 2,600만 달러 선순위 담보 기간대출 체결 발표.">[15]</a></sup>
+</p>
+
+<h3>계약 현금흐름 중심 · 외부 보유: 리스·GPUaaS 기반 금융</h3>
+
+<p>
+앞선 구조와 대주가 믿는 신용의 원천은 같다. 장비를 쓰는 쪽의 장기 지급 약속이다. 다른 점은 GPU를 가진 주체다. 투자자가 세운 법인이 장비를 사서 보유하고, 실제로 쓰거나 운영할 회사에 빌려준다. 대가를 리스료로 받기도 하고 서비스 이용료로 받기도 하는데, 뒤의 방식을 GPUaaS(서비스형 GPU)라고 부른다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 296" role="img" aria-label="리스와 GPUaaS 기반 금융 구조. 투자자가 장비 보유 법인에 출자하고 대주가 대출한다. 법인은 GPU를 사서 사용자나 운영사에 빌려주고 받은 리스료나 이용료로 원리금을 갚는다.">
+<defs><marker id="t3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker><marker id="t3-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker><marker id="t3-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker></defs>
+<text class="c-title" x="24" y="24">리스·GPUaaS 기반 금융 (계약 중심 · 외부 보유)</text>
+<polyline points="170,181.0 273,181.0" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t3-ink)"/><text class="c-lab" x="222" y="173.0" text-anchor="middle">대출금</text><polyline points="275,215.0 172,215.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t3-blue)"/><text class="c-pay" x="222" y="233.0" text-anchor="middle">원리금 상환</text><polyline points="455,181.0 558,181.0" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#t3-blue)"/><text class="c-svc" x="507" y="173.0" text-anchor="middle">GPU 임대·제공</text><polyline points="560,215.0 457,215.0" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t3-blue)"/><text class="c-pay" x="507" y="233.0" text-anchor="middle">리스료·이용료</text><rect x="24" y="163.0" width="146" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="97" y="203" text-anchor="middle">대주</text><rect x="275" y="146" width="180" height="104" fill="#3a3c3f" stroke="#18191a"/><text class="d1" x="365" y="185" text-anchor="middle">장비 보유 법인 (차주)</text><text class="d2" x="365" y="205" text-anchor="middle">GPU 매입·소유</text><text class="d2" x="365" y="223" text-anchor="middle">직접 운영하지 않음</text><rect x="560" y="163.0" width="136" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="628" y="194" text-anchor="middle">사용자·운영사</text><text class="n2" x="628" y="214" text-anchor="middle">GPU 운영</text><rect x="275" y="42" width="180" height="54" fill="#c9eed3" stroke="#8fcca0"/><text class="n1" x="365" y="74" text-anchor="middle">투자자 (펀드)</text><polyline points="340,96 340,144" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t3-ink)"/><text class="c-lab" x="332" y="125.0" text-anchor="end">출자</text><polyline points="390,146 390,98" fill="none" stroke="#8a8c8f" stroke-width="1.4" marker-end="url(#t3-gray)"/><text class="c-lab" x="398" y="125.0" text-anchor="start">배당</text><text class="c-sub" x="24" y="282" text-anchor="start">대주가 보는 것: 빌려 쓰는 회사가 리스료·이용료를 낼 능력</text>
+</svg>
+<figcaption><b>Figure 4</b> 리스·GPUaaS 기반 금융. GPU를 가진 쪽과 돌리는 쪽이 처음부터 다르다.</figcaption>
+</figure>
+
+<p>
+2026년 1월 발표된 밸러와 xAI의 거래가 전형에 가깝다. 밸러가 운용하는 펀드가 54억 달러 규모의 컴퓨팅 설비를 사서 xAI 자회사에 리스하고, 아폴로가 35억 달러의 조달을 이끌었다. 유지비와 보험료, 세금은 빌려 쓰는 쪽이 부담하는 방식이다.&#8288;<sup class="cite"><a href="#ref-16" title="Apollo Global Management (2026.01.07). &quot;Apollo Backs $5.4 Billion Valor and xAI Data Center Compute Infrastructure Transaction with $3.5 Billion Capital Solution.&quot;">[16]</a></sup>
+</p>
+
+<p>
+다만 리스라는 이름 아래에도 경제적 실질은 갈린다. 스페이스X가 2026년 12월 아폴로 쪽 임대인과 맺은 계약은 임대인이 최대 약 513억 달러어치의 GPU를 사서 빌려주는 구조다. 스페이스X는 장비값의 15%를 먼저 내고 나머지를 약 5년에 걸쳐 치르며, 끝나면 아주 적은 돈으로 장비를 넘겨받을 수 있다. 법적 소유권은 임대인에게 있어 외부 보유형에 놓이지만, 조건을 뜯어보면 빌려 쓴다기보다 할부로 사는 쪽에 가깝다.&#8288;<sup class="cite"><a href="#ref-17" title="Space Exploration Technologies Corp. (2026.12.04). Form 8-K. 장비 리스 기본계약(2026.12.01 체결), 선납액과 매수선택권.">[17]</a></sup>
+</p>
+
+<h3>별도의 축 · 공급사의 참여: 벤더·공급망 금융</h3>
+
+<p>
+벤더·공급망 금융은 앞의 세 구조와 같은 줄에 서는 유형이 아니다. 장비를 파는 회사가 거래에 개입하는 방식을 가리키며, 성격이 전혀 다른 두 갈래가 들어 있다. 하나는 대금을 나눠 받아 공급사가 사실상 대주가 되는 <strong>직접 조달</strong>이다. 다른 하나는 팔리지 않은 용량을 사 주거나 장비 잔존가치를 보장해 제3자 대주의 위험을 덜어 주는 <strong>신용보강</strong>이다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 318" role="img" aria-label="벤더 공급망 금융 구조. 장비 공급사가 GPU 사업자에게 장비를 납품하고 대금을 나눠 받는다. 팔리지 않은 용량을 사 주거나 장비 잔존가치를 보장하는 약속으로 다른 대주의 위험을 덜어 주기도 한다.">
+<defs><marker id="t4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker><marker id="t4-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker><marker id="t4-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker></defs>
+<text class="c-title" x="24" y="24">벤더·공급망 금융 (공급사의 직접 지원과 신용보강)</text>
+<polyline points="170,91 273,91" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#t4-blue)"/><text class="c-svc" x="222" y="83" text-anchor="middle">GPU·서버 납품</text><polyline points="275,125 172,125" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t4-blue)"/><text class="c-pay" x="222" y="143" text-anchor="middle">대금 나눠 내기</text><polyline points="455,91 558,91" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#t4-blue)"/><text class="c-svc" x="507" y="83" text-anchor="middle">연산 용량</text><polyline points="560,125 457,125" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#t4-blue)"/><text class="c-pay" x="507" y="143" text-anchor="middle">사용료</text><polyline points="365,236 365,162" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#t4-ink)"/><text class="c-lab" x="373" y="204" text-anchor="start">다른 대출</text><polyline points="97,143 97,263 273,263" fill="none" stroke="#8a8c8f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#t4-gray)"/><text class="c-lab" x="105" y="222" text-anchor="start">팔리지 않은 용량 매입 약속</text><text class="c-lab" x="105" y="239" text-anchor="start">장비 잔존가치 보장</text><rect x="24" y="73" width="146" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="97" y="113" text-anchor="middle">장비 공급사</text><rect x="275" y="56" width="180" height="104" fill="#3a3c3f" stroke="#18191a"/><text class="d1" x="365" y="104" text-anchor="middle">GPU 사업자</text><text class="d2" x="365" y="124" text-anchor="middle">GPU·서버 소유·운영</text><rect x="560" y="73" width="136" height="70" fill="#ffffff" stroke="#18191a"/><text class="n1" x="628" y="113" text-anchor="middle">고객</text><rect x="275" y="238" width="180" height="50" fill="#ffffff" stroke="#18191a"/><text class="n1" x="365" y="268" text-anchor="middle">대주</text><text class="c-sub" x="696" y="306" text-anchor="end">점선은 돈이 오가지 않는 약속이다.</text>
+</svg>
+<figcaption><b>Figure 5</b> 벤더·공급망 금융. 실선은 공급사가 직접 대주 역할을 맡는 방식, 점선은 다른 대주의 위험을 덜어 주는 신용보강이다.</figcaption>
+</figure>
+
+<p>
+코어위브가 장비 제조사 등을 통해 조달한 금융의 잔액은 2026년 9월 말 74억 달러로, 2025년 말 38억 달러의 두 배에 가깝다. 엔비디아는 2025년 9월 초기 금액 63억 달러의 주문서를 맺고, 코어위브가 고객에게 팔지 못한 용량을 2032년 4월까지 사들이기로 했다.&#8288;<sup class="cite"><a href="#ref-18" title="CoreWeave, Inc. (2026.11). Form 10-Q (2026.09.30 종료 분기). 고객 집중, 리스, 차입금 주석.">[18]</a></sup>&#8288;<sup class="cite"><a href="#ref-12" title="CoreWeave, Inc. (2025.09). Form 8-K. 엔비디아 주문서(초기 금액 63억 달러, 미판매 잔여 용량 매입 의무).">[12]</a></sup>
+</p>
+
+<p>
+고객이 없을 때 공급사가 대신 고객이 되어 주는 약속이니 대주는 그만큼 마음을 놓는다. 다만 장비를 판 회사가 그 장비의 수요까지 떠받치면 위험이 한곳에 모인다. 판매와 보증의 경계가 흐려질 때 생기는 문제는 3부 끝에서 다시 다룬다.
+</p>
+
+
+<h2 id="sec-mix">실제 거래는 한 칸에만 머물지 않는다</h2>
+
+<p>
+현실의 거래는 대개 여러 장치를 겹쳐 쓴다.
+</p>
+
+<figure class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>거래</th><th>기본 구조 (신용 · 소유)</th><th>함께 얹은 장치</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>아이렌&#8288;<sup class="cite"><a href="#ref-1" title="IREN Limited (2026.06.01). &quot;IREN Closes $3.65bn Investment-Grade GPU Financing.&quot;">[1]</a></sup></td><td>계약 현금흐름 · 운영사 보유</td><td>GPU 담보, 고객 선급금</td></tr>
+      <tr><td>코어위브 DDTL&#8288;<sup class="cite"><a href="#ref-18" title="CoreWeave, Inc. (2026.11). Form 10-Q (2026.09.30 종료 분기). 고객 집중, 리스, 차입금 주석.">[18]</a></sup></td><td>계약 현금흐름 · 운영사 보유</td><td>GPU 담보, 거래에 따라 모회사 보증</td></tr>
+      <tr><td>밸러–xAI&#8288;<sup class="cite"><a href="#ref-16" title="Apollo Global Management (2026.01.07). &quot;Apollo Backs $5.4 Billion Valor and xAI Data Center Compute Infrastructure Transaction with $3.5 Billion Capital Solution.&quot;">[16]</a></sup></td><td>계약 현금흐름 · 외부 보유 (리스)</td><td>공급사 엔비디아의 펀드 출자</td></tr>
+      <tr><td>네이버 × 브룩필드&#8288;<sup class="cite"><a href="#ref-19" title="네이버 (2026.10.27). 「타인에 대한 채무보증 결정」(채무자 네이버클라우드, 채권자 Green Holding L.P. 및 Asset Co., 18조 7,400억 원).">[19]</a></sup>&#8288;<sup class="cite"><a href="#ref-20" title="한국경제 (2026.11.01). 「국민은행, 12조 GPU 파이낸싱 금융주선」.">[20]</a></sup></td><td>계약 현금흐름 · 외부 보유 (리스·GPUaaS)</td><td>모회사의 지급보증, 은행 공동대출</td></tr>
+      <tr><td>현대차그룹 새만금&#8288;<sup class="cite"><a href="#ref-21" title="금융위원회 (2026.11.30). 국민성장펀드 기금운용심의회(2026.11.26)의 새만금 GPU 도입 사업 의결.">[21]</a></sup>&#8288;<sup class="cite"><a href="#ref-22" title="이코노미사이언스 (2026.12.17). 산업은행의 현대차그룹 GPU 금융주선·금융약정 체결 발표 보도.">[22]</a></sup></td><td>계약 현금흐름 중심</td><td>고객이 속한 그룹의 출자, 정책자금</td></tr>
+    </tbody>
+  </table>
+  <p class="table-caption">개별 거래의 세부 소유·보유 구조는 공개된 공시와 보도 범위 내에서 구분했다.</p>
+</figure>
+
+<p>
+여러 장치를 겹쳐 쓰는 까닭은 장치마다 막아 주는 위험이 다르기 때문이다. GPU는 세대교체가 빨라 담보로 잡은 값이 흔들린다. 장기 계약이 이를 보완하지만, 설비 인도와 가동 품질을 지켜야 현금이 들어오고 고객의 신용이나 계약 종료 뒤의 잔여 원금도 변수로 남는다. 선급금과 보증, 공급사의 매입 약속은 그 빈틈을 나눠 메운다.
+</p>
+
+<div class="formula">
+  <div class="eq">대출의 신용 = <b>담보가치</b> + <b>계약 현금흐름</b> + <b>구조적 보강</b></div>
+  <div class="eq-note">GPU와 SPV 지분 / 고객의 신용과 계약 기간 / 보증, 공급사 지원, 대출 조건</div>
+</div>
+
+<p>
+처음의 질문으로 돌아가 보자. 아이렌에 돈을 빌려준 쪽은 GPU와 마이크로소프트 계약에서 나올 현금을 함께 잡았다. 둘 중 하나만 믿은 것이 아니다. 다만 같은 GPU를 이름 없는 신생 기업이 쓰기로 했다면 같은 등급과 금액이 나왔을까. 답은 조건부다. GPU를 사는 돈은 GPU를 보고 모인다. 하지만 얼마를, 어떤 금리로 빌릴지는 대개 GPU 바깥에서 정해진다.&#8288;<sup class="cite"><a href="#ref-1" title="IREN Limited (2026.06.01). &quot;IREN Closes $3.65bn Investment-Grade GPU Financing.&quot;">[1]</a></sup>
+</p>
+
+<p>
+그렇다면 대주는 고객의 약속이 깨지지 않도록 계약서에 무엇을 적어 둘까. 2부에서는 코어위브가 3년 동안 맺은 대출을 따라가며 그 조건이 어떻게 촘촘해졌고, 금리는 왜 거래마다 달랐는지 살핀다.
+</p>
+
+
+<h2 id="sec-glossary">핵심 용어</h2>
+
+<h3>하이퍼스케일러 · 네오클라우드</h3>
+
+<p>
+하이퍼스케일러는 대규모 데이터센터와 클라우드를 직접 운영하는 대형 기술기업이다. 네오클라우드는 AI 연산에 특화한 GPU 클라우드 사업자다.
+</p>
+
+<h3>오프테이커 · take-or-pay</h3>
+
+<p>
+오프테이커는 사업이 만들어 내는 재화나 서비스를 장기 계약으로 사 주는 상대방이다. take-or-pay는 실제 사용량과 관계없이 최소한의 금액을 내기로 하는 계약이다. 공급자가 약속한 날짜와 품질을 지키는 것을 전제로 하므로 무조건적인 지급보장은 아니다.
+</p>
+
+<h3>SPV(특수목적법인) · 파산격리</h3>
+
+<p>
+SPV는 특정 사업이나 자산만 담으려고 세운 법인이다. 파산격리는 모회사가 파산해도 SPV의 자산이 영향을 받지 않도록 법률과 운영 구조로 선을 긋는 설계다.
+</p>
+
+<h3>코로케이션(상면·전력 임차) · 개입권</h3>
+
+<p>
+코로케이션은 다른 사업자의 데이터센터 안에 서버를 놓을 공간(상면)과 전력, 냉각 설비를 빌려 쓰는 방식이다. 개입권은 운영사가 의무를 지키지 못할 때 대주가 상면·전력 계약을 대신 이어받아 설비 가동을 유지할 수 있는 권리다.
+</p>
+
+<h3>GPUaaS(서비스형 GPU)</h3>
+
+<p>
+GPU를 사지 않고 이용료를 내며 연산 용량을 서비스로 쓰는 방식이다.
+</p>
+
+<h3>신용보강</h3>
+
+<p>
+보증이나 매입 약속, 담보 추가처럼 빚을 돌려받을 가능성을 높이는 장치를 두루 가리킨다.
+</p>
+
+<h3>사모신용</h3>
+
+<p>
+은행 예금이 아니라 연기금·보험사 등에서 모은 돈으로 운용사가 기업이나 사업에 직접 빌려주는 금융이다.
+</p>
+
+<h3>DDTL(지연인출 기간대출)</h3>
+
+<p>
+한도를 먼저 정하고 정해진 기간 안에 나눠 꺼내 쓰는 대출이다. 돈을 꺼내는 방식을 뜻한다.
+</p>
+
+<h3>ABS(자산유동화증권)</h3>
+
+<p>
+대출이나 리스채권을 한데 묶어, 거기서 들어오는 현금을 바탕으로 발행하는 증권이다.
+</p>
+
+<h3>계약 잔고 · 잔여이행의무</h3>
+
+<p>
+이미 계약했지만 아직 매출로 잡지 않은 금액이다. 서비스를 제공해야 매출과 현금이 된다.
+</p>
+
+
+<h2 id="sec-sources">참고문헌</h2>
+
+<p class="ref-lead">2026년 12월 24일 기준으로 확인한 공개 자료입니다. 거래 조건과 수치는 각 문서의 기준 시점을 따랐으며, 개별 계약의 비공개 세부 조항은 확인 가능한 범위 밖으로 두었습니다.</p>
+
+<div class="refs">
+<div class="ref-item" id="ref-1"><span class="rn">[1]</span><span class="rt">보도자료</span><span class="rx">IREN Limited (2026.06.01). <em>"IREN Closes $3.65bn Investment-Grade GPU Financing."</em>
+    <a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-closes-365bn-investment-grade-gpu-financing" target="_blank" rel="noopener">https://iren.gcs-web.com/news-releases/news-release-details/iren-closes-365bn-investment-grade-gpu-financing</a></span></div>
+<div class="ref-item" id="ref-2"><span class="rn">[2]</span><span class="rt">실적 발표</span><span class="rx">Alphabet Inc. (2026.10.28). <em>"Alphabet Announces Third Quarter 2026 Results."</em> Form 8-K, Exhibit 99.1.
+    <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm</a></span></div>
+<div class="ref-item" id="ref-3"><span class="rn">[3]</span><span class="rt">실적 발표</span><span class="rx">Microsoft Corp. (2026.10.28). FY2027 1분기 실적 발표. Azure 매출 증가율과 상업용 잔여이행의무.
+    <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast" target="_blank" rel="noopener">https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast</a></span></div>
+<div class="ref-item" id="ref-4"><span class="rn">[4]</span><span class="rt">SEC 공시</span><span class="rx">Amazon.com, Inc. (2026.10). Form 10-Q (2026.09.30 종료 분기). AWS 매출과 장기 계약의 미인식 약정액.
+    <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm</a></span></div>
+<div class="ref-item" id="ref-5"><span class="rn">[5]</span><span class="rt">SEC 공시</span><span class="rx">Alphabet Inc. (2026.10). Form 10-Q (2026.09.30 종료 분기). Revenue Backlog와 집계 기준 변경.
+    <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm</a></span></div>
+<div class="ref-item" id="ref-6"><span class="rn">[6]</span><span class="rt">언론 보도</span><span class="rx">Data Center Dynamics (2025.10). 마이크로소프트가 네오클라우드와 맺은 330억 달러 규모 용량 계약(Bloomberg 인용).
+    <a href="https://www.datacenterdynamics.com/en/news/microsoft-to-get-100000-nvidia-gb300s-under-nebius-deal-has-signed-more-than-33bn-in-capacity-agreements-with-neoclouds/" target="_blank" rel="noopener">https://www.datacenterdynamics.com/en/news/microsoft-to-get-100000-nvidia-gb300s-under-nebius-deal-has-signed-more-than-33bn-in-capacity-agreements-with-neoclouds/</a></span></div>
+<div class="ref-item" id="ref-7"><span class="rn">[7]</span><span class="rt">언론 보도</span><span class="rx">PitchBook (2026.12.07). <em>"Choosing equity over more debt, CoreWeave raises $3B to continue buildout."</em> S&amp;P 신용등급과 무담보 채권 수익률.
+    <a href="https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout" target="_blank" rel="noopener">https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout</a></span></div>
+<div class="ref-item" id="ref-8"><span class="rn">[8]</span><span class="rt">SEC 공시</span><span class="rx">CoreWeave, Inc. (2025.09.30). Form 8-K. Meta Platforms 주문서(2025.09.25 체결, 최대 약 142억 달러).
+    <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm</a></span></div>
+<div class="ref-item" id="ref-9"><span class="rn">[9]</span><span class="rt">SEC 공시</span><span class="rx">CoreWeave, Inc. (2026.04). Form 8-K (Item 8.01). Meta Platforms 주문서(2026.03.31 체결, 약 210억 달러).
+    <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm</a></span></div>
+<div class="ref-item" id="ref-10"><span class="rn">[10]</span><span class="rt">SEC 공시</span><span class="rx">Amazon.com, Inc. (2026.02). Form 10-K (2025 회계연도). 일부 서버·네트워크 장비 내용연수 6년→5년 변경.
+    <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm</a></span></div>
+<div class="ref-item" id="ref-11"><span class="rn">[11]</span><span class="rt">SEC 공시</span><span class="rx">CoreWeave, Inc. (2026.02). Form 10-K (2025 회계연도). 기술 장비 내용연수 6년(2023년 5년에서 변경).
+    <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm</a></span></div>
+<div class="ref-item" id="ref-12"><span class="rn">[12]</span><span class="rt">SEC 공시</span><span class="rx">CoreWeave, Inc. (2025.09). Form 8-K. 엔비디아 주문서(초기 금액 63억 달러, 미판매 잔여 용량 매입 의무).
+    <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm</a></span></div>
+<div class="ref-item" id="ref-13"><span class="rn">[13]</span><span class="rt">보도자료</span><span class="rx">Lambda, Inc. (2024.04.02). 주문형 클라우드 확장을 위한 최대 5억 달러 GPU 담보 자금 조달 발표.
+    <a href="https://www.businesswire.com/news/home/20240402148086/en/" target="_blank" rel="noopener">https://www.businesswire.com/news/home/20240402148086/en/</a></span></div>
+<div class="ref-item" id="ref-14"><span class="rn">[14]</span><span class="rt">언론 보도</span><span class="rx">Bloomberg (2026.10.06). <em>"GPU financing filters into ABS with Stonebriar, Wingspire deals."</em> Equipment Finance News 게재.
+    <a href="https://equipmentfinancenews.com/news/lender-operations/gpu-financing-filters-into-abs-with-stonebriar-wingspire-deals/" target="_blank" rel="noopener">https://equipmentfinancenews.com/news/lender-operations/gpu-financing-filters-into-abs-with-stonebriar-wingspire-deals/</a></span></div>
+<div class="ref-item" id="ref-15"><span class="rn">[15]</span><span class="rt">보도자료</span><span class="rx">Lambda, Inc. (2026.08.27). 투자등급 고객 계약 기반 9억 2,600만 달러 선순위 담보 기간대출 체결 발표.
+    <a href="https://lambda.com/blog/lambda-closes-926-million-senior-secured-term-loan-b-facility" target="_blank" rel="noopener">https://lambda.com/blog/lambda-closes-926-million-senior-secured-term-loan-b-facility</a></span></div>
+<div class="ref-item" id="ref-16"><span class="rn">[16]</span><span class="rt">보도자료</span><span class="rx">Apollo Global Management (2026.01.07). <em>"Apollo Backs $5.4 Billion Valor and xAI Data Center Compute Infrastructure Transaction with $3.5 Billion Capital Solution."</em>
+    <a href="https://www.nasdaq.com/press-release/apollo-backs-54-billion-valor-and-xai-data-center-compute-infrastructure-transaction" target="_blank" rel="noopener">https://www.nasdaq.com/press-release/apollo-backs-54-billion-valor-and-xai-data-center-compute-infrastructure-transaction</a></span></div>
+<div class="ref-item" id="ref-17"><span class="rn">[17]</span><span class="rt">SEC 공시</span><span class="rx">Space Exploration Technologies Corp. (2026.12.04). Form 8-K. 장비 리스 기본계약(2026.12.01 체결), 선납액과 매수선택권.
+    <a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm</a></span></div>
+<div class="ref-item" id="ref-18"><span class="rn">[18]</span><span class="rt">SEC 공시</span><span class="rx">CoreWeave, Inc. (2026.11). Form 10-Q (2026.09.30 종료 분기). 고객 집중, 리스, 차입금 주석.
+    <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm</a></span></div>
+<div class="ref-item" id="ref-19"><span class="rn">[19]</span><span class="rt">국내 공시</span><span class="rx">네이버 (2026.10.27). 「타인에 대한 채무보증 결정」(채무자 네이버클라우드, 채권자 Green Holding L.P. 및 Asset Co., 18조 7,400억 원).
+    <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800510" target="_blank" rel="noopener">https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800510</a></span></div>
+<div class="ref-item" id="ref-20"><span class="rn">[20]</span><span class="rt">언론 보도</span><span class="rx">한국경제 (2026.11.01). 「국민은행, 12조 GPU 파이낸싱 금융주선」.
+    <a href="https://www.hankyung.com/article/2026110185841" target="_blank" rel="noopener">https://www.hankyung.com/article/2026110185841</a></span></div>
+<div class="ref-item" id="ref-21"><span class="rn">[21]</span><span class="rt">정부 발표</span><span class="rx">금융위원회 (2026.11.30). 국민성장펀드 기금운용심의회(2026.11.26)의 새만금 GPU 도입 사업 의결.
+    <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791374" target="_blank" rel="noopener">https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791374</a></span></div>
+<div class="ref-item" id="ref-22"><span class="rn">[22]</span><span class="rt">언론 보도</span><span class="rx">이코노미사이언스 (2026.12.17). 산업은행의 현대차그룹 GPU 금융주선·금융약정 체결 발표 보도.
+    <a href="https://www.e-science.co.kr/news/articleView.html?idxno=142565" target="_blank" rel="noopener">https://www.e-science.co.kr/news/articleView.html?idxno=142565</a></span></div>
+</div>
+
+</div>
+</article>
+
+
+<footer class="article-foot">
+
+<a class="foot-back" href="index.html">
+← 아카이브로 돌아가기
+</a>
+
+<nav class="pager" aria-label="이전/다음 글">
+<a class="prev disabled" href="#">
+  <span class="pg-dir">← 이전</span>
+  <span class="pg-title">—</span>
+</a>
+
+<a class="next" href="reports_insights_gpu-financing_2.html">
+  <span class="pg-dir">다음 · 2부 →</span>
+  <span class="pg-title">코어위브의 대출 약정은 왜 점점 촘촘해졌을까</span>
+</a>
+</nav>
+
+</footer>
+
+<script src="assets_report.js"></script>
+
+</body>
+</html>
