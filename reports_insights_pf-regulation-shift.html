@@ -60,6 +60,34 @@
     line-height: 1.8;
   }
 
+  /* ── 접이식 규제 카드 (callout 기반) ── */
+  details.callout { margin: 0.7rem 0; }
+  .prose p + details.callout { margin-top: 1.6rem; }
+  details.callout:has(+ :not(details)) { margin-bottom: 1.9rem; }
+  details.callout > summary {
+    position: relative;
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding-right: 1.8rem;
+  }
+  details.callout > summary::-webkit-details-marker { display: none; }
+  details.callout > summary::after {
+    content: '';
+    position: absolute;
+    right: 0.3rem; top: 50%;
+    width: 0.5rem; height: 0.5rem;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.16s;
+  }
+  details.callout[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
+  details.callout > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  details.callout .callout-label { display: block; margin-bottom: 0.35rem; }
+  details.callout .callout-name { display: block; font-size: 0.92rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
+  details.callout > summary + p { margin-top: 0.7rem; }
+
   /* ── 표 안 줄바꿈 허용 (첫 열이 긴 경우) ── */
   .prose table.src td:first-child { white-space: normal; font-weight: 400; }
 </style>
@@ -118,7 +146,7 @@
         <li><a href="#sec-eval">사업장 단위 관리 — 연장할 사업과 정리할 사업을 가르기</a></li>
         <li><a href="#sec-prudential">금융회사 건전성 규제 — 충당금, 위험값, 집중한도</a></li>
         <li><a href="#sec-structure">사업구조 개선 — 자기자본과 책임준공 조건</a></li>
-        <li><a href="#sec-implication">사업장 검토 — 평가·한도·자본비율이 금융조건에 이어지는 방식</a></li>
+        <li><a href="#sec-implication">각 규제가 금융조건에 이어지는 방식</a></li>
       </ol>
     </nav>
 
@@ -230,57 +258,83 @@
 
     <p>개별 대출이 건전해 보여도 특정 사업이나 부동산 부문에 자금이 몰리면 경기 하강 때 손실이 동시에 발생한다. 이 때문에 건전성 규제는 개별 채권의 위험을 반영하는 기준과 집중을 제한하는 한도로 나뉜다.</p>
 
-    <div class="callout">
-      <div class="callout-label">금융위원회 · 2024.02.21. 감독규정 개정 의결 · 요적립률 단계적 상향</div>
-      <p><strong>상호금융 건설업·부동산업 충당금 기준 강화</strong></p>
+    <h3>업권별로 빠져 있던 위험의 반영</h3>
+
+    <p>먼저 손질된 것은 PF와 관련된 손실 가능성이 재무 수치에 충분히 드러나지 않던 업권이다. 상호금융의 건설업·부동산업 대출에는 일반 기업대출보다 높은 충당금 기준이 적용됐지만, 저축은행·여전사의 PF대출 기준에는 미치지 못했다. 비슷한 부동산 위험을 지면서도 업권에 따라 쌓아 두는 재원이 달랐던 셈이다. 2024년의 충당금 기준 강화는 이 격차를 줄이는 조치였다.</p>
+
+    <p>신탁사의 위험은 대출 장부 밖에 있었다. 시공사가 준공 약속을 지키지 못하면 신탁사가 그 의무를 이어받는데, 관리형 신탁에서만 이를 건전성 지표에 반영했다. 자금을 직접 조달하는 차입형 신탁에 책임준공 확약이 붙으면 같은 의무를 지고도 계산에서 빠졌고, 수주 규모를 자기자본에 맞춰 제한하는 장치도 없었다. 2025년 개선은 계약 유형에 따라 갈리던 취급을 실제 의무에 맞췄다.</p>
+
+    <p>두 조치로 상호금융은 부동산 대출을 보유하는 비용이, 신탁사는 준공을 확약하는 비용이 높아진다. 상호금융 대출과 신탁사 확약을 함께 활용해 온 사업은 자금과 신용보강 양쪽에서 조건이 까다로워질 수 있다.</p>
+
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회 · 2024.02.21. 감독규정 개정 의결 · 요적립률 단계적 상향</span>
+        <span class="callout-name">상호금융 건설업·부동산업 충당금 기준 강화</span>
+      </summary>
       <p>신협·농협·수협·산림조합 등의 건설업·부동산업 대출에 적용하는 대손충당금 요적립률을 기존보다 30% 높였다. 정상 여신을 예로 들면 1%에서 1.3%가 된다. 금융회사의 부담을 고려해 상향 폭은 단계적으로 적용했다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po010104/81757" target="_blank" rel="noopener">금융위원회, 「상호금융업감독규정 일부개정규정안 금융위원회 의결」, 2024.02.21</a></p>
-    </div>
+    </details>
 
-    <p>신탁사는 대출을 직접 취급하지 않아도 준공을 약속한 사업이 지연되면 손실을 떠안는다. 대출 충당금만으로는 드러나지 않는 위험이다.</p>
-
-    <div class="callout">
-      <div class="callout-label">금융위원회 · 2025.07.01. 시행</div>
-      <p><strong>부동산신탁사 토지신탁 건전성 규제 개선</strong></p>
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회 · 2025.07.01. 시행</span>
+        <span class="callout-name">부동산신탁사 토지신탁 건전성 규제 개선</span>
+      </summary>
       <p>관리형·차입형 등 신탁 유형과 관계없이 신탁사가 부담하는 책임준공의무를 NCR 위험액에 반영하도록 했다. 토지신탁 위험액에는 자기자본 대비 한도를 도입했으며, 한도는 2027년 말 100%에 이르도록 단계적으로 낮춘다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po010101/84807" target="_blank" rel="noopener">금융위원회, 「부동산신탁사의 내실있는 토지신탁 운영을 위해 건전성 규제를 개선합니다」, 2025.06.25</a></p>
-    </div>
+    </details>
 
-    <p>2025년 말 제도개선 논의는 업권 공통의 두 가지 문제로 넓어졌다. 하나는 개별 사업의 자본이 얼마나 두꺼운가이고, 다른 하나는 금융회사의 자금이 얼마나 쏠려 있는가이다.</p>
+    <h3>사업의 자본과 금융회사의 쏠림</h3>
 
-    <div class="callout">
-      <div class="callout-label">금융위원회·금융감독원 · 2025.12.22. 발표 · 2026.10.13. 후속 적용 일정 확정</div>
-      <p><strong>PF사업 자기자본비율 연동 건전성 개편안</strong></p>
+    <p>2025년 말 방안은 업권별 보완을 넘어 여러 업권에 공통으로 적용할 기준을 다룬다. 출발점은 사업의 자기자본비율이다. 시행사가 넣은 자본이 두꺼우면 사업비 증가나 분양 부진을 먼저 흡수할 수 있어 대출의 손실 가능성이 낮아진다. 이 차이를 충당금과 위험가중치, 대출 취급 여부에까지 연결하는 것이 개편안의 방향이다. 자본이 얇은 사업은 금리를 더 내는 데 그치지 않고 자금을 빌릴 수 있는 금융회사가 줄어들 수 있다.</p>
+
+    <p>자기자본비율이 사업 한 건의 완충력을 본다면, 한도는 금융회사 한 곳에 쌓인 규모를 본다. 자본이 충실한 사업이라도 한 회사의 자금이 지나치게 몰리면 그 사업의 지연이 곧 금융회사의 문제가 된다. 자기자본비율 기준은 새로 취급하는 대출부터 적용되지만 한도는 이미 보유한 잔액까지 포함하므로, PF 비중이 높은 회사는 신규 대출에 앞서 기존 익스포져를 줄여야 할 수 있다.</p>
+
+    <p>적용 시점은 사업장의 용도에 따라 갈린다. 부실률이 상대적으로 높은 비주거사업장이 먼저 적용받고, 주거사업장은 주택공급을 고려해 유예됐다. 자본 구조가 같은 사업이라도 당분간은 용도에 따라 금융조건이 달라질 수 있다.</p>
+
+    <details class="callout" open>
+      <summary>
+        <span class="callout-label">금융위원회·금융감독원 · 2025.12.22. 발표 · 2026.10.13. 후속 적용 일정 확정</span>
+        <span class="callout-name">PF사업 자기자본비율 연동 건전성 개편안</span>
+      </summary>
       <p>PF 사업비 대비 자기자본비율을 사업성 평가·충당금과 금융회사 위험가중치에 반영하는 방안이다. 저축은행·여전·상호금융·새마을금고에는 이 비율을 고려한 PF대출 취급 요건을 도입한다.</p>
       <p>비주거사업장은 당초 계획대로 2027년부터, 주거사업장은 2년 유예해 원칙적으로 2029년부터 단계 적용될 예정이다. 은행·증권이 취급하는 주거사업장의 위험가중치 완화는 예외적으로 2027년부터 적용한다.</p>
       <p>원안: <a class="link" href="https://www.fsc.go.kr/po010101/85924" target="_blank" rel="noopener">금융위원회, 「부동산 프로젝트 금융(PF) 상황 점검회의 개최」, 2025.12.22</a></p>
       <p>후속 적용 일정: <a class="link" href="https://www.fsc.go.kr/no010101/87919" target="_blank" rel="noopener">금융위원회, 「부동산 PF 상황 점검회의 겸 주택공급 촉진을 위한 금융지원 대책 점검회의 개최」, 2026.10.13</a></p>
-    </div>
+    </details>
 
-    <div class="callout">
-      <div class="callout-label">금융위원회·금융감독원 · 2025.12.22. 발표</div>
-      <p><strong>PF 거액신용공여·업권별 부동산(PF) 대출한도 개편안</strong></p>
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회·금융감독원 · 2025.12.22. 발표</span>
+        <span class="callout-name">PF 거액신용공여·업권별 부동산(PF) 대출한도 개편안</span>
+      </summary>
       <p>금융회사의 익스포져가 한 PF 사업이나 부동산 부문에 과도하게 집중되지 않도록 PF 거액신용공여한도를 도입하고, 업권별 부동산·PF 대출한도를 정비하는 방안이다. 한도규제는 기존 잔액도 대상으로 하며, 시행 당시 한도를 넘는 회사에는 해소 기간을 부여하기로 했다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po010101/85924" target="_blank" rel="noopener">금융위원회, 「부동산 프로젝트 금융(PF) 상황 점검회의 개최」, 2025.12.22</a></p>
-    </div>
+    </details>
 
-    <p>2026년에는 업권별 감독규정 개정도 이어졌다. 상호금융에서는 오래 묵은 부실채권의 담보가치를 어떻게 볼지, 지역 조합의 대출이 부동산 관련 업종에 몰리는 문제를 어떻게 다룰지가 과제였다.</p>
+    <h3>2026년 업권별 감독규정 개정</h3>
 
-    <div class="callout">
-      <div class="callout-label">금융위원회 · 2026.06.17. 의결·고시 · 대출한도 2027.04.01. 시행 예정</div>
-      <p><strong>상호금융업감독규정 개정</strong></p>
+    <p>2026년에는 상호금융과 증권업의 감독규정이 차례로 개정됐다. 상호금융에서는 부실채권의 담보가치가 쟁점이었다. 땅값이 떨어졌는데도 과거 감정가를 기준으로 회수 가능액을 잡으면 손실이 작게 계산되고, 그만큼 충당금도 덜 쌓인다. 2024년 개정이 적립 비율을 높였다면 이번 개정은 적립액 계산의 바탕이 되는 회수예상가액을 다룬다. 담보가치를 현실에 맞게 평가할수록 부실 사업장을 오래 보유할 유인도 줄어든다.</p>
+
+    <p>증권사에서는 규제가 포착하는 거래의 범위가 문제였다. 증권사는 채무보증뿐 아니라 대출과 펀드 투자로도 PF에 참여하는데, 보증에만 한도를 두면 다른 형태의 투자로 옮겨갈 여지가 남는다. 개정 규정은 거래 형태와 관계없이 부동산에 투입된 금액을 묶어 관리한다. 한편 종합금융투자사업자의 주거용 대출에는 위험도에 따른 차등을 도입해, 자산의 성격에 따라 자본 부담이 달라지도록 했다.</p>
+
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회 · 2026.06.17. 의결·고시 · 대출한도 2027.04.01. 시행 예정</span>
+        <span class="callout-name">상호금융업감독규정 개정</span>
+      </summary>
       <p>장기간 부실 상태인 PF대출 등의 회수예상가액을 산정할 때 오래된 담보평가액을 사용하지 못하도록 제한했다. 상호금융조합의 PF대출에는 총대출의 20% 한도를, 부동산업·건설업·PF대출을 합산한 금액에는 중복분을 제외하고 총대출의 50% 한도를 신설했다. 회수예상가액 기준은 고시일부터, 두 한도는 준비기간을 거쳐 2027년 4월부터 적용된다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/no010101/87126" target="_blank" rel="noopener">금융위원회, 「상호금융업감독규정 개정안 금융위 의결」, 2026.06.17</a></p>
-    </div>
+    </details>
 
-    <p>증권사는 대출보다 채무보증과 펀드 투자를 통해 PF에 참여하는 비중이 크다. 한도를 어떤 거래까지 묶어 계산하느냐에 따라 규제가 포착하는 위험의 범위가 달라진다.</p>
-
-    <div class="callout">
-      <div class="callout-label">금융위원회 · 2026.07.08. 개정고시</div>
-      <p><strong>증권사 부동산 건전성 규제 개편</strong></p>
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회 · 2026.07.08. 개정고시</span>
+        <span class="callout-name">증권사 부동산 건전성 규제 개편</span>
+      </summary>
       <p>부동산 채무보증 중심의 한도를 대출·채무보증·펀드 투자 등을 포괄하는 부동산 투자금액 한도로 바꾸고, 정상·요주의 PF 여신의 충당금 적립률을 높였다. 종합금융투자사업자의 국내 주거용 부동산 대출은 영업용순자본에서 전액 차감하던 방식을 바꿔 별도의 부동산 위험값을 차등 적용한다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po040200/87292?srchCtgry=2" target="_blank" rel="noopener">금융위원회, 「금융투자업규정 일부개정고시」, 2026.07.08</a></p>
-    </div>
+    </details>
 
     <p>같은 사업장이라도 저축은행이 대출로 참여할 때와 증권사가 보증으로 참여할 때 요구되는 자본과 충당금이 다르다. 참여 금융회사의 구성에 따라 사업이 감당할 조달비용도 달라진다.</p>
 
@@ -292,49 +346,67 @@
 
     <p>그 부담은 다른 현장으로도 번진다. 여러 사업장에 신용을 제공한 시공사나 신탁사의 재무 여력이 약해지면 정상 사업장의 공사와 자금조달까지 흔들릴 수 있다. 보증을 덜어내려면 그 자리를 채울 자본과, 보증이 작동하는 조건이 함께 정리돼야 한다.</p>
 
-    <div class="callout">
-      <div class="callout-label">관계부처 합동 · 2024.11.14. 발표</div>
-      <p><strong>관계부처 합동 「부동산 PF 제도 개선방안」</strong></p>
+    <h3>자본투입의 유인과 금융비용</h3>
+
+    <p>2024년 11월의 종합방안은 낮은 자본과 높은 보증 의존을 하나로 이어진 문제로 다뤘다. 자본이 얇으면 보증이 필요하고, 보증이 충분하면 대주단은 사업성을 깊이 따질 유인이 약해진다. 이 순환을 끊으려면 보증을 제한하는 것과 함께 시행사가 자본을 더 넣을 이유를 만들어야 한다.</p>
+
+    <p>공적 보증기관의 보증료 우대는 그 이유를 가격으로 제시한다. 보증료는 사업비에 바로 반영되므로 자기자본을 늘린 효과를 시행사가 직접 확인할 수 있다. 다만 추가 자본을 조달하는 비용이 보증료 절감액보다 크면 유인은 제한된다. 할인만으로 자본 구조가 바뀌기보다는 금융회사의 건전성 기준, 시공사의 채무인수 조건과 겹칠 때 효과가 커지는 구조다.</p>
+
+    <p>수수료 규준은 대주와 차주 사이의 거래 관행을 겨냥한다. 만기연장이나 분양률 미달을 이유로 용역 제공 없이 부과되던 수수료는 차주가 총비용을 가늠하기 어렵게 했다. 신용위험의 대가는 금리에, 용역의 대가는 수수료에 담도록 나누면 금융회사별 조건을 비교하기 쉬워진다. 사업이 지연될 때 비용이 불어나는 경로도 좁아진다.</p>
+
+    <details class="callout">
+      <summary>
+        <span class="callout-label">관계부처 합동 · 2024.11.14. 발표</span>
+        <span class="callout-name">관계부처 합동 「부동산 PF 제도 개선방안」</span>
+      </summary>
       <p>시행사의 낮은 자본투입과 높은 보증 의존을 개선하기 위한 종합 정책방향이다. 자기자본 확충, 건전성 규율, 책임준공·보증 관행 개선을 후속 과제로 제시했으며, 이후 개별 규정과 모범규준을 마련하는 출발점이 됐다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po010101/83403" target="_blank" rel="noopener">관계부처 합동, 「부동산 PF 제도 개선방안」, 2024.11.14</a></p>
-    </div>
+    </details>
 
-    <p>자본이 부족한 사업일수록 외부 자금에 붙는 비용의 영향이 크다. 대출이자 외에 여러 명목으로 부과되는 수수료는 차주가 총비용을 가늠하기 어렵게 한다.</p>
-
-    <div class="callout">
-      <div class="callout-label">금융투자협회 · 2025.01. 제정 · 2025.01.24. 시행</div>
-      <p><strong>「부동산PF 수수료의 공정성·합리성 제고 등을 위한 모범규준」</strong></p>
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융투자협회 · 2025.01. 제정 · 2025.01.24. 시행</span>
+        <span class="callout-name">「부동산PF 수수료의 공정성·합리성 제고 등을 위한 모범규준」</span>
+      </summary>
       <p>금융회사가 PF 수수료의 종류와 정의를 내규와 대출약정에 명시하고 차주에게 설명하도록 했다. 수수료 부과 기준과 이를 관리하는 내부통제 기준도 정비했다. 시행 이후 체결되는 PF 약정에 적용되며, 만기연장 약정도 포함된다.</p>
       <p>원문: <a class="link" href="https://law.kofia.or.kr/service/law/lawFullScreenContent.do?historySeq=1681&amp;seq=369" target="_blank" rel="noopener">금융투자협회, 「부동산PF 수수료의 공정성·합리성 제고 등을 위한 모범규준」, 2025.01 제정</a></p>
-    </div>
+    </details>
 
-    <p>비용과 함께 책임의 범위도 계약 단계에서 정해진다. 신탁사가 준공을 확약하는 사업에서는 공사를 마칠 자금이 확보돼 있는지가 먼저 문제가 된다.</p>
-
-    <div class="callout">
-      <div class="callout-label">금융투자협회 · 2025.01.02. 제정 · 2025.01.31. 시행</div>
-      <p><strong>「책임준공확약 토지신탁 업무처리 모범규준」</strong></p>
-      <p>신탁사가 책임준공의무를 지는 토지신탁에서 준공에 필요한 필수사업비가 확보됐는지 점검하고, 별도의 내부 사업성 심의를 거치도록 했다. 신탁사의 의무와 손해배상 범위는 계약에 명확히 적는다. 시행 이후 처음 체결하는 해당 신탁계약에 적용된다.</p>
-      <p>원문: <a class="link" href="https://law.kofia.or.kr/service/law/lawFullScreenContent.do?historySeq=1673&amp;seq=364" target="_blank" rel="noopener">금융투자협회, 「책임준공확약 토지신탁 업무처리 모범규준」, 2025.01.02 제정</a></p>
-    </div>
-
-    <p>계약 조건을 정비해도 시행사가 자본을 더 넣을 이유가 저절로 생기지는 않는다. 공적 보증의 가격은 그 유인을 만드는 수단이다.</p>
-
-    <div class="callout">
-      <div class="callout-label">금융위원회·HF·HUG · 2025.03.19. 발표 · 2025.03. 시행</div>
-      <p><strong>PF 사업 자기자본비율에 따른 사업자보증 보증료 우대</strong></p>
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융위원회·HF·HUG · 2025.03.19. 발표 · 2025.03. 시행</span>
+        <span class="callout-name">PF 사업 자기자본비율에 따른 사업자보증 보증료 우대</span>
+      </summary>
       <p>HF(한국주택금융공사)와 HUG(주택도시보증공사)가 자기자본비율이 높은 PF 사업장의 사업자보증 보증료를 할인한다. 할인 구간과 방식은 기관별로 다르다.</p>
       <p>원문: <a class="link" href="https://www.fsc.go.kr/po010101/84180" target="_blank" rel="noopener">금융위원회, 「부동산 PF 상황 점검회의 개최」, 2025.03.19</a></p>
-    </div>
+    </details>
 
-    <p>자본투입의 효과는 민간 계약에도 연결된다. 시공사가 준공기한을 넘겼을 때 인수할 채무의 크기가 그 접점이다.</p>
+    <h3>책임준공을 약속한 주체별 부담</h3>
 
-    <div class="callout">
-      <div class="callout-label">금융투자협회 · 2025.05.30. 시행</div>
-      <p><strong>「책임준공확약 PF대출 관련 업무처리 모범규준」</strong></p>
+    <p>책임준공은 정해진 기한까지 건물을 완공하겠다는 약속이다. 1차 책임은 시공사가 지고, 신탁사가 확약한 사업에서는 시공사가 이행하지 못할 때 신탁사가 이어받는다. 공사가 늦어진 책임이 어디까지인지, 그 대가로 무엇을 부담하는지가 명확하지 않으면 준공 지연이 곧바로 대출 전액의 상환 문제로 번진다.</p>
+
+    <p>신탁사 규준은 확약의 전제와 배상의 범위를 정한다. 공사를 마칠 사업비가 확보돼 있어야 확약이 의미를 갖고, 배상은 대출금융기관이 입은 실제 손해를 대상으로 한다. 신탁사가 대출 원리금 상환을 약속하는 약정을 막은 것은 확약이 사실상의 지급보증으로 쓰이는 것을 제한하기 위한 장치다.</p>
+
+    <p>시공사 규준은 지연에 따른 부담의 크기를 조정한다. 종전의 일부 약정에서는 기한을 하루만 넘겨도 전액 채무인수로 이어질 수 있었다. 경과일수에 비례하는 방식에서는 짧은 지연과 긴 지연의 부담이 달라진다. 여기에 사업의 자본비율을 연결해, 시행사가 자본을 많이 넣을수록 시공사의 부담이 줄어들게 했다. 자본이 보증을 대신하는 관계가 계약 조건에 직접 담긴 사례다.</p>
+
+    <details class="callout">
+      <summary>
+        <span class="callout-label">금융투자협회 · 2025.01.02. 제정 · 2025.01.31. 시행</span>
+        <span class="callout-name">「책임준공확약 토지신탁 업무처리 모범규준」</span>
+      </summary>
+      <p>신탁사가 책임준공의무를 지는 토지신탁에서 준공에 필요한 필수사업비가 확보됐는지 점검하고, 별도의 내부 사업성 심의를 거치도록 했다. 신탁사의 의무와 손해배상 범위는 계약에 명확히 적는다. 시행 이후 처음 체결하는 해당 신탁계약에 적용된다.</p>
+      <p>원문: <a class="link" href="https://law.kofia.or.kr/service/law/lawFullScreenContent.do?historySeq=1673&amp;seq=364" target="_blank" rel="noopener">금융투자협회, 「책임준공확약 토지신탁 업무처리 모범규준」, 2025.01.02 제정</a></p>
+    </details>
+
+    <details class="callout" open>
+      <summary>
+        <span class="callout-label">금융투자협회 · 2025.05.30. 시행</span>
+        <span class="callout-name">「책임준공확약 PF대출 관련 업무처리 모범규준」</span>
+      </summary>
       <p>시공사가 책임준공을 확약한 PF 대출계약이 대상이다. 전쟁·사변, 확인 가능한 기상이변, 특별재난지역으로 선포된 지진 등 규준이 열거한 시공사의 비귀책 사유는 기한을 연장할 수 있도록 계약에 명시하고, 기한을 넘기면 경과일수에 비례해 채무를 인수하도록 했다.</p>
       <p>해당 PF 사업의 자본비율이 20% 이상 40% 미만이면 채무인수비율을 당사자 간 협의로 완화하고, 40% 이상이면 원칙적으로 채무인수를 면제한다.</p>
       <p>원문: <a class="link" href="https://law.kofia.or.kr/service/law/lawFullScreenContent.do?historySeq=1723&amp;seq=376" target="_blank" rel="noopener">금융투자협회, 「책임준공확약 PF대출 관련 업무처리 모범규준」, 2025.05.30 시행</a></p>
-    </div>
+    </details>
 
     <figure class="table-wrap">
       <table>
@@ -366,9 +438,9 @@
       <figcaption class="table-caption">20% 이상 40% 미만 구간도 원칙적으로 90일 만료 시 채무인수비율은 100%에 도달한다. 당사자가 채무인수 기간을 90일보다 길게 정할 수 있으며, 40% 이상 구간도 시공사가 면제를 원하지 않으면 채무인수를 유지할 수 있다. 자본비율은 PF 대출계약 시점에 해당 사업에 투입된 PF 자본을 필수사업비를 포함한 총사업비로 나눈 값이다.</figcaption>
     </figure>
 
-    <p>이 규준은 금융회사가 내규와 대출계약에 반영하는 자율규제로, 시행일 이후 새로 체결된 계약부터 적용된다. 기존 사업장은 종전 약정에 따른다. 종전의 일부 약정에서는 기한을 하루만 넘겨도 전액 채무인수로 이어질 수 있었던 만큼, 계약 체결 시점에 따라 시공사가 지는 부담이 크게 다를 수 있다.</p>
+    <p>두 규준은 금융회사와 신탁사가 내규와 계약에 반영하는 자율규제로, 각각 시행일 이후 새로 체결된 계약부터 적용된다. 기존 사업장은 종전 약정에 따르므로 비슷한 사업이라도 계약 시점에 따라 책임의 범위가 크게 다를 수 있다.</p>
 
-    <h2 id="sec-implication">사업장 검토 — 평가·한도·자본비율이 금융조건에 이어지는 방식</h2>
+    <h2 id="sec-implication">각 규제가 금융조건에 이어지는 방식</h2>
 
     <p>개별 사업장의 금융조건은 사업의 진행 상태, 참여 금융회사가 받는 규제, 사업의 자본과 계약 구조가 겹쳐 정해진다. 실제 검토에서는 다음 항목을 차례로 확인할 수 있다.</p>
 
@@ -499,5 +571,15 @@
 </footer>
 
 <script src="assets_report.js"></script>
+<script>
+  /* 제목의 콜론 뒤에서 줄바꿈 (메타데이터·목록 제목은 한 줄 유지) */
+  (function () {
+    var t = document.querySelector('.a-title');
+    var i = t ? t.textContent.indexOf(': ') : -1;
+    if (i < 0) return;
+    var s = t.textContent;
+    t.replaceChildren(s.slice(0, i + 2), document.createElement('br'), s.slice(i + 2));
+  })();
+</script>
 </body>
 </html>
