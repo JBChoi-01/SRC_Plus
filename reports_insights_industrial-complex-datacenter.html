@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <script type="application/json" id="report-meta">
 {
-  "title": "데이터센터는 왜 산업단지로 가는가 — 구조고도화사업과 임대구조의 법적 관문",
-  "topic": "산업단지 구조고도화사업을 통한 데이터센터 개발 구조와 쟁점",
+  "title": "공장을 위한 땅에 데이터센터가 들어서는 법",
+  "topic": "산업단지 구조고도화사업과 데이터센터",
   "cat": "insights",
-  "date": "260915",
+  "date": "261228",
   "author": "yhlee",
   "published": true
 }
@@ -15,7 +15,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>데이터센터는 왜 산업단지로 가는가 — 구조고도화사업과 임대구조의 법적 관문</title>
+<title>산업단지 구조고도화사업과 데이터센터: 공장을 위한 땅에 데이터센터가 들어서는 법 — RE &amp; Infra Report Archive</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,6 @@
     color: var(--ink);
     margin-bottom: 0.7rem;
   }
-
   .toc a::before { content: none; }
 
   .callout-label {
@@ -45,6 +44,14 @@
     color: var(--accent);
     margin-bottom: 0.6rem;
   }
+  .prose .callout ul { margin: 0; }
+  .prose .callout li {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+    margin-bottom: 0.7rem;
+  }
+  .prose .callout li:last-child { margin-bottom: 0; }
 
   .formula { background: #2c2e30; }
   .formula .eq {
@@ -60,35 +67,69 @@
     font-family: var(--font-sans);
     font-size: 0.72rem;
     letter-spacing: 0.03em;
+    line-height: 1.7;
   }
 
-  .source-note {
-    font-size: 0.82rem;
-    color: rgba(0, 0, 0, 0.62);
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
-    padding-top: 1rem;
-    margin-top: 2rem;
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
   }
-  .source-note a.link { color: var(--accent); }
+  .mini-card {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.62);
+    padding: 1.15rem 1.2rem;
+  }
+  .mini-card .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .mini-card strong { display: block; margin-bottom: 0.35rem; }
+  .mini-card p { margin: 0; font-size: 0.92rem; line-height: 1.7; color: var(--ink-light); }
 
-  .table-caption {
-    margin-top: 0.7rem;
+  /* 표 */
+  .prose .table-wrap table { font-variant-numeric: tabular-nums; }
+  .prose .table-wrap td.num,
+  .prose .table-wrap th.num { text-align: right; white-space: nowrap; }
+  .prose .table-wrap td.nw { white-space: nowrap; }
+  .prose .table-wrap.wide table { min-width: 600px; }
+  .prose .table-wrap.wide th,
+  .prose .table-wrap.wide td { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .prose .table-wrap.wide td:first-child { white-space: normal; }
+  .prose .table-wrap table.matrix td,
+  .prose .table-wrap table.matrix th { vertical-align: top; line-height: 1.65; }
+  .prose .table-wrap table.matrix td:first-child { background: rgba(0, 0, 0, 0.025); white-space: nowrap; }
+  .cell-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-light);
+  }
+  .prose .table-caption {
+    margin: 0.7rem 0 0;
     font-size: 0.78rem;
     color: rgba(0, 0, 0, 0.58);
-    line-height: 1.6;
+    line-height: 1.7;
   }
 
   /* 절차 흐름도 */
   .flow { margin: 1.9rem 0; }
-  .flow-steps { list-style: none; margin: 0; padding: 0; }
-  .flow-step {
+  .prose .flow-steps { list-style: none; margin: 0; padding: 0; }
+  .prose .flow-step::before { content: none; }
+  .prose .flow-step {
     position: relative;
     display: grid;
     grid-template-columns: 2.2rem 1fr;
     gap: 1rem;
-    padding-bottom: 1.5rem;
+    margin: 0;
+    padding: 0 0 1.45rem;
   }
-  .flow-step:last-child { padding-bottom: 0; }
+  .prose .flow-step:last-child { padding-bottom: 0; }
   .flow-step:not(:last-child)::after {
     content: '';
     position: absolute;
@@ -106,7 +147,7 @@
     background: var(--bg-left);
     color: var(--accent-bright);
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -114,14 +155,88 @@
     position: relative;
     z-index: 1;
   }
-  .flow-body { padding-top: 0.2rem; }
-  .flow-title { font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 0.35rem; }
-  .flow-desc { font-size: 0.9rem; color: var(--ink-light); line-height: 1.7; margin: 0; }
-  .flow-desc a.link { color: var(--accent); }
+  .flow-body { padding-top: 0.15rem; }
+  .flow-title { font-weight: 700; font-size: 0.98rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .prose .flow-desc { font-size: 0.92rem; color: var(--ink-light); line-height: 1.75; margin: 0; }
+
+  /* 그림 */
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+  }
+  .chart text { font-family: var(--font-sans); }
+  .chart .c-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .chart .c-sub { font-size: 11px; fill: var(--ink-light); }
+  .chart .c-lab { font-size: 12px; fill: var(--ink); }
+  .chart .c-pay { font-size: 12px; font-weight: 700; fill: #3d63a8; }
+  .chart .c-svc { font-size: 12px; fill: #3d63a8; }
+  .chart .n1 { font-size: 13.5px; font-weight: 700; fill: #18191a; }
+  .chart .n2 { font-size: 11px; fill: #3a3c3f; }
+  .chart .d1 { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+  .chart .d2 { font-size: 11px; fill: #d8d9d8; }
+  .prose figure.fig figcaption { display: block; line-height: 1.7; }
+
+  /* 본문 출처 번호 및 참고문헌 */
+  sup.cite {
+    font-family: var(--font-mono);
+    font-size: 0.62em;
+    line-height: 0;
+    margin-left: 0.12em;
+    white-space: nowrap;
+  }
+  sup.cite a { color: var(--accent); text-decoration: none; }
+  sup.cite a:hover { text-decoration: underline; }
+
+  .prose .ref-lead { font-size: 0.82rem; color: rgba(0, 0, 0, 0.62); line-height: 1.7; }
+  .refs {
+    padding: 0;
+    margin: 1.2rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .refs .ref-item {
+    display: grid;
+    grid-template-columns: 2.4rem 5.4rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: rgba(0, 0, 0, 0.78);
+    margin: 0;
+    scroll-margin-top: 70px;
+  }
+  .refs .ref-item:target { background: var(--accent-soft); }
+  .refs .rn { font-family: var(--font-mono); color: var(--accent); }
+  .refs .rt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.02em;
+    padding-top: 0.1rem;
+  }
+  .refs .rx em { font-style: normal; font-weight: 400; color: rgba(0, 0, 0, 0.9); }
+  .refs .rx a { display: block; color: rgba(0, 0, 0, 0.5); word-break: break-all; font-size: 0.74rem; }
+
+  @media (max-width: 760px) {
+    .mini-grid { grid-template-columns: 1fr; }
+    .prose .table-wrap table.matrix td:first-child { white-space: normal; }
+    .refs .ref-item { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    .refs .rt { grid-column: 2; padding-top: 0; }
+    .refs .rx { grid-column: 2; }
+    .prose figure.fig.chart { overflow-x: auto; }
+    .chart svg { min-width: 600px; }
+  }
+  @media print {
+    .ref-item, .chart, .formula, .callout, .mini-grid, .flow { break-inside: avoid; }
+  }
 </style>
 </head>
 
 <body>
+
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
@@ -149,18 +264,19 @@
 
     <div class="a-eyebrow">
       <span>Insights</span>
-      <span class="idx">No. —</span>
+      <span class="idx">Industrial Complex · Data Center</span>
       <span class="bar"></span>
     </div>
 
-    <p class="a-topic"></p>
+    <p class="a-topic">
+</p> <h1 class="a-title"></h1>
 
-    <h1 class="a-title"></h1>
-
-    <p class="a-standfirst"></p>
+    <p class="a-standfirst">
+      낡은 산업단지를 고쳐 쓰는 제도가 데이터센터의 통로가 됐다. 구역 변경의 원리부터 임대·승인·전력·매각의 네 가지 관문까지 짚는다.
+    </p>
 
     <div class="a-meta">
-      <span>2026 · 09</span>
+      <span>2026 · 12</span>
     </div>
 
   </header>
@@ -169,427 +285,548 @@
   <div class="prose">
 
     <p class="lead">
-      데이터센터는 대규모 전력과 넓은 부지를 동시에 요구하는 시설이다.
-      이 두 조건을 갖춘 땅을 새로 조성하는 대신 이미 마련된 곳에서 찾으려는 흐름이
-      산업단지로 향하고 있다. 산업단지는 제조업의 전력 수요를 전제로
-      변전소와 송배전망이 설계된 지역이며, 대규모 획지가 계획적으로 구획돼 있어
-      단일 대형 시설을 앉히기에 유리하다. 다만 산업단지는 입주 업종과 용도, 처분,
-      임대에 이르기까지 산업집적법의 규율을 받는 공간이다. 데이터센터를 이 땅에
-      들이려는 시도는 결국 두 개의 벽에 부딪힌다. 임대사업을 규율하는 제38조의2와,
-      그 벽을 우회하기 위해 동원되는 구조고도화사업이다.
+      산업단지는 공장을 위해 만든 땅이다. 그런데 2026년 10월 26일, 산업통상부가 서울디지털국가산업단지에서 준공을 인가한 건물은 공장이 아니라 데이터센터였다.&#8288;<sup class="cite"><a href="#ref-1" title="산업통상부공고 제2026-663호 (2026.10.26). 서울디지털국가산업단지 구조고도화사업 준공인가 공고.">[1]</a></sup>
+    </p>
+
+    <p>
+      공고에 적힌 이름은 ‘산업단지 구조고도화사업’이다. 낡은 산업단지를 고쳐 쓰는 이 제도가 데이터센터를 산업단지로 들이는 통로가 됐다. 반월·시화와 서울디지털, 두 국가산업단지의 고시에서만 아홉 곳이 확인된다.&#8288;<sup class="cite"><a href="#ref-2" title="산업통상자원부고시 제2024-154호. 반월·시화 국가산업단지 구조고도화사업 고시.">[2]</a></sup>&#8288;<sup class="cite"><a href="#ref-3" title="산업통상자원부고시 제2025-108호. 서울디지털 국가산업단지 구조고도화사업 고시.">[3]</a></sup>
+    </p>
+
+    <p>
+      구조고도화사업은 어떤 제도이고, 산업단지 안에 데이터센터를 지으려면 어떤 길을 밟아야 할까. 그리고 그 길의 어디에서 사업이 멈춰 설까.
     </p>
 
 
     <div class="callout">
       <div class="callout-label">핵심 요약</div>
-
-      <p>
-        <strong>
-          산업단지는 전력 인프라와 대규모 부지라는 데이터센터의 핵심 조건을
-          이미 충족한 경우가 많다. 그러나 그 땅에서 소유·임대 분리 구조를 세우는 것은
-          산업집적법 제38조의2가 정면으로 제약한다.
-        </strong>
-      </p>
-
-      <p>
-        법제처의 두 법령해석은 그 제약을 두 개의 관문으로 확정했다.
-        하나는 임대업이 관리기본계획상 입주대상업종에 포함되어야 한다는 업종의 관문이고
-        (23-1030), 다른 하나는 임대사업입주계약을 맺기 전에 임대가 아닌 고유사업을
-        먼저 실제로 수행한 상태여야 한다는 순서·실질의 관문이다(23-0076).
-      </p>
-
-      <p>
-        임대만을 목적으로 하는 투자기구(PFV)는 두 관문을 모두 넘기 어렵다.
-        그래서 실무는 구조고도화사업으로 산업시설구역을 지원시설구역으로 전환하는
-        경로로 귀결되며, 그 과정에서 용도구역 변경, 개발이익 재투자, 기부라는
-        또 다른 관문을 통과해야 한다.
-      </p>
+      <ul>
+        <li>구조고도화사업은 준공된 산업단지의 업종과 기반시설을 고쳐 경쟁력을 높이는 제도로, 승인을 받으면 그 범위에서 땅의 용도별 구역까지 바뀝니다.</li>
+        <li>데이터센터가 산업단지에 들어가는 길은 직접 운영하며 입주하는 길, 구조고도화사업으로 구역을 바꾸는 길, 2027년 3월 열리는 AI 데이터센터 특별법의 길로 나뉩니다.</li>
+        <li>관건은 임대와 승인 시점, 전력, 매각 네 가지입니다. 다 지은 뒤에는 되돌리기 어려운 문제들이라 착공 전에 함께 맞춰야 합니다.</li>
+      </ul>
     </div>
 
 
     <nav class="toc" aria-label="목차">
       <div class="toc-label">목차</div>
-
       <ol>
-        <li><a href="#sec-why">산업단지가 데이터센터 입지로 검토되는 이유</a></li>
-        <li><a href="#sec-zone">산업단지의 용도별 구역</a></li>
-        <li><a href="#sec-def">산업단지 구조고도화사업과 데이터센터</a></li>
-        <li><a href="#sec-actor">추진 주체와 절차</a></li>
-        <li><a href="#sec-38">산업단지 임대사업의 문턱 — 제38조의2</a></li>
-        <li><a href="#sec-gate">두 개의 관문을 확정한 법제처 해석</a></li>
-        <li><a href="#sec-zonechange">구조고도화를 통한 용도구역 변경과 처분제한</a></li>
-        <li><a href="#sec-profit">개발이익 재투자와 기부</a></li>
-        <li><a href="#sec-issue">쟁점 — 코람코 가산 IDC와 사후 변경승인</a></li>
+        <li><a href="#sec-what">구조고도화사업은 산업단지를 고쳐 쓰는 일이다</a></li>
+        <li><a href="#sec-power">승인 한 번으로 무엇이 바뀌고, 무엇이 남나</a></li>
+        <li><a href="#sec-how">공단이 시행하고, 민간이 대행한다</a></li>
+        <li><a href="#sec-routes">데이터센터가 산업단지에 들어가는 세 가지 길</a></li>
+        <li><a href="#sec-cases">고시에서 확인되는 아홉 곳</a></li>
+        <li><a href="#sec-issues">착공 전에 맞춰야 할 세 가지 쟁점</a></li>
+        <li><a href="#sec-law">특별법이 시행되면 쟁점은 사라질까</a></li>
+        <li><a href="#sec-end">공장을 위한 땅에서 데이터센터를 짓는다는 것</a></li>
+        <li><a href="#sec-glossary">핵심 용어</a></li>
+        <li><a href="#sec-sources">참고문헌</a></li>
       </ol>
     </nav>
 
 
-    <h2 id="sec-why">산업단지가 데이터센터 입지로 검토되는 이유</h2>
+    <h2 id="sec-what">구조고도화사업은 산업단지를 고쳐 쓰는 일이다</h2>
 
     <p>
-      데이터센터 개발에서 가장 큰 제약은 전력 확보다. 신규 부지에 대용량 전력을
-      인입하려면 변전소 신설과 송배전망 연결에 상당한 시간과 비용이 든다.
-      산업단지는 제조업의 대규모 전력 수요를 전제로 설계된 곳이므로, 인근에
-      변전소가 다수 배치되어 있고 송배전망이 이미 깔려 있는 경우가 많다.
-      신규로 인입하는 경우보다 수전 여건이 유리하다.
+      산업단지도 늙는다. 조성할 때 맞춰 둔 업종은 시대와 어긋나고, 도로와 주차장은 모자라며, 도시가 커지면서 공장 옆까지 집과 상가가 들어선다. 그렇다고 이미 기업이 들어찬 단지를 비우고 새로 지을 수는 없다.
     </p>
 
     <p>
-      부지 측면에서도 이점이 있다. 산업단지는 대규모 획지가 계획적으로
-      구획되어 있어 단일 대형 시설을 짓거나 단계적으로 확장하는 데 적합하다.
-      도로와 용수 등 기반 시설이 이미 조성된 경우가 많고, 도심 대비 지가가
-      낮아 사업비를 절감할 수 있다. 전력과 부지라는 데이터센터의 두 핵심 조건이
-      한 곳에서 충족되는 셈이다.
+      구조고도화사업은 이 문제에 대한 법의 답이다. 산업집적법은 입주업종의 부가가치를 높이고 기업지원서비스와 기반시설을 확충해, 기업을 끌어들이고 입주기업의 경쟁력을 높이는 사업으로 정의한다(제2조제11호).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제2조·제45조의2 등.">[4]</a></sup> 새 땅을 만드는 사업이 아니라, 있는 땅의 쓰임을 바꾸는 사업이다.
     </p>
 
-
-    <h2 id="sec-zone">산업단지의 용도별 구역</h2>
+    <p>
+      이미 준공인가를 마친 산업단지가 대상이다. 입주 업종을 고부가가치화하거나 산업을 재배치해야 할 때, 기반시설을 고치고 늘려야 할 때, 또는 관리권자가 필요하다고 인정할 때 문을 연다(제45조의2제1항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제45조의2제1항.">[4]</a></sup>
+    </p>
 
     <p>
-      산업단지의 산업용지는 관리기본계획에서 용도별 구역으로 구분되어 관리된다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제33조" target="_blank" rel="noopener">산업집적법 제33조제7항제3호·제8항</a>).
-      데이터센터의 개발 가능 여부는 부지가 어느 구역에 속하는지에 따라 갈리며,
-      이 구분이 뒤에서 다룰 용도구역 변경 문제의 출발점이 된다.
+      2009년 반월·시화, 구미, 남동, 익산 네 개 단지의 시범사업이 출발이었다. 한국산업단지공단이 2024년 10월 밝힌 집계로는 전국 131개 산업단지에서 342개 사업이 추진됐고, 이 가운데 77개가 끝났다.&#8288;<sup class="cite"><a href="#ref-5" title="아시아투데이 (2024.10.27). 산업단지 구조고도화사업 누적 추진 실적 집계.">[5]</a></sup>
+    </p>
+
+    <h3>헷갈리기 쉬운 세 가지 계획</h3>
+
+    <p>
+      실무에서는 이름이 비슷한 세 계획이 자주 섞인다. 개별 개발사업에서 승인과 변경승인의 대상이 되는 문서는 두 번째다.
     </p>
 
     <figure class="table-wrap">
-      <table>
+      <table class="matrix">
         <thead>
           <tr>
-            <th>구역</th>
-            <th>내용</th>
+            <th>계획명</th>
+            <th>수립 주체</th>
+            <th>담는 내용과 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>구조고도화계획</td>
+            <td>시·도지사</td>
+            <td>착공 후 20년이 지난 일정 규모 이상 단지의 10년 단위 밑그림 (제45조의2제2항)</td>
+          </tr>
+          <tr>
+            <td>구조고도화사업계획</td>
+            <td>사업시행자</td>
+            <td>개별 사업의 위치·면적, 토지이용, 재원, 개발이익 재투자 · 관리권자 승인 대상 (제45조의2제4항)</td>
+          </tr>
+          <tr>
+            <td>재생계획</td>
+            <td>재생사업지구 지정권자</td>
+            <td>산업입지법에 따른 산업단지 재생사업의 계획 · 근거 법률이 다른 별개 제도</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+
+
+    <h2 id="sec-power">승인 한 번으로 무엇이 바뀌고, 무엇이 남나</h2>
+
+    <p>
+      산업단지의 땅은 관리기본계획이 정한 용도별 구역에 묶여 있다. 단지의 구역과 입주업종을 정해 두는 기본 문서다. 어느 구역에 속하느냐에 따라 들어올 수 있는 시설도, 지은 뒤 적용되는 규칙도 갈린다.
+    </p>
+
+    <figure class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>용도별 구역</th>
+            <th>주된 용도</th>
+            <th>임대·처분 제한</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>산업시설구역</td>
-            <td>산업의 합리적 배치와 공장의 원활한 설립을 통해 기업의 생산활동을 지원하는 구역 (용도별로 세분 가능)</td>
-          </tr>
-          <tr>
-            <td>지원시설구역</td>
-            <td>산업단지에 입주한 업체와 근로자를 지원하는 구역</td>
-          </tr>
-          <tr>
-            <td>공공시설구역</td>
-            <td>입주업체의 원활한 생산활동을 지원하기 위해 공공목적으로 설치된 시설 구역</td>
-          </tr>
-          <tr>
-            <td>녹지구역</td>
-            <td>환경오염 최소화와 근로자의 휴식·운동 등 여가공간 확보를 위해 설치한 구역</td>
+            <td>공장과 지식산업·정보통신산업 등 입주기업체의 사업</td>
+            <td>적용</td>
           </tr>
           <tr>
             <td>복합구역</td>
-            <td>기업·연구소·대학·기업지원시설 등을 하나의 구역에 집적하는 구역 (입주기업체 건축물 연면적이 구역 내 전체 연면적의 50% 이상이어야 함)</td>
-          </tr>
-        </tbody>
-      </table>
-    </figure>
-
-
-    <h2 id="sec-def">산업단지 구조고도화사업과 데이터센터</h2>
-
-    <p>
-      구조고도화사업은 산업단지 입주업종의 고부가가치화, 기업지원서비스 강화,
-      산업집적기반시설·산업기반시설 및 공공시설의 유지·보수·개량·확충 등을 통해
-      기업체 유치를 촉진하고 입주기업체의 경쟁력을 높이기 위한 사업이다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제2조" target="_blank" rel="noopener">산업집적법 제2조제11호</a>).
-    </p>
-
-    <p>
-      법은 다음 세 가지 경우에 사업을 인정한다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제45조의2" target="_blank" rel="noopener">산업집적법 제45조의2제1항</a>).
-    </p>
-
-    <ol>
-      <li>
-        산업 여건의 변화나 주변 지역의 도시화 등으로 산업단지의 업종
-        고부가가치화 및 산업재배치가 필요한 경우
-      </li>
-      <li>
-        입주기업체의 경영활동을 지원하기 위해 산업기반시설·산업집적기반시설·
-        공공시설 등의 유지·보수·개량·확충이 필요한 경우
-      </li>
-      <li>
-        그 밖에 입주기업체 지원과 산업단지 경쟁력 강화를 위해 관리권자가
-        필요하다고 인정하는 경우
-      </li>
-    </ol>
-
-    <h3>데이터센터를 가능하게 하는 근거 — 제1호</h3>
-
-    <p>
-      데이터센터 개발은 이 가운데 제1호에 주로 근거한다. 노후한 제조기반을
-      고부가가치 디지털 인프라로 대체하는 것은 '업종의 고부가가치화 및 산업재배치'에
-      해당하기 때문이다. 한국산업단지공단도 데이터센터·지식산업센터 공급을
-      '입주업종 고도화·디지털 전환' 지원 사업으로 분류한다. 특정 사업의 인정 범위를
-      보충적으로 넓힐 때는 관리권자의 인정 사유인 제3호가 함께 활용된다. 제2호는
-      기존 기반시설의 유지·보수·확충에 관한 것이어서 신규 데이터센터 도입의 직접
-      근거로는 제1호가 중심이 된다.
-    </p>
-
-    <h3>2009년 이후 실적과 데이터센터 활용</h3>
-
-    <p>
-      구조고도화사업은 2009년 반월시화·구미·남동·익산 4개 단지의 시범사업으로
-      출발했다. 한국산업단지공단 집계 기준 2024년에는 전국 131개 산업단지에서
-      342개 사업이 진행 중이었고 이 가운데 77개가 완료됐다. 스마트공장 도입과
-      산업단지 디지털 전환 수요가 커진 2019년 이후에는 데이터센터가 새로운 활용
-      유형으로 등장했으며, 같은 집계 기준 데이터센터 12개(단독형 10개, 복합시설형
-      2개)가 선정되어 건립이 진행됐다.
-    </p>
-
-    <figure class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>구분</th>
-            <th>내용</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>데이터센터 선정 규모</td>
-            <td>2019년 이후 12개 (단독형 10개 · 복합시설형 2개)</td>
+            <td>기업·연구소·대학·지원시설을 한곳에 모은 구역</td>
+            <td>적용</td>
           </tr>
           <tr>
-            <td>대표 사례 ①</td>
-            <td>코람코 가산 IDC — 서울디지털국가산업단지(가산)</td>
-          </tr>
-          <tr>
-            <td>대표 사례 ②</td>
-            <td>안산 성곡동 데이터센터 — 시화국가산업단지 고도화의 일환</td>
+            <td>지원시설구역</td>
+            <td>입주기업체와 근로자를 지원하는 시설</td>
+            <td>적용 제외</td>
           </tr>
         </tbody>
       </table>
       <p class="table-caption">
-        한국산업단지공단 집계(2024년) 기준. 데이터센터 12건의 공식 개별 명단은
-        공개되어 있지 않으며, 위 대표 사례는 공개 자료로 확인되는 것을 정리한 것이다.
+        이 밖에 공공시설구역과 녹지구역이 있다(제33조제8항). 임대·처분 제한(제38조의2·제39조)은 법이 ‘산업시설구역등’으로 묶어 부르는 산업시설구역과 복합구역에 적용된다(제12조제1항·제33조제8항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제12조·제33조·제38조의2·제39조.">[4]</a></sup>
       </p>
     </figure>
 
-
-    <h2 id="sec-actor">추진 주체와 절차</h2>
-
     <p>
-      사업시행자는 국가·지방자치단체, 관리기관, 그리고 이들과 민간기업이 함께
-      출자해 설립한 법인 등이 될 수 있다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제45조의3" target="_blank" rel="noopener">산업집적법 제45조의3</a>).
-      민간이 참여하는 법인의 경우 국가·지자체 및 관리기관의 출자비율이 20% 이상이어야
-      한다. 사업시행자는 사업의 일부를 대행사업자에게 맡길 수 있으며, 해당 산업단지의
-      토지소유자나 요건을 갖춘 민간 출자 법인이 대행사업자가 된다.
-    </p>
-
-    <h3>데이터센터 개발은 왜 민간 출자 법인이 시행하는가</h3>
-
-    <p>
-      데이터센터 구조고도화사업은 국가·지자체나 관리기관이 직접 시행하기보다
-      민간이 출자한 법인 또는 민간 대행사업자가 맡는 경우가 대부분이다. 이유는
-      크게 두 가지다.
+      구조고도화사업의 힘은 여기서 나온다. 사업계획이 승인·고시되면 그 범위에서 관리기본계획이 변경된 것으로 본다(제45조의2제10항). 산업시설구역이던 땅이 지원시설구역으로 바뀔 수 있다는 뜻이다. 관계기관과 미리 협의했다면 산업단지개발계획의 변경과 건축허가도 함께 처리된다(제45조의4).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제45조의2제10항·제45조의4.">[4]</a></sup>
     </p>
 
     <p>
-      첫째, 재원의 문제다. 국가 예산만으로 노후 산업단지 전체를 현대화하기는
-      어렵다. 정부는 토지 용도규제 완화 등 제도적 지원으로 민간의 자발적 투자를
-      유도하는 방향을 택했고, 초기 구조고도화사업 단계에서부터 상당수 사업이
-      순수 민간자본으로 추진됐다.
+      지을 수 있는 시설의 폭도 넓다. 시행령은 공장과 지식산업센터에 더해 기숙사, 판매시설, 업무시설, 호텔 등을 열거하고, 마지막에 ‘관리권자가 필요하다고 인정하는 시설’을 두었다(시행령 제58조의2제1항).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제58조의2제1항.">[6]</a></sup> 목록에 이름이 없는 데이터센터는 이 마지막 조항을 통해 들어올 수 있다.
     </p>
 
     <p>
-      둘째, 데이터센터는 대규모 자본과 전문 운영 역량을 요구하는 수익형 자산이다.
-      자산운용사가 조성한 펀드가 SPC·PFV 같은 사업시행법인에 투자하고, 그 법인이
-      개발과 소유를 맡는 구조가 자연스럽게 형성된다. 공공이 직접 데이터센터를
-      건설·운영할 유인과 역량은 크지 않다.
+      다만 만능은 아니다. 구조고도화사업지구는 이미 추진된 곳까지 합쳐 단지 전체 면적의 30%를 넘지 못한다. 국토계획법상 용도지역의 변경 역시 이 승인만으로는 되지 않는다. 지원시설구역으로 바꿔 임대의 족쇄를 풀더라도, 건물을 얼마나 크게 지을 수 있는지 정하는 건폐율·용적률 상한은 여전히 기존 용도지역의 틀 안에 남는다.
     </p>
 
-    <h3>관리권자</h3>
+
+    <h2 id="sec-how">공단이 시행하고, 민간이 대행한다</h2>
 
     <p>
-      관리권자는 산업단지 종류에 따라 나뉜다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제30조" target="_blank" rel="noopener">산업집적법 제30조제1항</a>).
+      법이 허용한 사업시행자는 국가와 지방자치단체, 관리기관, 한국산업단지공단 같은 공공기관과 민관 합동 출자 법인뿐이다(제45조의3제1항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제45조의3제1항.">[4]</a></sup> 민간기업이 단독으로 시행자가 될 수는 없다. 대신 시행자는 사업의 일부를 토지소유자나 민간 출자 법인에 맡길 수 있다.
     </p>
 
-    <figure class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>산업단지 종류</th>
-            <th>관리권자</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>국가산업단지</td>
-            <td>산업통상부장관</td>
-          </tr>
-          <tr>
-            <td>일반산업단지 · 도시첨단산업단지</td>
-            <td>시 · 도지사 (시·군·구청장이 지정한 경우 해당 시장·군수·구청장)</td>
-          </tr>
-          <tr>
-            <td>농공단지</td>
-            <td>시장 · 군수 또는 구청장</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="table-caption">
-        관리기관은 관리권자 본인 또는 관리권자로부터 관리업무를 위임·위탁받은
-        지방자치단체의 장, 공단·산업단지관리공단, 입주기업체협의회 등이다
-        (산업집적법 제30조제2항).
-      </p>
+    <p>
+      데이터센터가 이 방식을 쓴다. 뒤에서 볼 아홉 곳의 법률상 사업시행자는 모두 한국산업단지공단이고, 민간은 대행사업자로 참여한다. 대행 법인은 토지사용승낙을 받고, 자본금 5억원 이상을 갖추며, 참여한 민간기업마다 10% 이상을 출자해야 한다(산업단지 관리지침 제19조제2항).&#8288;<sup class="cite"><a href="#ref-7" title="산업단지 관리지침 제14조·제19조.">[7]</a></sup>
+    </p>
+
+    <figure class="fig chart">
+      <svg viewBox="0 0 720 356" role="img" aria-label="산업단지 구조고도화사업의 민간대행 구조. 관리권자가 사업계획을 승인하고 고시하면 한국산업단지공단이 사업시행자로서 민간대행사업자와 대행 계약을 맺는다. 관계기관 협의로 건축허가 등이 의제되며, 대상 부지는 용도별 구역이 변경되고 개발이익 일부가 산업단지에 재투자된다.">
+        <defs>
+          <marker id="ic-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker>
+          <marker id="ic-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker>
+          <marker id="ic-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8c8f"/></marker>
+        </defs>
+
+        <text class="c-title" x="24" y="24">구조고도화사업의 민간대행 구조와 자금·승인 흐름</text>
+
+        <!-- 관리권자 ↔ 사업시행자 -->
+        <polyline points="325,102 325,156" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#ic-blue)"/>
+        <text class="c-pay" x="317" y="134" text-anchor="end">사업계획 승인·고시</text>
+        <polyline points="385,158 385,104" fill="none" stroke="#8a8c8f" stroke-width="1.4" marker-end="url(#ic-gray)"/>
+        <text class="c-lab" x="393" y="134" text-anchor="start">승인·준공 신청</text>
+
+        <!-- 관계기관 → 사업시행자 -->
+        <polyline points="178,198 253,198" fill="none" stroke="#8a8c8f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ic-gray)"/>
+        <text class="c-lab" x="216" y="188" text-anchor="middle">협의·의제</text>
+
+        <!-- 사업시행자 ↔ 민간대행사업자 -->
+        <polyline points="455,180 538,180" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#ic-ink)"/>
+        <text class="c-lab" x="497" y="172" text-anchor="middle">대행 계약</text>
+        <polyline points="540,214 457,214" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#ic-blue)"/>
+        <text class="c-svc" x="497" y="232" text-anchor="middle">자금조달·시행</text>
+
+        <!-- 사업시행자 → 대상 부지 -->
+        <polyline points="318,238 318,284" fill="none" stroke="#7d9ccf" stroke-width="1.4" marker-end="url(#ic-blue)"/>
+        <text class="c-svc" x="310" y="266" text-anchor="end">구역 변경 효력</text>
+
+        <!-- 민간대행사업자 → 대상 부지 (개발이익 재투자) -->
+        <polyline points="618,238 618,310 442,310" fill="none" stroke="#3d63a8" stroke-width="1.4" marker-end="url(#ic-blue)"/>
+        <text class="c-pay" x="530" y="302" text-anchor="middle">개발이익 재투자</text>
+        <text class="c-sub" x="530" y="326" text-anchor="middle">수도권 25%↑ · 비수도권 12.5%↑</text>
+
+        <!-- Nodes -->
+        <rect x="255" y="46" width="200" height="56" fill="#c9eed3" stroke="#8fcca0"/>
+        <text class="n1" x="355" y="69" text-anchor="middle">관리권자</text>
+        <text class="n2" x="355" y="89" text-anchor="middle">산업통상부장관 · 시·도지사</text>
+
+        <rect x="24" y="160" width="154" height="76" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="101" y="191" text-anchor="middle">관계기관·지자체</text>
+        <text class="n2" x="101" y="211" text-anchor="middle">개발계획 변경·건축허가</text>
+
+        <rect x="255" y="158" width="200" height="80" fill="#3a3c3f" stroke="#18191a"/>
+        <text class="d1" x="355" y="187" text-anchor="middle">사업시행자 (공공)</text>
+        <text class="d2" x="355" y="206" text-anchor="middle">한국산업단지공단 등</text>
+        <text class="d2" x="355" y="224" text-anchor="middle">법률상 시행 주체</text>
+
+        <rect x="540" y="158" width="156" height="80" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="618" y="187" text-anchor="middle">민간대행사업자</text>
+        <text class="n2" x="618" y="206" text-anchor="middle">PFV · 토지소유자</text>
+        <text class="n2" x="618" y="224" text-anchor="middle">자본금 5억원 이상</text>
+
+        <rect x="196" y="286" width="244" height="48" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="318" y="307" text-anchor="middle">대상 부지 (산업단지)</text>
+        <text class="n2" x="318" y="324" text-anchor="middle">관리기본계획 변경 · 기반시설 확충</text>
+      </svg>
+      <figcaption><b>Figure 1</b> 구조고도화사업의 민간대행 구조. 법률상 시행자는 공단이지만 자금조달과 개발·재투자 부담은 민간대행사업자가 진다.</figcaption>
     </figure>
-
-    <h3>사업 절차</h3>
-
-    <p>
-      구조고도화사업은 공모에서 준공 인가까지 단계적으로 진행된다. 각 단계의
-      내용은 다음과 같다.
-    </p>
 
     <figure class="flow">
       <ol class="flow-steps">
         <li class="flow-step">
           <div class="flow-num">1</div>
           <div class="flow-body">
-            <div class="flow-title">공모</div>
+            <div class="flow-title">공모와 대행 신청</div>
             <p class="flow-desc">
-              관리기관(산업단지관리공단)이 구조고도화 대행사업자를 공모한다.
-              대상 부지, 사업 유형, 참가 자격 등이 공고된다.
+              공단이 민간대행사업자를 모집한다. 신청자는 자금조달과 개발이익 재투자 계획을 함께 제출한다(시행령 제58조의4).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제58조의4.">[6]</a></sup>
             </p>
           </div>
         </li>
         <li class="flow-step">
           <div class="flow-num">2</div>
           <div class="flow-body">
-            <div class="flow-title">심의 · 사업자 선정</div>
+            <div class="flow-title">심사와 대행 계약</div>
             <p class="flow-desc">
-              대행사업계획 심의위원회가 제출된 사업계획을 심의하고 대행사업자를
-              선정한다. 사업 목적·계획의 타당성과 개발 방향이 검토된다.
+              공단이 공공성과 추진 가능성을 따져 대행사업자를 선정한다. 계약은 승인받은 사업계획의 범위 안에 있어야 한다(관리지침 제19조제3항).&#8288;<sup class="cite"><a href="#ref-7" title="산업단지 관리지침 제19조제3항.">[7]</a></sup>
             </p>
           </div>
         </li>
         <li class="flow-step">
           <div class="flow-num">3</div>
           <div class="flow-body">
-            <div class="flow-title">대행 계약 체결</div>
+            <div class="flow-title">사업계획 승인과 고시</div>
             <p class="flow-desc">
-              선정된 대행사업자가 산업단지관리공단과 구조고도화 대행 계약을
-              체결한다. 사업 범위와 역할, 정산 원칙이 확정된다.
+              국가산업단지는 산업통상부장관, 일반산업단지는 원칙적으로 시·도지사가 승인한다. 입주기업과 지자체의 의견을 듣고 관계기관과 협의한다(제45조의2제7항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제45조의2제7항.">[4]</a></sup>
             </p>
           </div>
         </li>
         <li class="flow-step">
           <div class="flow-num">4</div>
           <div class="flow-body">
-            <div class="flow-title">사업계획 승인 · 고시</div>
+            <div class="flow-title">시행과 변경승인</div>
             <p class="flow-desc">
-              관리권자가 구조고도화사업계획을 승인하고 고시한다. 용도별 구역
-              변경이 따르면 관리기본계획의 변경 사항이 되며, 준공인가를 받은
-              산업단지의 경우 산업단지지정권자 및 관계 행정기관과 협의한다
-              (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제33조" target="_blank" rel="noopener">산업집적법 제33조제3항</a>).
-              이 단계에서 추정 개발이익을 산정한다.
+              사업지구의 위치·면적, 시행자, 토지이용계획을 바꾸려면 다시 승인을 받는다(시행령 제58조의2제3항).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제58조의2제3항.">[6]</a></sup>
             </p>
           </div>
         </li>
         <li class="flow-step">
           <div class="flow-num">5</div>
           <div class="flow-body">
-            <div class="flow-title">사업 시행</div>
+            <div class="flow-title">준공인가와 개발이익 정산</div>
             <p class="flow-desc">
-              승인된 계획에 따라 시설을 설치·건설한다. 데이터센터의 경우 이
-              단계에서 전력·냉방 등 설비를 갖춘 건축이 이루어진다.
-            </p>
-          </div>
-        </li>
-        <li class="flow-step">
-          <div class="flow-num">6</div>
-          <div class="flow-body">
-            <div class="flow-title">준공 인가 · 개발이익 정산</div>
-            <p class="flow-desc">
-              준공인가를 신청하고 개발이익을 정산한다. 민간이 대행하는 경우
-              개발이익의 25%(수도권 밖 12.5%) 이상을 재투자하고, 용도구역 변경으로
-              발생한 지가상승분은 기부하거나 재투자로 갈음한다.
+              준공인가를 신청하면서 개발이익을 정산한다. 재투자는 준공인가일 전까지 마치는 것이 원칙이나, 현금 재투자금이 1천만원을 넘고 보증서를 내면 준공인가일부터 3년 범위에서 연기하거나 5년 범위에서 분할 납부할 수 있다(시행령 제58조의5제6항).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제58조의5제6항.">[6]</a></sup>
             </p>
           </div>
         </li>
       </ol>
     </figure>
 
-
-    <h2 id="sec-38">산업단지 임대사업의 문턱 — 제38조의2</h2>
+    <h3>오른 땅값의 일부는 산업단지로 돌아간다</h3>
 
     <p>
-      데이터센터를 산업단지에서 운영하려면 소유와 운영을 분리하는 구조가
-      문제가 된다. 산업시설구역등에서 산업용지 및 공장등의 임대사업을 하려는 자는
-      공장설립등의 완료신고 또는 사업개시의 신고를 한 후에 관리기관과 입주계약을
-      체결해야 한다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제38조의2" target="_blank" rel="noopener">산업집적법 제38조의2제1항 본문</a>).
-      즉 임대는 신고 이후에야 가능한 후행 절차로 설계되어 있다.
+      구역이 바뀌면 대개 땅값이 오른다. 법은 그 이익의 일부를 산업단지에 다시 쓰게 한다. 수도권은 개발이익의 25% 이상, 비수도권은 12.5% 이상이다(시행령 제58조의5제4항).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제58조의5제4항·별표 5.">[6]</a></sup> 현금 납부뿐 아니라 단지 안의 기반·공공시설 설치나 분양가 인하 등의 방식으로도 이행할 수 있다(같은 조 제5항).
+    </p>
+
+    <div class="formula">
+      <div class="eq">
+        <b>개발이익</b> = 준공기준지가 − ( 수립기준지가 + 정상지가상승분 + 지출비용 )
+      </div>
+      <div class="eq-note">
+        시행령 별표 5 · 사업계획 승인 시 추정하고, 준공인가 신청 시 정산
+      </div>
+    </div>
+
+    <p>
+      가령 준공기준지가가 150억원, 수립기준지가가 100억원, 정상지가상승분이 8억원, 지출비용이 2억원이라면 개발이익은 40억원이다. 수도권에서는 10억원, 비수도권에서는 5억원 이상을 재투자해야 한다.
     </p>
 
     <p>
-      이 순서에는 입법 취지가 있다. 제38조의2는 원래 분양가격이 높아 산업단지를
-      분양받기 어려운 영세중소기업이 저렴하게 산업용지·공장을 확보하도록
-      실수요자 중심 공급의 예외로 임대사업을 허용한 규정이다. 그 대신 투기 목적의
-      임대 수요가 실수요자 공급을 잠식하지 못하도록, 임대를 하려면 먼저
-      완료신고 또는 사업개시 신고라는 '사업수행 요건'을 갖추도록 강화했다.
+      이 산식은 토지만 본다. 빼 주는 비용도 취득세와 감정평가비용뿐이다. 데이터센터처럼 건물과 설비에 돈이 몰리는 사업이라도 공사비로 개발이익을 줄일 수는 없다. 착공부터 준공까지 3~4년 사이 땅값이 예상보다 가파르게 오르면, 승인 당시 추정치와 정산액의 차이만큼 준공 시점에 추가 현금이 빠져나갈 위험도 생긴다.
+    </p>
+
+
+    <h2 id="sec-routes">데이터센터가 산업단지에 들어가는 세 가지 길</h2>
+
+    <p>
+      데이터센터를 지을 땅의 첫 조건은 전기다. 산업단지에는 공장을 위해 깔아 둔 변전소와 송배전망이 가깝고, 큰 건물을 앉힐 넓은 획지가 이미 나뉘어 있다. 주거지와 떨어져 있어 민원 부담도 상대적으로 작다. 산업단지 쪽에도 이유가 있다. 실제 고시는 사업 목적으로 노후 단지의 산업구조 재편과 IT 인프라 확충을 적는다. 공장이 떠난 자리를 무엇으로 채울 것인가라는 물음에 데이터센터가 하나의 답으로 올라온 셈이다.
     </p>
 
     <p>
-      본문의 예외(단서)는 매우 좁다. 부분가동 공장에 태양에너지 발전사업자에게
-      임대하는 경우, 그리고 한국자산관리공사가 입주기업체의 재무구조 개선을 위해
-      취득한 산업용지·공장을 임대하는 경우 두 가지뿐이다. 임대만을 목적으로 들어오는
-      데이터센터 투자기구는 어느 예외에도 해당하지 않는다.
+      문제는 데이터센터가 공장이 아니라는 데 있다. 건축법에서는 방송통신시설로 분류되고, 산업집적법에서는 운영하는 사람이 누구냐에 따라 정보통신산업이 되기도 하고 부동산임대업이 되기도 한다. 사업 구조에 따라 길은 셋으로 갈린다.
+    </p>
+
+    <div class="mini-grid">
+      <div class="mini-card">
+        <div class="kicker">01 · 그대로 입주</div>
+        <strong>소유자가 직접 운영</strong>
+        <p>정보통신산업으로 산업시설구역에 입주한다. 관리기본계획의 허용 업종부터 확인해야 한다.</p>
+      </div>
+      <div class="mini-card">
+        <div class="kicker">02 · 구조고도화</div>
+        <strong>투자기구가 짓고 임대</strong>
+        <p>지원시설구역으로 바꿔 임대 제한을 푼다. 공모·대행 요건과 재투자 부담이 뒤따른다.</p>
+      </div>
+      <div class="mini-card">
+        <div class="kicker">03 · 특별법</div>
+        <strong>요건 충족 AI 데이터센터</strong>
+        <p>2027년 3월 10일 시행. 확정될 시행령의 인정 기준과 임대 제한 잔존 여부가 관건이다.</p>
+      </div>
+    </div>
+
+    <figure class="fig chart">
+      <svg viewBox="0 0 720 318" role="img" aria-label="산업단지 데이터센터의 세 가지 진입 경로. 직접 운영은 산업시설구역 입주로 이어지며 임대와 처분 제한이 적용된다. 투자기구 임대형은 구조고도화사업으로 지원시설구역 전환을 거치며 승인 시점과 개발이익 재투자가 관건이다. AI 데이터센터 특별법 경로는 입주와 비수도권 전력 평가를 완화하지만 임대 제한 쟁점이 남는다.">
+        <defs>
+          <marker id="rt-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker>
+          <marker id="rt-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d63a8"/></marker>
+        </defs>
+
+        <text class="c-title" x="24" y="24">산업단지 데이터센터의 진입 경로와 핵심 분기</text>
+
+        <!-- Left to Middle connectors -->
+        <polyline points="154,162 192,162 192,80 236,80" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#rt-ink)"/>
+        <polyline points="154,162 236,162" fill="none" stroke="#3d63a8" stroke-width="1.6" marker-end="url(#rt-blue)"/>
+        <polyline points="154,162 192,162 192,244 236,244" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#rt-ink)"/>
+
+        <text class="c-lab" x="214" y="72" text-anchor="middle">직접</text>
+        <text class="c-pay" x="214" y="154" text-anchor="middle">임대</text>
+        <text class="c-lab" x="214" y="236" text-anchor="middle">AI</text>
+
+        <!-- Middle to Right connectors -->
+        <polyline points="446,80 506,80" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#rt-ink)"/>
+        <polyline points="446,162 506,162" fill="none" stroke="#3d63a8" stroke-width="1.6" marker-end="url(#rt-blue)"/>
+        <polyline points="446,244 506,244" fill="none" stroke="#18191a" stroke-width="1.4" marker-end="url(#rt-ink)"/>
+
+        <!-- Left Node -->
+        <rect x="24" y="114" width="130" height="96" fill="#3a3c3f" stroke="#18191a"/>
+        <text class="d1" x="89" y="150" text-anchor="middle">데이터센터</text>
+        <text class="d2" x="89" y="170" text-anchor="middle">사업자·PFV</text>
+        <text class="d2" x="89" y="188" text-anchor="middle">운영·소유 분기</text>
+
+        <!-- Middle Nodes -->
+        <rect x="238" y="48" width="208" height="64" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="342" y="73" text-anchor="middle">① 그대로 입주</text>
+        <text class="n2" x="342" y="93" text-anchor="middle">산업시설구역 · 정보통신산업</text>
+
+        <rect x="238" y="130" width="208" height="64" fill="#c9eed3" stroke="#8fcca0"/>
+        <text class="n1" x="342" y="155" text-anchor="middle">② 구조고도화사업</text>
+        <text class="n2" x="342" y="175" text-anchor="middle">지원시설구역 전환 · 민간대행</text>
+
+        <rect x="238" y="212" width="208" height="64" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="342" y="237" text-anchor="middle">③ AI 데이터센터 특별법</text>
+        <text class="n2" x="342" y="257" text-anchor="middle">2027.3. 시행 · 기준 충족 시</text>
+
+        <!-- Right Nodes -->
+        <rect x="508" y="48" width="188" height="64" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="602" y="73" text-anchor="middle">임대·처분 제한 적용</text>
+        <text class="n2" x="602" y="93" text-anchor="middle">업종 허용·5년 제한 확인</text>
+
+        <rect x="508" y="130" width="188" height="64" fill="#ffffff" stroke="#3d63a8"/>
+        <text class="n1" x="602" y="155" text-anchor="middle">임대·처분 제한 배제</text>
+        <text class="n2" x="602" y="175" text-anchor="middle">승인 시점·재투자·공개모집</text>
+
+        <rect x="508" y="212" width="188" height="64" fill="#ffffff" stroke="#18191a"/>
+        <text class="n1" x="602" y="237" text-anchor="middle">입주·전력 문턱 완화</text>
+        <text class="n2" x="602" y="257" text-anchor="middle">제38조의2 임대 쟁점 잔존</text>
+
+        <text class="c-sub" x="696" y="302" text-anchor="end">파란 경로가 수도권 임대형 데이터센터 개발의 주된 통로로 쓰여 왔다.</text>
+      </svg>
+      <figcaption><b>Figure 2</b> 산업단지 데이터센터 진입 경로별 규제 차이. 소유와 운영을 분리하는 순간 첫 번째 길은 좁아진다.</figcaption>
+    </figure>
+
+    <h3>① 정보통신산업으로 그대로 입주한다</h3>
+
+    <p>
+      시행령은 산업단지에 입주할 수 있는 정보통신산업에 ‘자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업’을 넣었다(시행령 제6조제3항제3호).&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제6조제3항제3호.">[6]</a></sup> 서버를 두고 서비스를 파는 사업이라면 산업시설구역에 들어갈 근거가 있다. 구역을 바꿀 필요도 없다.
     </p>
 
     <p>
-      데이터센터는 공장이 아니므로 입주계약 → 준공 → 사업개시의 순서를 따른다.
-      사업개시 신고는 단순 수리가 아니라 시설 설치가 사업계획서 내용과 맞는지
-      확인하는 실질 심사다. 문제는 입주계약상 업종이 호스팅업인데 실제 운영이
-      PFV(소유)와 운영사(운영)로 나뉜 임대 구조인 경우다. 이때 관리기관은 PFV가
-      하는 일을 호스팅업이 아니라 임대로 볼 여지가 크고, 그 순간 제38조의2의
-      선행요건이 작동해 사업개시 신고가 막힌다.
+      다만 단지마다 사정이 다르다. 포항블루밸리는 산업시설용지 안에 데이터센터 몫으로 9만 1,535㎡를 따로 떼어 놓았다.&#8288;<sup class="cite"><a href="#ref-8" title="포항블루밸리 국가산업단지 관리기본계획 (산업통상부고시).">[8]</a></sup> 반대로 당진 석문의 AI 데이터센터 예정지는 자동차·트레일러 제조업만 받는다. 정부는 2027년 1분기를 목표로 이곳의 업종 제한을 푸는 관리기본계획 변경을 추진하고 있다.&#8288;<sup class="cite"><a href="#ref-9" title="뉴스핌 (2026.12.09). 당진 석문 국가산단 AI 데이터센터 지원 방안.">[9]</a></sup>
     </p>
 
-
-    <h2 id="sec-gate">두 개의 관문을 확정한 법제처 해석</h2>
+    <h3>② 구조고도화사업으로 땅의 구역을 바꾼다</h3>
 
     <p>
-      제38조의2가 데이터센터 임대구조를 어떻게 막는지는 추상적 해석이 아니라
-      법제처의 두 법령해석으로 구체화되어 있다. 두 해석은 서로 다른 관문을 각각
-      확정한다.
+      자산운용사가 세운 회사가 건물을 짓고, 전문 운영사가 빌려 쓰는 사업이라면 첫 번째 길이 좁아진다. 산업시설구역에는 임대를 묶는 규칙이 있기 때문이다. 그래서 구조고도화사업으로 부지를 지원시설구역으로 바꾸는 방식이 널리 쓰인다.
     </p>
-
-    <h3>관문 1 — 업종 (법제처 법령해석 23-1030, 2023. 12. 15.)</h3>
 
     <p>
-      부동산임대업이 관리기본계획상 입주대상업종에 포함되지 않은 산업단지에서,
-      지식산업센터를 공장 용도로 분양받아 고유사업으로 입주계약을 맺고 사업개시
-      신고까지 한 자가 그 사업장을 제3자에게 임대하기 위해 '부동산임대업'으로
-      다시 입주계약을 체결할 수 있는지가 쟁점이었다. 법제처는 체결할 수 없다고
-      회신했다. 임대업으로 입주계약을 맺으려면 부동산임대업이 해당 산업단지의
-      관리기본계획상 입주대상업종에 포함되어 있어야 하기 때문이다.
+      구역이 바뀌어도 절차는 남는다. 지원시설구역에서 임대하려면 임대업으로 입주계약을 맺고, 특별한 사유가 없으면 입주자를 공개로 모집해야 한다(관리지침 제14조).&#8288;<sup class="cite"><a href="#ref-7" title="산업단지 관리지침 제14조.">[7]</a></sup> 운영사 한 곳을 미리 정해 둔 사업이라면 이 예외를 인정받을 수 있는지부터 확인해야 한다.
     </p>
 
-    <h3>관문 2 — 순서·실질 (법제처 법령해석 23-0076, 2023. 7. 2.)</h3>
+    <h3>③ AI 데이터센터 특별법을 기다린다</h3>
 
     <p>
-      산업시설구역등에서 기존 입주기업체가 아닌 자가 공장등을 양수해 임대사업을
-      하려는 경우, 임대사업입주계약을 체결하기 전에 임대업이 아닌 고유사업에 관한
-      사전입주계약이 이루어진 상태여야 하는지가 쟁점이었다. 법제처는 그래야 한다고
-      회신했다. 제38조의2제1항 본문의 '완료신고 또는 사업개시 신고'는 임대업이
-      아닌 고유사업을 수행하기 위한 신고를 의미하고, 같은 항의 '입주계약'은
-      <a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률시행령/제48조의3" target="_blank" rel="noopener">산업집적법 시행령 제48조의3</a>의
-      임대사업입주계약을 의미한다는 것이다. 이 선행요건은 임대만을 목적으로
-      공장등을 분양받거나 매수하는 것을 방지하기 위한 장치다.
+      「인공지능 데이터센터 산업 진흥에 관한 특별법」은 기준에 맞는 AI 데이터센터를 산업시설용지의 정보통신산업 관련 시설로 본다.&#8288;<sup class="cite"><a href="#ref-10" title="인공지능 데이터센터 산업 진흥에 관한 특별법 (2027.03.10 시행 예정).">[10]</a></sup> 첫 번째 길을 법률로 넓혀 준 것에 가깝다. 어디까지 넓어지고 무엇이 남는지는 뒤에서 따로 살펴본다.
     </p>
 
-    <figure class="table-wrap">
+
+    <h2 id="sec-cases">고시에서 확인되는 아홉 곳</h2>
+
+    <p>
+      한국산업단지공단은 2019년 이후 구조고도화사업으로 데이터센터 12개가 선정됐다고 2024년 10월 밝혔다.&#8288;<sup class="cite"><a href="#ref-5" title="아시아투데이 (2024.10.27). 산업단지 구조고도화사업 데이터센터 선정 실적.">[5]</a></sup> 명단은 공개하지 않았지만, 단지별 고시를 열어 보면 개별 사업이 드러난다. 반월·시화와 서울디지털 두 곳에서 아홉 건, 계획 사업비를 더하면 4조 9,164억원(약 4조 9천억원)이다.&#8288;<sup class="cite"><a href="#ref-2" title="산업통상자원부고시 제2024-154호 (반월·시화).">[2]</a></sup>&#8288;<sup class="cite"><a href="#ref-3" title="산업통상자원부고시 제2025-108호 (서울디지털).">[3]</a></sup>&#8288;<sup class="cite"><a href="#ref-11" title="산업통상자원부고시 제2023-92호 (서울디지털 종전 고시).">[11]</a></sup>
+    </p>
+
+    <figure class="table-wrap wide">
       <table>
         <thead>
           <tr>
+            <th>고시상 사업명 (위치)</th>
+            <th>최초 고시</th>
+            <th class="num">면적</th>
+            <th>용도별 구역</th>
+            <th class="num">계획 사업비</th>
+            <th>확인 현황</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>반월스마트테라팩토리 복합시설<span class="cell-sub">안산 원시동 770-3</span></td>
+            <td class="nw">2021. 3. 5.</td>
+            <td class="num">10,169㎡</td>
+            <td>복합구역<span class="cell-sub">일부 공공시설구역</span></td>
+            <td class="num">1,221억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>안산시 그린에너지 복합센터<span class="cell-sub">안산 성곡동 644-2</span></td>
+            <td class="nw">2022. 9. 1.</td>
+            <td class="num">14,804㎡</td>
+            <td>지원시설구역</td>
+            <td class="num">4,530억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>가산동 345-26번지 데이터센터<span class="cell-sub">서울 가산동</span></td>
+            <td class="nw">2023. 5. 11.</td>
+            <td class="num">7,092㎡</td>
+            <td>지원시설구역<span class="cell-sub">산업시설구역에서 변경</span></td>
+            <td class="num">2,883억원</td>
+            <td class="nw">준공인가 (2026.10.)&#8288;<sup class="cite"><a href="#ref-1" title="산업통상부공고 제2026-663호.">[1]</a></sup></td>
+          </tr>
+          <tr>
+            <td>안산시화 글로벌아이디씨<span class="cell-sub">안산 성곡동 668-1</span></td>
+            <td class="nw">2023. 11. 10.</td>
+            <td class="num">16,592㎡</td>
+            <td>지원시설구역</td>
+            <td class="num">8,545억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>안산 시화국가산단 데이터센터<span class="cell-sub">안산 성곡동 712</span></td>
+            <td class="nw">2023. 11. 10.</td>
+            <td class="num">10,448㎡</td>
+            <td>지원시설구역</td>
+            <td class="num">5,327억원</td>
+            <td class="nw">착공 (2026.06.)&#8288;<sup class="cite"><a href="#ref-12" title="딜북 (2026.06). 브룩필드 계열 DCI·코람코 40MW 안산 시화 데이터센터 착공.">[12]</a></sup></td>
+          </tr>
+          <tr>
+            <td>캄스퀘어 아이디씨<span class="cell-sub">안산 성곡동 670-4</span></td>
+            <td class="nw">2024. 10. 4.</td>
+            <td class="num">13,341㎡</td>
+            <td>지원시설구역<span class="cell-sub">산업시설구역에서 변경</span></td>
+            <td class="num">1조 880억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>안산글로벌메타데이터센터<span class="cell-sub">안산 원시동 726-4</span></td>
+            <td class="nw">2024. 10. 4.</td>
+            <td class="num">11,724㎡</td>
+            <td>지원시설구역<span class="cell-sub">산업시설구역에서 변경</span></td>
+            <td class="num">7,549억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>안산글로벌클라우드센터<span class="cell-sub">안산 초지동 624-3</span></td>
+            <td class="nw">2024. 10. 4.</td>
+            <td class="num">11,796㎡</td>
+            <td>지원시설구역<span class="cell-sub">산업시설구역에서 변경</span></td>
+            <td class="num">5,148억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+          <tr>
+            <td>가산데이터센터 개발 및 운영사업<span class="cell-sub">서울 가산동 459-2</span></td>
+            <td class="nw">2025. 7. 3.</td>
+            <td class="num">3,530㎡</td>
+            <td>산업시설구역<span class="cell-sub">변경 없음</span></td>
+            <td class="num">3,081억원</td>
+            <td class="nw">고시 확인</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-caption">
+        반월·시화 고시(제2024-154호), 서울디지털 고시(제2025-108호), 종전 고시(제2023-92호)를 정리했다. 사업비는 고시에 적힌 계획 금액이며, ‘산업시설구역에서 변경’은 고시에 변경이 드러난 경우만 표시했다. 확인 현황은 공개된 준공인가 공고·착공 보도 기준이며, 공단이 집계한 12개와 일대일로 맞는지는 확인되지 않는다.
+      </p>
+    </figure>
+
+    <p>
+      아홉 곳 가운데 일곱 곳이 지원시설구역이다. 산업시설구역에 그대로 남은 것은 가산동 459-2 하나뿐이다. 두 번째 길이 이론이 아니라 실제 개발의 주된 통로였다는 뜻이다.
+    </p>
+
+    <p>
+      성곡동 712가 전형적인 모습을 보여 준다. 코람코자산운용과 브룩필드 계열 운영사 DCI가 프로젝트금융투자회사(PFV, 단일 개발사업을 위해 세우는 특수목적법인)를 통해 짓는 40MW급 데이터센터다. 2023년 11월 승인을 받고 2026년 6월 착공을 알렸다. 코람코는 이 승인을 근거로 리츠와 펀드가 자산을 사거나 임대할 수 있다고 설명해 왔다.&#8288;<sup class="cite"><a href="#ref-13" title="한국경제 (2025.08.13). 안산 시화 데이터센터 투자구조 보도.">[13]</a></sup>&#8288;<sup class="cite"><a href="#ref-12" title="딜북 (2026.06). 안산 시화 40MW AI 데이터센터 착공 보도.">[12]</a></sup>
+    </p>
+
+    <p>
+      눈여겨볼 대목은 입지다. 고시로 확인되는 아홉 곳이 모두 수도권 노후 국가산업단지에 몰려 있다. 땅값이 높고 임대형 투자자 수요가 큰 수도권에서는 개발이익의 25%를 재투자하더라도 구역을 지원시설구역으로 바꾸는 편이 유리하다. 반면 비수도권에서는 포항블루밸리나 당진 석문처럼 관리기본계획으로 데이터센터 전용 구획을 열거나, 뒤에서 볼 매각 후 재임차 예외와 특별법의 전력평가 면제를 활용하는 경로가 더 주목받는다.
+    </p>
+
+
+    <h2 id="sec-issues">착공 전에 맞춰야 할 세 가지 쟁점</h2>
+
+    <p>
+      구역을 바꾸든 그대로 들어가든, 산업단지 안의 데이터센터는 비슷한 지점에서 발목이 잡힌다. 임대, 승인 시점, 그리고 전기와 매각 기한이다. 셋 모두 착공 전에 설계하지 않으면 건물을 다 지은 뒤에는 되돌리기 어렵다.
+    </p>
+
+    <h3>쟁점 하나, 지은 뒤 빌려줄 수 있는가</h3>
+
+    <p>
+      가장 큰 쟁점은 임대다. 산업시설구역과 복합구역에서 임대사업을 하려면 공장설립 완료신고나 사업개시 신고를 먼저 하고, 그 뒤에 임대를 위한 입주계약을 맺어야 한다(제38조의2제1항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제38조의2제1항.">[4]</a></sup> 먼저 자기 사업을 하고, 임대는 그다음이라는 순서다.
+    </p>
+
+    <p>
+      까닭이 있다. 임대는 비싼 분양가를 감당하기 어려운 중소기업이 용지를 빌려 쓸 수 있도록 열어 둔 예외였다. 2009년 개정은 그 예외가 투기로 번지지 않도록 ‘사업수행’이라는 조건을 붙였다. 영세 제조업체를 떠올리고 만든 조항이 수천억원짜리 데이터센터를 만난 셈이다.
+    </p>
+
+    <p>
+      법제처는 2023년 두 차례 해석으로 이 조항의 윤곽을 그렸다. 하나는 업종을, 다른 하나는 순서를 묻는다.&#8288;<sup class="cite"><a href="#ref-14" title="법제처 법령해석 23-0076 (2023.07.02) 및 23-1030 (2023.12.15).">[14]</a></sup>
+    </p>
+
+    <figure class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
             <th>구분</th>
-            <th>관문 1 — 업종</th>
-            <th>관문 2 — 순서·실질</th>
+            <th>업종의 관문</th>
+            <th>순서의 관문</th>
           </tr>
         </thead>
         <tbody>
@@ -599,152 +836,293 @@
             <td>법제처 23-0076 (2023. 7. 2.)</td>
           </tr>
           <tr>
-            <td>요건</td>
-            <td>부동산임대업이 관리기본계획상 입주대상업종에 포함될 것</td>
-            <td>임대사업입주계약 전에 임대가 아닌 고유사업으로 입주계약·사업개시 신고를 실제로 수행할 것</td>
+            <td>다룬 사안</td>
+            <td>임대업이 허용 업종에 없는 단지에서 분양받은 지식산업센터의 임대</td>
+            <td>기존 입주기업체가 아닌 자가 공장 등을 매수해 임대하려는 경우</td>
           </tr>
           <tr>
-            <td>근거</td>
-            <td>산업집적법 제33조제7항제2호 · 제38조</td>
-            <td>산업집적법 제38조의2제1항 · 제39조제6항</td>
+            <td>회신 요지</td>
+            <td>관리기본계획의 입주대상업종에 부동산임대업 포함 필요</td>
+            <td>임대가 아닌 고유사업의 입주계약·사업개시 선행 필요</td>
           </tr>
           <tr>
-            <td>PFV 저촉</td>
-            <td>임대업이 입주업종에 없으면 임대 입주계약 자체가 불가</td>
-            <td>임대만 목적이면 고유사업 선행수행 요건을 충족 불가</td>
+            <td>적용 한계</td>
+            <td>임대업을 허용한 단지에는 그대로 적용 불가</td>
+            <td>신축 사안을 직접 다루지 않았고, 선행 사업 기간도 미정</td>
           </tr>
         </tbody>
       </table>
     </figure>
 
+    <p>
+      업종의 관문은 단지에 따라 이미 열려 있다. 서울디지털과 포항블루밸리의 관리기본계획은 산업시설구역에 부동산임대업을 넣었다. 서울디지털은 여기에 ‘비제조업은 사업개시 이후 가능’이라는 단서를 달았다.&#8288;<sup class="cite"><a href="#ref-8" title="포항블루밸리 관리기본계획.">[8]</a></sup>&#8288;<sup class="cite"><a href="#ref-15" title="서울디지털 국가산업단지 관리기본계획.">[15]</a></sup>
+    </p>
+
+    <p>
+      더 어려운 쪽은 순서의 관문이다. PFV는 직원도 상근 임원도 두지 않는 명목회사다. 애초에 임대수익을 노리고 세운 회사가 ‘먼저 해 오던 고유사업’을 입증하기는 어렵다.
+    </p>
+
+    <p>
+      물론 소유와 운영이 나뉘었다고 모두 임대인 것은 아니다. 고객과 계약하고 전력·냉방의 장애를 책임지는 자가 소유자라면, 운영을 맡겼을 뿐 자기 사업으로 볼 여지가 있다. 건물을 통째로 넘기고 임대료만 받는다면 이야기가 다르다. 갈림길은 명칭보다 계약의 실질에 있다.
+    </p>
+
+    <p>
+      어긴 대가도 가볍지 않다. 변경신고 누락 같은 절차 위반은 500만원 이하 과태료로 끝나지만(제55조), 입주계약 없이 무단으로 임대·처분하거나 관리기관의 시정명령을 따르지 않아 입주계약이 해지된 뒤에도 사업을 이어 가면 형사처벌 대상이 된다(제42조·제52조).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제42조·제52조·제55조.">[4]</a></sup> 임대수익을 담보로 돈을 빌린 PF 사업에는 입주계약 해지 사유 자체가 기한이익상실로 번질 수 있어 훨씬 무겁다.
+    </p>
+
+    <h3>쟁점 둘, 승인은 언제 받아야 하나</h3>
+
+    <p>
+      서울디지털국가산업단지에는 서로 다른 서류를 남긴 두 데이터센터가 있다. 이 글의 첫머리에 나온 건물은 가산동 345-26이다. 2023년 5월 고시로 지원시설구역이 됐고, 2026년 10월 준공인가를 받았다.&#8288;<sup class="cite"><a href="#ref-11" title="산업통상자원부고시 제2023-92호.">[11]</a></sup>&#8288;<sup class="cite"><a href="#ref-1" title="산업통상부공고 제2026-663호.">[1]</a></sup>
+    </p>
+
+    <p>
+      가산동 319-19의 ‘케이스퀘어데이터센터 가산’은 다르다. LF가 출자를 주도한 PFV가 2021년 땅을 샀고 코람코자산운용이 개발을 맡아, 2025년 7월 준공이 알려졌다.&#8288;<sup class="cite"><a href="#ref-16" title="딜사이트. 가산 데이터센터 사업 주체 보도.">[16]</a></sup>&#8288;<sup class="cite"><a href="#ref-17" title="한국경제 (2025.07.24). 케이스퀘어데이터센터 가산 준공 보도.">[17]</a></sup> 그러나 2021년 11월과 2023년 5월, 2025년 7월의 구조고도화사업 고시 어디에도 이 지번은 없다.&#8288;<sup class="cite"><a href="#ref-18" title="산업통상자원부고시 제2021-178호.">[18]</a></sup>&#8288;<sup class="cite"><a href="#ref-3" title="산업통상자원부고시 제2025-108호.">[3]</a></sup>&#8288;<sup class="cite"><a href="#ref-11" title="산업통상자원부고시 제2023-92호.">[11]</a></sup>
+    </p>
+
+    <p>
+      2026년 7월에는 이 사업이 구조고도화사업계획의 변경승인을 빠뜨렸다는 지적이 부동산 업계 칼럼을 통해 제기됐다.&#8288;<sup class="cite"><a href="#ref-19" title="상가114 (2026.07). 구조고도화 변경승인 누락 지적 칼럼.">[19]</a></sup> 고시만 놓고 보면 승인된 계획을 나중에 바꾼 경우보다는, 처음부터 구조고도화사업으로 고시된 적이 없는 경우에 가깝다.
+    </p>
+
+    <p>
+      여기까지가 공개 자료로 말할 수 있는 선이다. 사업개시 신고가 처리됐는지, 임대가 어떤 계약으로 이뤄지는지, 관리기관이 어떻게 판단했는지는 확인되지 않는다. 고시에 없다는 사실만으로 위법이라고 볼 수도 없다. 이 단지는 산업시설구역에서도 조건을 갖추면 임대업을 허용하기 때문이다.
+    </p>
+
+    <p>
+      그렇다면 다 지은 뒤에 승인을 받을 수 있을까. 산업집적법에는 허용하는 조항도, 금지하는 조항도 없다. 앞선 표의 두 사업에는 눈에 띄는 날짜가 있다. 345-26은 착공예정이 2022년 11월인데 2023년 5월에, 459-2는 2023년 8월인데 2025년 7월에 처음 고시됐다. 예정일이 실제 착공일과 같은지는 고시로 알 수 없다. 법이 답을 정해 두지 않은 만큼, 승인 시점은 사업자가 떠안는 위험이 된다. 구역이나 토지이용계획을 바꿔야 하는 사업이라면 착공 전에 승인을 받는 쪽이 안전하다.
+    </p>
+
+    <h3>쟁점 셋, 전기와 매각에는 기한이 있다</h3>
+
+    <p>
+      전력망이 가깝다고 전기가 바로 나오지는 않는다. 새로 10MW 이상을 쓰려는 사업자는 전력계통영향평가를 통과해야 한다. 대형 수요가 전력망에 줄 부담을 미리 따지는 절차다. 평가서는 인허가를 신청하기 3개월 전까지 내야 한다(분산에너지법 제23조, 시행령 제25조·제28조).&#8288;<sup class="cite"><a href="#ref-20" title="분산에너지 활성화 특별법 제23조 및 같은 법 시행령 제25조·제28조.">[20]</a></sup>
+    </p>
+
+    <p>
+      문턱은 최근 더 높아졌다. 2026년 11월 시행된 평가 운영 규정은 데이터센터의 통과 점수를 수도권 75점, 비수도권 70점으로 정했다. 시범 운영 때 수도권 기준은 70점이었다.&#8288;<sup class="cite"><a href="#ref-21" title="전력계통영향평가 제도 운영에 관한 규정 (기후에너지환경부고시 제2026-284호).">[21]</a></sup>&#8288;<sup class="cite"><a href="#ref-22" title="기후에너지환경부 보도자료 (2026.11). 전력계통영향평가 제도 운영 규정 개정 발표.">[22]</a></sup> 통과하고 받는 심의결과 통보서는 받은 사람에게만 효력이 있어, 땅을 사면서 전 주인의 통보서까지 넘겨받을 수는 없다. 유효기간도 원칙적으로 1년이다. 다만 불가피한 사유가 있으면 만료 2개월 전 신청으로 1년 범위에서 한 차례 연장할 수 있고, 만료 전에 한국전력공사에 전기사용을 신청하면 유효한 것으로 본다. 구조고도화사업계획 승인(건축허가 의제 포함) 일정이 이 3개월 전 제출 기한과 1년 유효기간 사이에 정확히 들어맞도록 시간표를 짜야 한다.
+    </p>
+
+    <p>
+      산업시설구역에 남은 데이터센터는 매각에서 규제를 한 번 더 만난다. 최초 분양받은 용지라면 사업개시 신고 뒤 5년이 지나기 전에 팔 때 관리기관에 양도해야 한다(제39조, 시행령 제49조제7항).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제39조.">[4]</a></sup>&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제49조제7항·제52조.">[6]</a></sup> 이때 산업용지(토지) 가격은 취득가에 이자와 비용을 더한 금액으로 묶이며, 공장 등 건축물은 감정평가액을 기준으로 산정한다(시행령 제52조). 이미 제한이 풀린 기존 공장 부지를 매수한 경우라도, 임대사업자라면 5년 이상인 임대사업 입주계약이 끝날 때까지는 같은 처분 제한을 받는다(제38조의2제4항).
+    </p>
+
+    <p>
+      비수도권에는 예외가 하나 있다. 입주기업체가 신고를 마친 자산을 금융투자업자나 리츠, 공공기관에 팔고 그대로 빌려 쓰는 매각 후 재임차 방식이다. 이때 매수인의 임대에는 제38조의2를 적용하지 않는다(제44조의2, 시행령 제57조의2).&#8288;<sup class="cite"><a href="#ref-4" title="산업집적활성화 및 공장설립에 관한 법률 제44조의2.">[4]</a></sup>&#8288;<sup class="cite"><a href="#ref-6" title="산업집적활성화 및 공장설립에 관한 법률 시행령 제57조의2.">[6]</a></sup> 운영사가 먼저 짓고 신고한 다음 투자기구에 넘기는 순서라면 임대의 매듭을 풀 수 있다. 다만 관리기관과 미리 협의하고 5년간 입주계약에 따른 사업을 이어 가야 하며, 처분제한이 남은 분양 용지라면 토지 매각가 역시 취득가 기준으로 묶인다.
+    </p>
+
+
+    <h2 id="sec-law">특별법이 시행되면 쟁점은 사라질까</h2>
+
+    <p>
+      AI 데이터센터 특별법은 2027년 3월 10일 시행된다. 시행령안은 2026년 12월 30일까지 의견을 받는 단계여서, 아래 수치는 확정 과정에서 바뀔 수 있다.&#8288;<sup class="cite"><a href="#ref-10" title="인공지능 데이터센터 산업 진흥에 관한 특별법.">[10]</a></sup>&#8288;<sup class="cite"><a href="#ref-23" title="정책브리핑 (2026.11). AI 데이터센터 특별법 시행령안 입법예고.">[23]</a></sup>
+    </p>
+
+    <figure class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>법률이 정한 것</th>
+            <th>시행령안이 제시한 방향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>적용 대상</td>
+            <td>대통령령 기준에 맞는 AI 데이터센터 (제2조)</td>
+            <td>AI 장비전력 250kW 이상이면서 IT 전력의 50% 이상 또는 5MW 이상, 설계전력비율(PUE) 1.5 이하, AI 가속장치용 냉각설비 구비 등<span class="cell-sub">세부 기준은 과기정통부 장관 고시로 위임</span></td>
+          </tr>
+          <tr>
+            <td>산업단지 입주</td>
+            <td>산업시설용지의 정보통신산업 관련 시설로 간주 · 입주계약 별도 체결 (제22조)</td>
+            <td>국가·일반·도시첨단산업단지와 농공단지 적용</td>
+          </tr>
+          <tr>
+            <td>전력 평가</td>
+            <td>비수도권의 신축·확장·전환 면제 (제19조)</td>
+            <td>계약전력 50MW 이하 대상</td>
+          </tr>
+          <tr>
+            <td>인허가</td>
+            <td>일괄처리 · 기한 내 거부 통지 없으면 처리 간주 (제18조)</td>
+            <td>일괄처리 세부 절차 규정</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-caption">
+        시행령안 입법예고(2026.11.) 및 해설 자료 기준이다. 설계전력비율은 총시설전력을 IT 장비전력으로 나눈 값으로, 실무에서 쓰는 전력효율지수(PUE)에 해당한다.&#8288;<sup class="cite"><a href="#ref-24" title="AI타임스 (2026.11). AI 데이터센터 인정기준 보도.">[24]</a></sup>&#8288;<sup class="cite"><a href="#ref-25" title="법률신문·법무법인 광장 (2026.12). AI 데이터센터 특별법 시행령안 해설.">[25]</a></sup>
+      </p>
+    </figure>
+
+    <p>
+      입주의 문턱은 낮아지고, 비수도권이라면 전력의 문턱도 낮아진다. 다만 단지별 관리기본계획의 업종 제한까지 이 조항으로 곧장 풀리는지는 조문만으로 분명하지 않다.
+    </p>
+
+    <p>
+      임대는 더 불확실하다. 특별법은 산업집적법 제38조의 입주계약을 맺으라고만 했을 뿐, 임대를 규율하는 제38조의2를 배제한다고 쓰지 않았다. 시행령안이 코로케이션, 즉 고객이 서버를 들여놓고 전력과 냉방을 빌려 쓰는 방식을 AI 데이터센터로 보므로 이런 사업자가 부동산업으로 분류될 위험은 줄어든다. 반면 건물을 운영사에 통째로 넘기는 구조는 여전히 임대로 볼 가능성이 크다. 조문에 근거한 해석일 뿐, 이를 확인해 준 유권해석은 아직 찾지 못했다.
+    </p>
+
+    <p>
+      구조고도화사업의 자리도 남는다. 이 사업의 승인은 특별법의 일괄처리 목록에 없다. 2026년 11월 국무총리 주재 간담회에서 기업들이 임대형 데이터센터의 입주 제한을 풀어 달라고 했을 때도, 정부는 특별법 시행령을 제때 만들고 일반산업단지는 지방자치단체가 용도변경으로 풀도록 돕겠다고 답했다.&#8288;<sup class="cite"><a href="#ref-26" title="코리아방송 (2026.11). 국무총리 주재 규제합리화 간담회 보도.">[26]</a></sup> 제38조의2를 고치겠다는 말은 답변에 없었다.
+    </p>
+
+    <p>
+      세제 역시 아직 정해지지 않았다. 임대형 데이터센터 설비에 투자세액공제를 주자는 법안은 2026년 11월 국회 소위원회를 넘지 못했다.&#8288;<sup class="cite"><a href="#ref-27" title="서울경제 (2026.12). 임대형 데이터센터 투자세액공제 법안 소위 보류 보도.">[27]</a></sup> 정부는 12월 22일 핵심설비에 한해 대기업 1%, 중견기업 5%, 중소기업 10%를 3년간 공제하는 안을 검토하겠다고 밝혔다. 토지와 건물은 빠진다.&#8288;<sup class="cite"><a href="#ref-28" title="칸 (2026.12). 임대형 데이터센터 핵심설비 세액공제 검토 보도.">[28]</a></sup>
+    </p>
+
+
+    <h2 id="sec-end">공장을 위한 땅에서 데이터센터를 짓는다는 것</h2>
+
+    <p>
+      산업단지에 데이터센터를 지을 수 있느냐는 물음의 답은 이미 나와 있다. 지을 수 있고, 지어졌다. 남는 것은 어떤 조건에서 끝까지 이어지느냐다.
+    </p>
+
+    <ol>
+      <li>관리기본계획이 그 땅에 데이터센터를, 빌려줄 생각이라면 임대업까지 허용하는가.</li>
+      <li>입주계약에 이름을 올린 회사가 실제로 그 사업을 하는가. 아니라면 구역을 바꿀 수 있는가.</li>
+      <li>구역 변경 승인과 전력계통영향평가를 착공 일정 안에 함께 맞출 수 있는가.</li>
+    </ol>
+
+    <p>
+      셋은 따로 움직이지 않는다. 업종이 맞아도 순서가 틀리면 임대가 막히고, 순서를 피하려고 구역을 바꾸면 승인 시점과 전력 평가 유효기간이 사업 일정을 쥔다.
+    </p>
+
+    <p>
+      2026년 10월의 준공인가 공고는 두 쪽짜리 문서다. 거기에는 건물 하나가 다 지어졌다는 사실이 적혀 있다. 그 앞에는 공장을 위한 땅을 데이터센터의 땅으로 바꾸는 데 걸린 시간이 있다. 구조고도화사업은 그 시간을 다루는 제도다.
+    </p>
+
+
     <div class="callout">
-      <div class="callout-label">PFV 데이터센터에 적용하면</div>
+      <div class="callout-label">에디터 노트</div>
       <p>
-        PFV는 명목회사이므로 자기 고유사업을 직접 수행하기 어렵고, 애초에 임대를
-        목적으로 들어온다. 임대업이 입주업종에 있어 관문 1을 통과하더라도, 관문 2가
-        요구하는 '임대 이전에 고유사업을 실제로 수행한 상태'를 만들 수 없다.
-        특히 23-0076은 기존 건물·공장을 매수하는 양수형에 직접 적용된다.
-        <a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제39조" target="_blank" rel="noopener">산업집적법 제39조제6항</a>은
-        임대사업자로부터 임대받거나 다른 입주기업체로부터 양도받으려는 자가 기존
-        입주기업체가 아닌 경우 미리 제38조제1항·제3항의 입주계약을 체결하도록 요구하기
-        때문에, 매입형 데이터센터 개발은 이 선행요건 충족 방안을 설계 단계에서부터
-        반영해야 한다.
+        이 글은 2026년 12월 28일 현행 법령과 고시를 기준으로 썼습니다. 법률명을 따로 적지 않은 조문은 산업집적활성화 및 공장설립에 관한 법률과 그 시행령입니다. 2023년까지의 고시는 구조고도화사업계획을 ‘구조고도화계획’이라 부르지만 본문에서는 현행 용어로 통일했고, 중앙부처 명칭은 각 고시·공고의 발행 시점 공식 명칭(산업통상자원부·산업통상부)을 따랐습니다.
+      </p>
+      <p>
+        가산동 319-19에 관한 서술은 공개된 고시와 공고, 보도를 대조한 결과이며 관리기관과 사업자에게 직접 확인한 것은 아닙니다. 개별 사업의 판단은 해당 단지의 관리기본계획과 관리기관의 회신에 따라 달라질 수 있고, 이 글은 법률 자문을 대신하지 않습니다.
       </p>
     </div>
 
 
-    <h2 id="sec-zonechange">구조고도화를 통한 용도구역 변경과 처분제한</h2>
+    <h2 id="sec-glossary">핵심 용어</h2>
 
+    <h3>관리기본계획</h3>
     <p>
-      두 관문을 정면으로 통과하기 어렵기 때문에, 실무는 부지의 용도별 구역 자체를
-      바꾸는 경로로 이동한다. 구조고도화계획의 승인·고시를 통해 관리기본계획이
-      변경되고, 산업시설구역을 지원시설구역으로 전환하면 산업시설구역에만 적용되는
-      제38조의2의 임대 규율에서 벗어나 소유·임대 분리 구조를 담을 여지가 생긴다.
-      용도별 구역의 변경은 관리기본계획의 변경 사항이며, 준공인가를 받은 산업단지의
-      경우 관리기관 또는 관리권자가 이를 변경하거나 변경승인하려면 산업단지지정권자
-      및 관계 행정기관의 장과 협의해야 한다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제33조" target="_blank" rel="noopener">산업집적법 제33조제3항</a>).
+      산업단지마다 용도별 구역 배치와 입주 대상 업종, 관리 기준을 정해 둔 기본 문서다. 같은 국가산업단지라도 단지별 관리기본계획에 따라 데이터센터와 임대업 허용 여부가 달라진다.
     </p>
 
+    <h3>용도별 구역 · 용도지역</h3>
     <p>
-      처분에도 제약이 있다. 산업시설구역등의 산업용지·공장등을 소유한 입주기업체는
-      완료신고·사업개시 신고 전 또는 신고 후 대통령령으로 정하는 기간(법은 10년
-      이내의 범위에서 위임한다) 이내에 처분하려면 관리기관에 양도해야 한다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제39조" target="_blank" rel="noopener">산업집적법 제39조제1항</a>).
-      관리기관이 직접 매수할 수 없는 경우에는 매수신청을 받아 선정한 다른 기업체나
-      유관기관에 양도한다 (산업집적법 제39조제2항). 데이터센터를 매입형으로
-      개발하려는 경우 이 처분·양도 구조가 자산 이전 설계의 전제가 된다.
+      용도별 구역은 산업집적법이 산업단지 내부를 산업시설·복합·지원시설·공공시설·녹지구역으로 나눈 구분이다. 용도지역은 국토계획법이 전국 토지의 건폐율·용적률과 건축 용도를 정하는 구분으로, 구조고도화사업 승인만으로 바뀌지 않는다.
+    </p>
+
+    <h3>민간대행사업자</h3>
+    <p>
+      공공 사업시행자(한국산업단지공단 등)와 대행 계약을 맺고 구조고도화사업의 자금조달·시공·개발이익 재투자를 맡는 토지소유자 또는 민간 출자 법인이다.
+    </p>
+
+    <h3>PFV(프로젝트금융투자회사)</h3>
+    <p>
+      특정 부동산·인프라 개발사업 하나를 수행하려고 세우는 명목회사(특수목적법인)다. 상근 임직원을 두지 않고 자산관리회사(AMC)에 운영을 위탁한다.
+    </p>
+
+    <h3>전력계통영향평가</h3>
+    <p>
+      분산에너지 활성화 특별법에 따라 10MW 이상 신규 대용량 전력을 쓰려는 사업자가 전력망에 미치는 영향을 사전에 심의받는 제도다.
+    </p>
+
+    <h3>설계전력비율(PUE)</h3>
+    <p>
+      데이터센터 전체가 쓰는 총시설전력을 서버 등 IT 장비전력으로 나눈 비율이다. 1에 가까울수록 냉각·전력 변환 손실이 적고 에너지 효율이 높다는 뜻이다.
     </p>
 
 
-    <h2 id="sec-profit">개발이익 재투자와 기부</h2>
+    <h2 id="sec-sources">참고문헌</h2>
 
-    <p>
-      용도구역 변경을 동반하는 구조고도화사업에는 개발이익 환수 장치가 따라붙는다.
-      사업시행자와 대행사업자는 구조고도화사업으로 발생한 개발이익의 일부를
-      재투자해야 한다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제45조의6" target="_blank" rel="noopener">산업집적법 제45조의6</a>).
-      다만 국가·지자체 또는 관리기관이 대행 없이 직접 시행하는 경우에는 적용되지
-      않는다. 재투자 비율은 개발이익의 25% 이상이며, 수도권 밖 산업단지에서
-      시행하는 경우에는 12.5% 이상이다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률시행령/제58조의5" target="_blank" rel="noopener">산업집적법 시행령 제58조의5제4항</a>).
-    </p>
+    <p class="ref-lead">2026년 12월 28일 기준으로 확인한 공개 법령·고시·보도 자료입니다. 시행령 입법예고안과 세제 검토안은 확정 과정에서 달라질 수 있습니다.</p>
 
-    <p>
-      개발이익의 산정방법은 산업집적법 시행령 별표 5로 정해져 있고, 그 구조는
-      다음과 같다.
-    </p>
+    <div class="refs">
+            <div class="ref-item" id="ref-1"><span class="rn">[1]</span><span class="rt">고시·공고</span><span class="rx"><em>산업통상부공고 제2026-663호</em> (2026.10.26). 서울디지털 국가산업단지 구조고도화사업(가산동 345-26) 준공인가 공고.
+        <a href="https://www.motir.go.kr/kor/article/ATCLc01b2801b/71386/view" target="_blank" rel="noopener">https://www.motir.go.kr/kor/article/ATCLc01b2801b/71386/view</a></span></div>
 
-    <div class="formula">
-      <div class="eq">
-        <b>개발이익</b> = 준공기준지가 − ( 수립기준지가 + 정상지가상승분 + 지출비용 )
-      </div>
-      <div class="eq-note">
-        구조고도화사업계획 승인 시 추정이익 기준으로 산정 · 준공인가 신청 시 정산
-      </div>
+      <div class="ref-item" id="ref-2"><span class="rn">[2]</span><span class="rt">고시·공고</span><span class="rx"><em>산업통상자원부고시 제2024-154호</em>. 반월·시화 국가산업단지 구조고도화사업계획 승인·변경 고시.
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000247808" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000247808</a></span></div>
+
+      <div class="ref-item" id="ref-3"><span class="rn">[3]</span><span class="rt">고시·공고</span><span class="rx"><em>산업통상자원부고시 제2025-108호</em>. 서울디지털 국가산업단지 구조고도화사업계획 승인·변경 고시.
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000261348" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000261348</a></span></div>
+
+      <div class="ref-item" id="ref-4"><span class="rn">[4]</span><span class="rt">법령</span><span class="rx"><em>산업집적활성화 및 공장설립에 관한 법률</em> 제2조·제12조·제33조·제38조·제38조의2·제39조·제42조·제44조의2·제45조의2·제45조의3·제45조의4·제52조·제55조.
+        <a href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률" target="_blank" rel="noopener">https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률</a></span></div>
+
+      <div class="ref-item" id="ref-5"><span class="rn">[5]</span><span class="rt">언론 보도</span><span class="rx">아시아투데이 (2024.10.27). 산업단지 구조고도화사업 누적 실적 및 데이터센터 선정 현황.
+        <a href="https://www.asiatoday.co.kr/kn/view.php?key=20241027010014965" target="_blank" rel="noopener">https://www.asiatoday.co.kr/kn/view.php?key=20241027010014965</a></span></div>
+
+      <div class="ref-item" id="ref-6"><span class="rn">[6]</span><span class="rt">법령</span><span class="rx"><em>산업집적활성화 및 공장설립에 관한 법률 시행령</em> 제6조·제48조의4·제49조·제52조·제57조의2·제58조의2·제58조의4·제58조의5·별표 5.
+        <a href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률시행령" target="_blank" rel="noopener">https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률시행령</a></span></div>
+
+      <div class="ref-item" id="ref-7"><span class="rn">[7]</span><span class="rt">행정규칙</span><span class="rx"><em>산업단지 관리지침</em> 제14조(지원시설구역 임대)·제19조(민간대행사업자 요건).
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000274926" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000274926</a></span></div>
+
+      <div class="ref-item" id="ref-8"><span class="rn">[8]</span><span class="rt">고시·공고</span><span class="rx"><em>포항블루밸리 국가산업단지 관리기본계획</em> (산업통상부고시 제2026-1호 등).
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000272534" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000272534</a></span></div>
+
+      <div class="ref-item" id="ref-9"><span class="rn">[9]</span><span class="rt">언론 보도</span><span class="rx">뉴스핌 (2026.12.09). 당진 석문 국가산단 AI 데이터센터 지원 방안 보도.
+        <a href="https://www.newspim.com/news/view/20261209000335" target="_blank" rel="noopener">https://www.newspim.com/news/view/20261209000335</a></span></div>
+
+      <div class="ref-item" id="ref-10"><span class="rn">[10]</span><span class="rt">법령</span><span class="rx"><em>인공지능 데이터센터 산업 진흥에 관한 특별법</em> (2027.03.10 시행 예정).
+        <a href="https://www.law.go.kr/법령/인공지능데이터센터산업진흥에관한특별법" target="_blank" rel="noopener">https://www.law.go.kr/법령/인공지능데이터센터산업진흥에관한특별법</a></span></div>
+
+      <div class="ref-item" id="ref-11"><span class="rn">[11]</span><span class="rt">고시·공고</span><span class="rx"><em>산업통상자원부고시 제2023-92호</em>. 서울디지털 국가산업단지 구조고도화계획 종전 고시.
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000223234" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000223234</a></span></div>
+
+      <div class="ref-item" id="ref-12"><span class="rn">[12]</span><span class="rt">언론 보도</span><span class="rx">딜북 (2026.06). 브룩필드 계열 DCI·코람코 40MW 안산 시화 AI 데이터센터 착공 보도.
+        <a href="https://www.dealbook.co.kr/beurugpildeu-gyeyeol-dci-koramkowa-40mw-ansan-sihwa-ai-deiteosenteo-caggong/" target="_blank" rel="noopener">https://www.dealbook.co.kr/beurugpildeu-gyeyeol-dci-koramkowa-40mw-ansan-sihwa-ai-deiteosenteo-caggong/</a></span></div>
+
+      <div class="ref-item" id="ref-13"><span class="rn">[13]</span><span class="rt">언론 보도</span><span class="rx">한국경제 (2025.08.13). 안산 시화 데이터센터 투자구조 및 리츠·펀드 임대 가능성 보도.
+        <a href="https://www.hankyung.com/article/202508137538r" target="_blank" rel="noopener">https://www.hankyung.com/article/202508137538r</a></span></div>
+
+      <div class="ref-item" id="ref-14"><span class="rn">[14]</span><span class="rt">법령해석</span><span class="rx">법제처 법령해석 <em>23-0076</em> (2023.07.02) 및 <em>23-1030</em> (2023.12.15). 산업집적법 제38조의2 임대사업 요건 해석.</span></div>
+
+      <div class="ref-item" id="ref-15"><span class="rn">[15]</span><span class="rt">고시·공고</span><span class="rx"><em>서울디지털 국가산업단지 관리기본계획</em> (산업통상부고시 제2026-42호 등).
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000279444" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000279444</a></span></div>
+
+      <div class="ref-item" id="ref-16"><span class="rn">[16]</span><span class="rt">언론 보도</span><span class="rx">딜사이트. 가산 데이터센터(319-19) PFV 출자 및 사업 주체 보도.
+        <a href="https://dealsite.co.kr/articles/121975" target="_blank" rel="noopener">https://dealsite.co.kr/articles/121975</a></span></div>
+
+      <div class="ref-item" id="ref-17"><span class="rn">[17]</span><span class="rt">언론 보도</span><span class="rx">한국경제 (2025.07.24). 케이스퀘어데이터센터 가산 준공 보도.
+        <a href="https://www.hankyung.com/article/2025072403671" target="_blank" rel="noopener">https://www.hankyung.com/article/2025072403671</a></span></div>
+
+      <div class="ref-item" id="ref-18"><span class="rn">[18]</span><span class="rt">고시·공고</span><span class="rx">산업통상자원부고시 제2021-178호. 서울디지털 국가산업단지 구조고도화사업 고시(2021.11.).</span></div>
+
+      <div class="ref-item" id="ref-19"><span class="rn">[19]</span><span class="rt">업계 칼럼</span><span class="rx">상가114 (2026.07). 구조고도화사업계획 변경승인 누락 관련 칼럼.
+        <a href="https://www.sangga114.co.kr/document/news_column_detail?documentSrl=27924" target="_blank" rel="noopener">https://www.sangga114.co.kr/document/news_column_detail?documentSrl=27924</a></span></div>
+
+      <div class="ref-item" id="ref-20"><span class="rn">[20]</span><span class="rt">법령</span><span class="rx"><em>분산에너지 활성화 특별법</em> 제23조 및 같은 법 시행령 제25조·제28조.
+        <a href="https://www.law.go.kr/법령/분산에너지활성화특별법/제23조" target="_blank" rel="noopener">https://www.law.go.kr/법령/분산에너지활성화특별법/제23조</a></span></div>
+
+      <div class="ref-item" id="ref-21"><span class="rn">[21]</span><span class="rt">행정규칙</span><span class="rx"><em>전력계통영향평가 제도 운영에 관한 규정</em> (기후에너지환경부고시 제2026-284호).
+        <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000288180" target="_blank" rel="noopener">https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000288180</a></span></div>
+
+      <div class="ref-item" id="ref-22"><span class="rn">[22]</span><span class="rt">정부 발표</span><span class="rx">기후에너지환경부 (2026.11). 전력계통영향평가 제도 운영 규정 개정 발표.
+        <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789255&amp;pWise=mSub&amp;pWiseSub=C3" target="_blank" rel="noopener">https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789255&amp;pWise=mSub&amp;pWiseSub=C3</a></span></div>
+
+      <div class="ref-item" id="ref-23"><span class="rn">[23]</span><span class="rt">정부 발표</span><span class="rx">정책브리핑 (2026.11). AI 데이터센터 특별법 시행령안 입법예고.
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148976211" target="_blank" rel="noopener">https://www.korea.kr/news/policyNewsView.do?newsId=148976211</a></span></div>
+
+      <div class="ref-item" id="ref-24"><span class="rn">[24]</span><span class="rt">언론 보도</span><span class="rx">AI타임스 (2026.11). AI 데이터센터 인정기준 보도.
+        <a href="https://www.aitimes.com/news/articleView.html?idxno=217609" target="_blank" rel="noopener">https://www.aitimes.com/news/articleView.html?idxno=217609</a></span></div>
+
+      <div class="ref-item" id="ref-25"><span class="rn">[25]</span><span class="rt">법률 해설</span><span class="rx">법률신문·법무법인 광장 (2026.12). AI 데이터센터 특별법 시행령안 해설.
+        <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=230282" target="_blank" rel="noopener">https://www.lawtimes.co.kr/news/articleView.html?idxno=230282</a></span></div>
+
+      <div class="ref-item" id="ref-26"><span class="rn">[26]</span><span class="rt">언론 보도</span><span class="rx">코리아방송 (2026.11). 국무총리 주재 규제합리화 간담회 보도.
+        <a href="https://www.hnlife.kr/news/articleView.html?idxno=347744" target="_blank" rel="noopener">https://www.hnlife.kr/news/articleView.html?idxno=347744</a></span></div>
+
+      <div class="ref-item" id="ref-27"><span class="rn">[27]</span><span class="rt">언론 보도</span><span class="rx">서울경제 (2026.12). 임대형 데이터센터 투자세액공제 법안 국회 소위 논의 보도.
+        <a href="https://m.sedaily.com/article/20121954" target="_blank" rel="noopener">https://m.sedaily.com/article/20121954</a></span></div>
+
+      <div class="ref-item" id="ref-28"><span class="rn">[28]</span><span class="rt">언론 보도</span><span class="rx">칸 (2026.12). 임대형 데이터센터 핵심설비 투자세액공제 검토 보도.
+        <a href="https://www.kharn.kr/news/article.html?no=32943" target="_blank" rel="noopener">https://www.kharn.kr/news/article.html?no=32943</a></span></div>
     </div>
-
-    <p>
-      재투자 의무가 걸리는 개발이익은 용도별 구역의 변경 또는 도시·군계획시설의
-      결정으로 발생한 이익으로 한정된다 (산업집적법 시행령 제58조의5제2항).
-      데이터센터 개발이 기대는 산업시설구역 → 지원시설구역 전환이 바로 이 개발이익을
-      발생시키는 사유다. 재투자 대상은 산업기반시설과 공공시설의 유지·보수·개량·확충,
-      산업용지 및 시설의 분양가격 인하, 입주기업체 지원사업 등이다. 재투자는 준공인가일
-      전까지 완료하는 것이 원칙이나, 재투자금이 1천만원을 초과하고 준공인가일 전까지
-      보증서 등을 제출하는 등 요건을 갖추면 준공인가일부터 3년 범위에서 기한을
-      연기하거나 5년 범위에서 분할해 재투자할 수 있다.
-    </p>
-
-    <p>
-      기부는 재투자와 짝을 이루는 또 다른 갈래다. 관리권자는 관리기본계획 변경으로
-      산업용지의 용도별 구역을 변경하는 경우 그 소유자로부터 구역변경에 따른
-      지가상승분을 기부받아 산업단지 기반시설 확충 등 입주기업체 지원용도로 사용할
-      수 있다
-      (<a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률/제33조" target="_blank" rel="noopener">산업집적법 제33조제10항</a>).
-      다만 산업집적법 제45조의6에 따라 개발이익을 재투자하는 경우에는 기부 대상에서
-      제외된다. 즉 지가상승분을 재투자로 돌리면 별도의 기부 의무가 발생하지 않는다.
-      재투자와 기부는 용도구역 변경으로 생긴 이익을 환수하는 두 경로이며, 하나를
-      택하면 다른 하나가 면제되는 관계다.
-    </p>
-
-
-    <h2 id="sec-issue">쟁점 — 코람코 가산 IDC와 사후 변경승인</h2>
-
-    <p>
-      코람코 가산 IDC는 이 구조가 실제로 부딪힌 지점을 보여준다. 최초에는
-      산업시설구역 상태로 승인·진행됐는데, 이후 소유·임대 분리 구조를 합법화하려면
-      부지를 지원시설구역으로 바꾸는 등 계획 내용을 변경해야 했다. 이 과정에서
-      구조고도화사업계획 변경승인 절차가 생략됐고, 사후에 변경승인이 가능한지를
-      둘러싼 형평성 논란이 남았다. 준공인가를 받은 산업단지의 관리기본계획 변경·
-      변경승인은 지정권자 및 관계기관 협의를 거치도록 되어 있어
-      (산업집적법 제33조제3항), 사후 변경의 절차적 적법성이 쟁점으로 부각된다.
-    </p>
-
-    <p>
-      결국 산업단지 내 데이터센터 개발은 입지의 이점과 규제의 제약이 동시에
-      작동하는 영역이다. 전력과 부지라는 물리적 조건은 유리하지만, 임대사업의 두
-      관문, 용도구역 변경, 처분 제한, 개발이익 정산이라는 제도적 관문을 어떻게
-      설계하고 통과하느냐가 사업의 실현 가능성을 결정한다. 법제처의 두 해석은
-      산업시설구역에서 PFV의 순수 임대 구조가 왜 구조적으로 어려운지를 확정했고,
-      실무의 해법이 고유사업 직접수행 구조로의 재설계, 또는 구조고도화를 통한
-      지원시설구역 전환으로 귀결되는 이유도 여기에 있다.
-    </p>
-
-
-    <p class="source-note">
-      근거 법령:
-      <a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률" target="_blank" rel="noopener">산업집적활성화 및 공장설립에 관한 법률</a>
-      제2조제11호(구조고도화사업 정의)·제30조(관리권자·관리기관)·제33조제7항·제8항·제10항(용도별
-      구역·기부)·제38조의2(임대사업)·제39조(처분제한)·제45조의2·제45조의3·제45조의6(구조고도화사업·
-      사업시행자·개발이익 재투자) 및
-      <a class="link" href="https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률시행령" target="_blank" rel="noopener">동법 시행령</a>
-      제48조의3(임대사업입주계약)·제58조의5(개발이익 재투자, 산정방법 별표 5).
-      법령해석: 법제처 23-0076(2023. 7. 2.)·23-1030(2023. 12. 15.).
-      실적·데이터센터 통계 및 사례: 한국산업단지공단 공개 자료 및 언론 보도.
-      코람코 가산 IDC 관련 서술은 공개된 사례 정리를 바탕으로 재구성했으며, 개별
-      사업의 적용 여부는 대상 산업단지의 관리기본계획과 관리권자의 판단에 따라
-      달라질 수 있다.
-    </p>
 
   </div>
 </article>
@@ -757,7 +1135,6 @@
   </a>
 
   <nav class="pager" aria-label="이전/다음 글">
-
     <a class="prev disabled" href="#">
       <span class="pg-dir">← 이전</span>
       <span class="pg-title">—</span>
@@ -767,7 +1144,6 @@
       <span class="pg-dir">다음 →</span>
       <span class="pg-title">—</span>
     </a>
-
   </nav>
 
 </footer>
