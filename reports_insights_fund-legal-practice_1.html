@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "펀드가 산 건물인데, 등기부에는 왜 은행이 적혀 있을까",
+  "topic": "부동산 법률 실무 (1) 소유·책임·세금",
+  "cat": "insights",
+  "date": "261228",
+  "author": "bskim",
+  "published": true
+}
+</script>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets_report.css">
+<style>
+  .toc-label, .callout-label { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: none; margin-bottom: 0.7rem; }
+  .toc-label { color: var(--ink); }
+  .callout-label { color: var(--accent); }
+  .toc a::before { content: none; }
+  .callout.scene { background: transparent; border: 1px solid var(--rule); border-left: 2px solid var(--ink); }
+  .callout.scene .callout-label { color: var(--ink); }
+  .table-caption { margin-top: 0.7rem; font-size: 0.78rem; color: rgba(0,0,0,0.58); line-height: 1.6; }
+  .prose figcaption.table-caption { font-family: var(--font-sans); font-size: 0.76rem; line-height: 1.65; letter-spacing: 0; color: var(--ink-light); display: block; }
+  .source-note { font-size: 0.82rem; color: rgba(0,0,0,0.62); border-top: 1px solid rgba(0,0,0,0.12); padding-top: 1rem; margin-top: 2rem; line-height: 1.8; }
+  .prose table.src td:first-child { white-space: normal; font-weight: 400; }
+  .prose thead th { font-family: var(--font-sans); font-size: 0.74rem; letter-spacing: 0; }
+  .prose table.grid { min-width: 34rem; font-size: 0.84rem; }
+  .prose table.grid td:first-child { white-space: normal; min-width: 6.2rem; }
+  .struct { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .struct .panel { border: 1px solid var(--rule); background: var(--bg-card); padding: 1.1rem 1rem; }
+  .struct .panel-title { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.9rem; }
+  .struct .box { border: 1px solid var(--rule); background: var(--bg); padding: 0.6rem 0.75rem; font-size: 0.82rem; line-height: 1.55; }
+  .struct .box b { font-weight: 600; display: block; }
+  .struct .box span { color: var(--ink-light); font-size: 0.76rem; }
+  .struct .box.own { background: var(--bg-left); color: var(--on-dark); border-color: var(--bg-left); }
+  .struct .box.own span { color: var(--on-dark-dim); }
+  .struct .arrow { font-size: 0.74rem; color: var(--accent); padding: 0.4rem 0.2rem; }
+  @media (max-width: 640px) { .struct { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-arrow">←</span>
+      <span><span class="brand-mark">RE &amp; Infra</span> Report Archive</span>
+    </a>
+    <div class="crumb">
+      <span class="dot"></span>
+      <span>Insights</span>
+      <span class="crumb-hide">— 개념·구조 해설</span>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<article class="article">
+  <header class="article-head">
+    <div class="a-eyebrow">
+      <span>Insights</span>
+      <span class="idx">01 of 02</span>
+      <span class="bar"></span>
+    </div>
+    <p class="a-topic"></p>
+    <h1 class="a-title"></h1>
+    <p class="a-standfirst"></p>
+    <div class="a-meta">
+      <span>2026 · 12</span>
+    </div>
+  </header>
+
+  <div class="prose">
+    <p class="lead">부동산펀드가 건물을 사면 등기부의 소유자란에는 대개 은행 이름이 적힌다. 매입을 결정한 곳은 자산운용사이고 돈을 낸 곳은 투자자다. 그런데 재산세 납세의무자는 다시 운용사다. 한 건물의 소유자, 결정권자, 납세자가 서로 다르다. 이 글은 그 차이가 문제 되는 지점과 관련 조문을 정리한다.</p>
+
+    <div class="callout">
+      <div class="callout-label">핵심 요약</div>
+      <p><strong>신탁형 펀드에서는 신탁업자가 소유자이고 운용사가 결정권자이자 납세의무자다.</strong> 회사형은 이 지위가 법인 하나로 모인다.</p>
+      <p>대법원은 2024년 신탁형 펀드 건물의 화재에서 운용사와 신탁업자가 펀드 재산뿐 아니라 고유재산으로도 책임을 진다고 보았다. 사모펀드 토지에 남아 있던 재산세 분리과세 경과조치는 2025년으로 끝났다.</p>
+      <p>본문의 ‘실무 예시’는 일반적인 상황을 가정한 것이며 특정 펀드나 거래를 가리키지 않는다.</p>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <div class="toc-label">목차</div>
+      <ol>
+        <li><a href="#sec-name">한 건물에 여러 이름이 붙는다</a></li>
+        <li><a href="#sec-fire">불이 나면 누가 배상하는가</a></li>
+        <li><a href="#sec-private">사모라서 빠지는 조문, 빠진 줄 알았던 조문</a></li>
+        <li><a href="#sec-tax">토지 분리과세는 2025년으로 끝났다</a></li>
+        <li><a href="#sec-check">취득 검토서에 남길 항목</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="sec-name">한 건물에 여러 이름이 붙는다</h2>
+
+    <p>신탁형(투자신탁)에서 운용사는 부동산을 직접 사고팔지 않는다. 운용사가 신탁업자에게 지시하면 신탁업자가 그 지시에 따라 취득하고 처분한다(자본시장법 제80조 제1항). 회사형(투자회사, 투자유한회사 등)은 펀드가 곧 법인이다. 운용사는 펀드를 대표한다는 사실을 표시하고 펀드 명의로 거래하며, 신탁업자에게는 자산의 보관을 지시한다(같은 조 제5항).</p>
+
+    <figure class="fig">
+      <div class="struct">
+        <div class="panel">
+          <div class="panel-title">신탁형</div>
+          <div class="box"><b>자산운용사</b><span>위탁자 · 매입과 매각을 결정</span></div>
+          <div class="arrow">↓ 운용지시</div>
+          <div class="box own"><b>신탁업자(은행)</b><span>등기상 소유자 · 임대인 · 차주</span></div>
+          <div class="arrow">↓ 신탁재산으로 보유</div>
+          <div class="box"><b>부동산</b></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">회사형</div>
+          <div class="box"><b>자산운용사</b><span>법인이사 · 회사를 대표</span></div>
+          <div class="arrow">↓ 회사 명의로 계약</div>
+          <div class="box own"><b>투자회사 · 투자유한회사</b><span>등기상 소유자 · 임대인 · 차주</span></div>
+          <div class="arrow">↓ 직접 보유, 은행은 보관만 담당</div>
+          <div class="box"><b>부동산</b></div>
+        </div>
+      </div>
+      <figcaption class="table-caption">검은 상자가 등기부에 적히는 이름이다.</figcaption>
+    </figure>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>장면</th><th>신탁형</th><th>회사형</th></tr></thead>
+        <tbody>
+          <tr><td>매매·임대차 계약</td><td>신탁업자 명의, 운용사가 지시</td><td>회사 명의, 운용사가 대표</td></tr>
+          <tr><td>담보대출 차주</td><td>신탁업자(신탁재산 한도)</td><td>회사</td></tr>
+          <tr><td>재산세·종합부동산세</td><td>위탁자인 운용사</td><td>회사</td></tr>
+          <tr><td>임대료 부가가치세</td><td>위탁자인 운용사</td><td>회사</td></tr>
+          <tr><td>내부 결정의 근거</td><td>신탁계약과 운용지시서</td><td>정관과 법인이사의 결정</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="table-caption">세금 납세의무자의 근거는 지방세법 제107조 제2항 제5호, 종합부동산세법 제12조 제2항, 부가가치세법 시행령 제5조의2 제2항 제4호다.</figcaption>
+    </figure>
+
+    <div class="callout scene">
+      <div class="callout-label">실무 예시 · 관리단집회 위임장</div>
+      <p>신탁형 펀드가 집합건물의 일부를 구분소유하고 있으면 관리단집회 소집통지를 받는다. 찬반은 운용사가 정하지만 위임장의 위임자는 신탁업자다. 의결권은 구분소유자에게 있고(집합건물법 제37조), 구분소유자는 등기명의인이기 때문이다.</p>
+      <p>운용사는 의결 방향과 수임인을 적어 운용지시를 보내고, 신탁업자가 날인한 위임장과 법인서류를 받아 대리인으로 참석한다(같은 법 제38조 제2항). 서류가 오가는 기간이 있어 안건을 검토할 시간은 소집통지 기간보다 짧다.</p>
+    </div>
+
+    <h2 id="sec-fire">불이 나면 누가 배상하는가</h2>
+
+    <p>2015년 경기 성남의 한 업무용 건물 1층 주차장 천장에서 불이 나 위층 임차인의 장비와 집기가 훼손됐다. 건물은 신탁형 사모 부동산펀드의 재산이었다. 임차인은 운용사, 신탁업자, 자산관리회사를 모두 상대로 소를 냈다. 대법원의 판단은 다음과 같다(대법원 2024. 2. 15. 선고 2019다208724 판결).</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>피고</th><th>건물과의 관계</th><th>공작물 책임</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>운용사</td><td>운용 결정, 관리업무 위탁</td><td>있음</td><td>자산관리회사에 업무를 지시하고 보고를 받으며 지출 예산을 정했다</td></tr>
+          <tr><td>신탁업자</td><td>등기상 소유자, 임대인</td><td>있음(운용사와 공동)</td><td>소유자로서 건물의 보수·관리 권한과 책임을 가진다</td></tr>
+          <tr><td>자산관리회사</td><td>위탁계약에 따른 관리</td><td>없음</td><td>운용사의 점유를 돕는 점유보조자에 그친다</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p>쟁점은 책임의 한도였다. 자본시장법 제80조 제2항은 운용사와 신탁업자의 이행책임을 투자신탁재산의 범위로 제한한다. 대법원은 이 한도가 자산의 취득·처분에 따른 이행책임에 관한 것이고, 건물 하자로 피해를 입은 제3자에 대한 배상책임에는 미치지 않는다고 보았다. 펀드 재산으로 모자라면 운용사와 은행이 고유재산으로 배상한다.</p>
+
+    <p>관리를 전문회사에 맡겼더라도 운용사의 책임은 남았다. 시설 점검 보고, 수선 요청, 예산 승인 기록이 판단 자료가 된다. 취득 시점에는 배상책임보험의 피보험자에 운용사와 신탁업자가 함께 들어 있는지 확인한다.</p>
+
+    <p>소유자가 되는 은행으로서는 수탁보수에 비해 부담이 크다. 2022년 초에는 은행들이 부동산 수탁을 꺼리면서 운용사들이 회사형으로 옮겨간다는 보도가 나왔다. 회사형에서는 법인이 소유자가 되고 은행은 보관자로 물러난다. 그래도 2024년 말 국내 부동산펀드에서 회사형의 비중은 11.3%에 머문다. 설립등기와 법인세 신고, 해산과 청산까지 법인 하나를 유지하는 일이 따라오고, 대기업 계열 운용사는 회사형 펀드가 계열사로 잡히는 부담도 진다.</p>
+
+    <div class="callout">
+      <div class="callout-label">개발사업의 회사, PFV에서 바뀐 것</div>
+      <p>PFV는 펀드가 아니라 조세특례제한법 제104조의31의 요건을 갖춘 주식회사다. 배당가능이익의 90% 이상을 배당하면 그 금액을 소득에서 공제받는다. 2028년까지로 묶여 있던 적용기한은 2026년 12월 22일 개정으로 삭제돼, 2027년 1월 1일부터 기한 없는 제도가 된다.</p>
+      <p>2025년 7월 22일 개정된 상법 제382조의3은 이사가 충실해야 할 대상을 ‘회사 및 주주’로 넓히고 전체 주주를 공평하게 대우하도록 했다. 출자자가 이사를 보내는 PFV에서는 파견 이사가 자신을 보낸 출자자의 이익만 좇기 어려워졌다.</p>
+    </div>
+
+    <h2 id="sec-private">사모라서 빠지는 조문, 빠진 줄 알았던 조문</h2>
+
+    <p>기관투자자가 참여하는 부동산펀드는 대개 일반 사모집합투자기구다. 자본시장법 제249조의8은 이들에게 공모펀드 규정 상당수를 적용하지 않는다. 빠지는 조문이 많지만 사모펀드용 조문으로 다시 규정된 것도 있다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>항목</th><th>공모펀드</th><th>일반 사모펀드</th><th>확인할 것</th></tr></thead>
+        <tbody>
+          <tr><td>취득 후 처분</td><td>제81조의 처분 제한</td><td>제81조는 빠지지만 제249조의7 제2항과 시행령 제271조의10에 따라 국내 부동산은 1년 안에 처분할 수 없다</td><td>펀드의 합병·해지·해산은 예외다. 조기 매각이면 자산 매각인지 펀드 청산인지부터 정한다</td></tr>
+          <tr><td>차입 한도</td><td>제94조와 시행령</td><td>순자산의 400% 이내(제249조의7 제1항)</td><td>감정가가 내리면 차입을 늘리지 않아도 비율이 오른다</td></tr>
+          <tr><td>이해관계인 거래</td><td>제84조</td><td>그대로 적용</td><td>허용되는 거래도 신탁업자에게 즉시 알려야 한다</td></tr>
+          <tr><td>실사보고서</td><td>작성·비치 의무(제94조 제3항)</td><td>적용 제외</td><td>금융투자협회 모범규준과 회사 내규의 현지실사 절차가 그 자리를 채운다</td></tr>
+          <tr><td>투자자 총회</td><td>수익자총회(제190조)</td><td>적용 제외</td><td>신탁계약이나 정관에 적은 동의 조항이 절차의 전부가 된다</td></tr>
+          <tr><td>신탁업자의 감시</td><td>제247조</td><td>전문투자자만 있으면 대부분 제외, 자산평가와 기준가격 확인은 남는다</td><td>일반투자자 대상 펀드에는 감시의무가 다시 적용된다</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p>실사보고서 의무가 빠진다고 기록이 필요 없어지지는 않는다. 선관주의의무(제79조)는 사모펀드에도 남는다. 대법원은 운용사가 가능한 범위에서 모은 정보를 바탕으로 신중하게 운용할 의무를 지며, 그 판단은 당시의 법령과 약관, 경제 상황을 종합해 본다고 했다(대법원 2023. 11. 30. 선고 2019다224238 판결). 매입 당시에 무엇을 확인했는지 남긴 기록이 분쟁에서 근거가 된다.</p>
+
+    <h2 id="sec-tax">토지 분리과세는 2025년으로 끝났다</h2>
+
+    <p>사모 부동산펀드의 토지에는 오랫동안 재산세 분리과세가 적용됐다. 단일세율이고 종합부동산세도 내지 않는다. 2020년 6월 2일 지방세법 시행령 개정으로 사모펀드 대부분이 여기서 빠졌고, 그 전부터 보유하던 토지에만 해마다 비율을 줄여 가는 경과조치를 두었다. 경과조치는 2025년까지였다. 2026년은 분리과세가 전혀 남지 않은 첫해다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>과세연도</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+        <tbody>
+          <tr><td>분리과세 인정 비율</td><td>80%</td><td>60%</td><td>40%</td><td>20%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="table-caption">2020년 6월 개정 전부터 보유하고 납세의무자가 바뀌지 않은 토지에 한한다.</figcaption>
+    </figure>
+
+    <p>별도합산으로 바뀌면 부가되는 세금까지 더한 토지분 재산세율은 연 0.24%에서 0.24~0.48%의 누진 구조가 된다. 공시가격 합계가 80억원을 넘으면 연 0.6~0.84%의 종합부동산세가 새로 붙고, 겹치는 재산세는 공제한다.</p>
+
+    <p>납세의무자도 함께 봐야 한다. 별도합산은 납세의무자별로 토지를 더해 누진세율을 매긴다(지방세법 제113조). 신탁형의 납세의무자는 위탁자이고, 지방세법 시행령은 부동산집합투자기구의 집합투자업자를 위탁자로 전제한다(제11조의4). 이 문언대로 읽으면 한 운용사가 맡은 여러 신탁형 펀드의 토지가 합산될 여지가 있다. 합산 단위가 운용사인지 펀드인지는 해석이 필요한 부분이므로 고지 내역과 세무자문으로 확인한다. 회사형은 법인마다 따로 계산한다.</p>
+
+    <p>체납도 같은 구조를 따른다. 위탁자가 세금을 내지 못하고 위탁자의 다른 재산으로도 모자라면 신탁업자가 그 신탁재산으로 납부할 의무를 진다(지방세법 제119조의2, 종합부동산세법 제12조의2, 부가가치세법 제3조의2 제2항). 신탁형 펀드의 세금은 이처럼 위탁자와 신탁재산 양쪽에 걸린다.</p>
+
+    <div class="callout scene">
+      <div class="callout-label">실무 예시 · 필지마다 다른 과세구분</div>
+      <p>물류센터 부지가 여러 필지일 때 건물이 없는 필지는 주차장이나 야드로 쓰인다. 이 필지를 건축물의 부속토지로 보면 별도합산, 아니면 종합합산이다. 종합합산은 세율이 높고 종합부동산세도 5억원부터 시작된다.</p>
+      <p>필지별 과세구분이 잘못 들어가면 세액이 달라진다. 정기분 고지서를 받으면 총액보다 필지별 과세내역과 건축물대장의 대지위치를 먼저 맞춰 본다.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">2026년 12월 22일 종합부동산세법 개정</div>
+      <p>토지분 공정시장가액비율의 법정 하한이 2027년부터 60%에서 70%로 오른다. 다만 토지분은 시행령이 이미 100%를 적용하고 있어 하한 인상만으로 세액이 달라지지는 않는다. 종합합산토지는 2028년부터 과세표준 45억원 초과분의 세율이 3%에서 4%로 오르고, 건축물 부속토지에 적용되는 별도합산 세율은 이번 개정에 들어 있지 않다.</p>
+    </div>
+
+    <h2 id="sec-check">취득 검토서에 남길 항목</h2>
+
+    <ol>
+      <li><strong>명의</strong>: 등기, 임대차, 대출, 보험, 세금의 명의자를 한 표에 적는다. 신탁형이면 이름이 둘 이상 나온다.</li>
+      <li><strong>책임</strong>: 시설 하자에 대한 보고와 예산 승인의 경로를 정하고, 배상책임보험의 피보험자를 확인한다.</li>
+      <li><strong>처분</strong>: 취득일부터 1년이 되는 날과 예외 사유를 매각 일정에 표시한다.</li>
+      <li><strong>보유세</strong>: 필지별 과세구분과 위탁자 기준의 합산 여부를 세무자문 범위에 넣는다.</li>
+      <li><strong>동의</strong>: 총회 규정이 빠진 자리를 신탁계약이나 정관의 어느 조항이 대신하는지 적는다.</li>
+    </ol>
+
+    <p>다음 편은 임차인의 연체에서 도산, 대출 만기까지를 시간 순서로 다룬다.</p>
+
+    <hr>
+
+    <h2 id="sec-source">참고 자료</h2>
+
+    <figure class="table-wrap">
+      <table class="src">
+        <thead><tr><th>출처</th><th>확인 내용</th></tr></thead>
+        <tbody>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/자본시장과금융투자업에관한법률" target="_blank" rel="noopener">자본시장과 금융투자업에 관한 법률</a></td><td>제79조, 제80조, 제84조, 제94조, 제247조, 제249조의7, 제249조의8 / 2026-12-27 조회</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/자본시장과금융투자업에관한법률시행령" target="_blank" rel="noopener">자본시장법 시행령</a></td><td>제271조의10 — 사모펀드의 국내 부동산 1년 처분 제한, 차입 400%</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2019다208724)" target="_blank" rel="noopener">대법원 2024. 2. 15. 선고 2019다208724 판결</a></td><td>신탁형 펀드 건물 화재에서 운용사·신탁업자의 공작물 책임과 고유재산 책임</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2019다224238)" target="_blank" rel="noopener">대법원 2023. 11. 30. 선고 2019다224238 판결</a></td><td>집합투자업자의 투자자보호의무와 운용 판단의 기준</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법</a></td><td>제106조, 제107조 제2항 제5호, 제113조, 제119조의2</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/지방세법시행령" target="_blank" rel="noopener">지방세법 시행령</a></td><td>제11조의4, 제102조 제8항 제9호, 대통령령 제30728호 부칙 제3조</td></tr>
+          <tr><td><a class="link" href="https://www.kimchang.com/ko/insights/detail.kc?idx=21349" target="_blank" rel="noopener">김·장 법률사무소, 「사모리츠·사모펀드 보유 토지의 재산세 및 종합부동산세 관련 지방세법 시행령 개정」, 2020</a></td><td>연도별 분리과세 비율, 개정 전후 세율</td></tr>
+          <tr><td><a class="link" href="http://www.taxnet.co.kr/sub/silmu/haesul/haesul_View.asp?nN=3&amp;sN=1&amp;pN=1&amp;num=8706&amp;sCheck=1&amp;PCVersion=Y" target="_blank" rel="noopener">택스넷, 「신탁재산에 대한 최근 지방세 쟁점에 대한 고찰」, 2020-10-01</a></td><td>합산 단위가 운용사인지 펀드인지에 대한 쟁점</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/종합부동산세법" target="_blank" rel="noopener">종합부동산세법</a></td><td>제12조, 제12조의2, 제13조, 제14조 — 2026-12-22 개정 규정 포함</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/부가가치세법시행령" target="_blank" rel="noopener">부가가치세법 시행령</a></td><td>제5조의2 제2항 제4호 — 투자신탁의 납세의무자</td></tr>
+          <tr><td><a class="link" href="https://ptiinsight.com/research/policy/2026-real-estate-tax/" target="_blank" rel="noopener">PTI, 「2026년 부동산 세제개편안 한눈에 보기」, 2026-12-14 기준</a></td><td>종합합산토지 세율 인상</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/조세특례제한법/제104조의31" target="_blank" rel="noopener">조세특례제한법</a></td><td>제104조의31 — PFV 소득공제 적용기한 삭제</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/상법" target="_blank" rel="noopener">상법</a></td><td>제382조의3 — 이사의 충실의무</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/집합건물의소유및관리에관한법률" target="_blank" rel="noopener">집합건물의 소유 및 관리에 관한 법률</a></td><td>제37조, 제38조</td></tr>
+          <tr><td><a class="link" href="http://www.thebell.co.kr/free/content/ArticleView.asp?key=202201260852151860102678&amp;lcode=00" target="_blank" rel="noopener">더벨, 「부동산 운용사, 신규 펀드 설정 회사형 구조 급부상」, 2022-01</a></td><td>은행의 수탁 기피와 회사형 전환</td></tr>
+          <tr><td><a class="link" href="https://www.hankyung.com/article/2025031824121" target="_blank" rel="noopener">한국경제, 「물류센터에 兆단위 해외자금 몰리는데…발목 잡힌 운용사들」, 2025-03-18</a></td><td>2024년 말 회사형 비중 11.3%, 계열사 편입 부담</td></tr>
+          <tr><td><a class="link" href="https://www.seoulfn.com/news/articleView.html?idxno=548654" target="_blank" rel="noopener">서울파이낸스, 「금감원·금투협, 해외부동산 등 대체투자 ‘리스크관리 모범규준’ 개정」, 2025-02-19</a></td><td>현지실사 체크리스트, 외부전문가 선정 기준</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p class="source-note">2026년 12월 27일 기준 법령과 공개자료로 정리했다. 개별 거래에 대한 법률·세무 자문이 아니며, 실제 적용에는 전문가의 검토가 필요하다.</p>
+  </div>
+</article>
+
+<footer class="article-foot">
+  <a class="foot-back" href="index.html">← 아카이브로 돌아가기</a>
+  <nav class="pager" aria-label="이전/다음 글">
+    <a class="prev disabled" href="#"><span class="pg-dir">← 이전</span><span class="pg-title">—</span></a>
+    <a class="next" href="reports_insights_fund-legal-practice_2.html"><span class="pg-dir">다음 · Insights →</span><span class="pg-title">임차인이 흔들릴 때, 펀드는 어떤 조문부터 펼칠까</span></a>
+  </nav>
+</footer>
+
+<script src="assets_report.js"></script>
+</body>
+</html>

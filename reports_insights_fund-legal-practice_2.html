@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "임차인이 흔들릴 때, 펀드는 어떤 조문부터 펼칠까",
+  "topic": "부동산 법률 실무 (2) 임대차·도산·대출 만기",
+  "cat": "insights",
+  "date": "261228",
+  "author": "bskim",
+  "published": true
+}
+</script>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets_report.css">
+<style>
+  .toc-label, .callout-label { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: none; margin-bottom: 0.7rem; }
+  .toc-label { color: var(--ink); }
+  .callout-label { color: var(--accent); }
+  .toc a::before { content: none; }
+  .callout.scene { background: transparent; border: 1px solid var(--rule); border-left: 2px solid var(--ink); }
+  .callout.scene .callout-label { color: var(--ink); }
+  .table-caption { margin-top: 0.7rem; font-size: 0.78rem; color: rgba(0,0,0,0.58); line-height: 1.6; }
+  .prose figcaption.table-caption { font-family: var(--font-sans); font-size: 0.76rem; line-height: 1.65; letter-spacing: 0; color: var(--ink-light); display: block; }
+  .source-note { font-size: 0.82rem; color: rgba(0,0,0,0.62); border-top: 1px solid rgba(0,0,0,0.12); padding-top: 1rem; margin-top: 2rem; line-height: 1.8; }
+  .prose table.src td:first-child { white-space: normal; font-weight: 400; }
+  .prose thead th { font-family: var(--font-sans); font-size: 0.74rem; letter-spacing: 0; }
+  .prose table.grid { min-width: 34rem; font-size: 0.84rem; }
+  .prose table.grid td:first-child { white-space: normal; min-width: 6.2rem; }
+  .struct { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .struct .panel { border: 1px solid var(--rule); background: var(--bg-card); padding: 1.1rem 1rem; }
+  .struct .panel-title { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.9rem; }
+  .struct .box { border: 1px solid var(--rule); background: var(--bg); padding: 0.6rem 0.75rem; font-size: 0.82rem; line-height: 1.55; }
+  .struct .box b { font-weight: 600; display: block; }
+  .struct .box span { color: var(--ink-light); font-size: 0.76rem; }
+  .struct .box.own { background: var(--bg-left); color: var(--on-dark); border-color: var(--bg-left); }
+  .struct .box.own span { color: var(--on-dark-dim); }
+  .struct .arrow { font-size: 0.74rem; color: var(--accent); padding: 0.4rem 0.2rem; }
+  @media (max-width: 640px) { .struct { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-arrow">←</span>
+      <span><span class="brand-mark">RE &amp; Infra</span> Report Archive</span>
+    </a>
+    <div class="crumb">
+      <span class="dot"></span>
+      <span>Insights</span>
+      <span class="crumb-hide">— 개념·구조 해설</span>
+    </div>
+  </div>
+  <div class="progress"></div>
+</header>
+
+<article class="article">
+  <header class="article-head">
+    <div class="a-eyebrow">
+      <span>Insights</span>
+      <span class="idx">02 of 02</span>
+      <span class="bar"></span>
+    </div>
+    <p class="a-topic"></p>
+    <h1 class="a-title"></h1>
+    <p class="a-standfirst"></p>
+    <div class="a-meta">
+      <span>2026 · 12</span>
+    </div>
+  </header>
+
+  <div class="prose">
+    <p class="lead">임차인의 사정이 나빠지는 신호는 보통 며칠의 연체다. 이어서 계약 승계 요청이나 퇴거, 회생 신청이 올 수 있다. 단계마다 적용되는 법이 다르고, 앞 단계에서 받아 두지 못한 서류는 뒤에서 다시 받기 어렵다. 이 글은 연체에서 대출 만기까지를 시간 순서로 정리한다.</p>
+
+    <div class="callout">
+      <div class="callout-label">핵심 요약</div>
+      <p><strong>같은 연체라도 창고인지 매장인지에 따라 해지 요건이 2기와 3기로 갈린다.</strong> 임대인이 계약을 어떻게 할지 물었는데 답이 없을 때, 회생에서는 계약이 이어지고 파산에서는 끝나는 것이 원칙이다.</p>
+      <p>임대료를 받지 못해도 부가가치세는 신고기한에 맞춰 나간다. 보증금과 이자유보금이 대주의 담보로 묶여 있으면 임차인 문제는 대출 만기와도 이어진다.</p>
+      <p>본문의 ‘실무 예시’는 일반적인 상황을 가정한 것이며 특정 펀드나 거래를 가리키지 않는다.</p>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <div class="toc-label">목차</div>
+      <ol>
+        <li><a href="#sec-arrears">두 달치 연체인가, 세 달치 연체인가</a></li>
+        <li><a href="#sec-assign">임차인의 이름이 바뀔 때</a></li>
+        <li><a href="#sec-deposit">나간 임차인과 보증금</a></li>
+        <li><a href="#sec-insolvency">회생과 파산은 반대로 움직인다</a></li>
+        <li><a href="#sec-vat">못 받은 임대료에도 부가가치세는 나온다</a></li>
+        <li><a href="#sec-loan">대출 만기에는 계좌의 담보부터 본다</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="sec-arrears">두 달치 연체인가, 세 달치 연체인가</h2>
+
+    <p>민법은 연체액이 2기의 차임액에 이르면 임대인이 건물 임대차를 해지할 수 있게 한다(제640조). 상가건물 임대차보호법은 이 기준을 3기로 늦춘다(제10조의8). 보증금과 월세를 환산한 금액이 서울 기준 9억원을 넘으면 이 법의 조항 대부분이 빠지지만, 3기 기준과 대항력, 10년의 갱신요구권, 권리금 보호는 금액과 무관하게 적용된다(제2조 제3항). 대형 임차인이라고 민법만 보면 안 되는 이유다.</p>
+
+    <p>물류센터에서는 한 단계가 더 있다. 대법원은 물건의 보관·제조·가공 같은 사실행위만 이루어지는 창고나 공장은 상가건물이 아니라고 본다. 다만 그곳에서 영리 활동이 함께 이루어지면 상가건물이 된다(대법원 2011. 7. 28. 선고 2009다40967 판결). 건축물대장의 용도가 아니라 실제 사용이 기준이다. 어느 쪽인지 다툼이 있는 창고라면 3기를 채운 뒤 해지 통지를 보내는 편이 요건 시비를 줄인다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>구분</th><th>민법</th><th>상가건물 임대차보호법</th></tr></thead>
+        <tbody>
+          <tr><td>해지할 수 있는 연체액</td><td>2기의 차임액</td><td>3기의 차임액</td></tr>
+          <tr><td>주로 걸리는 자산</td><td>보관만 하는 창고</td><td>매장, 사무실, 영업을 겸하는 창고</td></tr>
+          <tr><td>계약서로 1기 해지를 정하면</td><td>임차인에게 불리한 약정으로 무효(제652조)</td><td>효력 없음(제15조)</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p>해지 전에 전기나 물을 끊는 방법은 형사 문제가 된다. 대법원은 호텔 주점 사건에서 계약기간이 끝나고 보증금도 모두 소진된 뒤 예고를 거친 단전·단수는 정당행위로 보았다. 기간과 보증금이 남은 상태에서 한 단전·단수는 정당행위가 아니라며 무죄 판결을 깨고 돌려보냈다. 계약서에 단전 조항이 있다는 사정은 면책 사유가 되지 못했다(대법원 2007. 9. 20. 선고 2006도9157 판결).</p>
+
+    <h2 id="sec-assign">임차인의 이름이 바뀔 때</h2>
+
+    <p>임차인이 다른 회사에 계약상 지위를 넘기면 임대료와 면적이 그대로여도 임대인이 의지하던 신용은 바뀐다. 계약인수가 이루어지면 종전 임차인은 계약에서 빠져나가고 임대인과의 채권·채무도 소멸한다. 세 당사자가 합의하거나, 둘이 합의하고 나머지가 동의해야 효력이 생긴다(대법원 2012. 5. 24. 선고 2009다88303 판결).</p>
+
+    <p>임대인은 동의 여부와 함께 동의의 조건을 검토한다. 일반적으로 쓰는 조건은 다음과 같다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>조건</th><th>얻는 것</th><th>주의할 점</th></tr></thead>
+        <tbody>
+          <tr><td>종전 임차인의 연대보증</td><td>종전 임차인의 신용을 계속 묶어 둔다</td><td>보증 의사는 서면에 기명날인 또는 서명으로 표시해야 한다(민법 제428조의2)</td></tr>
+          <tr><td>의무의 포괄 승계 명시</td><td>원상회복과 과거 연체, 하자 책임의 공백을 막는다</td><td>최초 임차 당시의 시설 상태를 도면과 사진으로 붙인다</td></tr>
+          <tr><td>임대차 기간 연장</td><td>승계 직후의 이탈 위험을 줄인다</td><td>연장된 기간에도 중도해지권이 남는지 확인한다</td></tr>
+          <tr><td>보증금 증액, 보증보험</td><td>신용 하락분을 현금성 담보로 채운다</td><td>보험의 피보험자가 등기상 소유자와 같은지 본다</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="table-caption">주요 임대차의 변경에 대주의 사전 동의를 요구하는 대출약정이 많다. 승계 합의서의 효력 발생일은 대주 동의일 뒤로 잡는다.</figcaption>
+    </figure>
+
+    <p>동의 없는 전대도 곧바로 해지 사유가 되지는 않는다. 대법원은 임대인에 대한 배신행위로 볼 수 없는 특별한 사정이 있으면 해지권이 생기지 않는다고 본다(대법원 1993. 4. 27. 선고 92다45308 판결). 전대 동의 현황을 분기마다 받아 두는 일이 사후의 해지 통보보다 실효가 있다.</p>
+
+    <h2 id="sec-deposit">나간 임차인과 보증금</h2>
+
+    <div class="callout scene">
+      <div class="callout-label">실무 예시 · 보증금 반환을 요구받았을 때</div>
+      <p>임차인이 관리비와 임대료를 밀린 채 나가고 원상회복도 끝내지 않은 상태에서 보증금 반환을 요구한다. 임대인은 공제할 금액, 원상회복 비용, 통지의 효력을 차례로 따져야 한다.</p>
+    </div>
+
+    <ul>
+      <li><strong>공제</strong>: 연체 차임과 관리비는 별도의 의사표시가 없어도 보증금에서 당연히 빠진다. 다만 그 채권이 생겼다는 사실은 임대인이 증명한다(대법원 2005. 9. 28. 선고 2005다8323, 8330 판결). 청구서, 검침 기록, 퇴거일 합동점검 사진이 증거가 된다.</li>
+      <li><strong>원상회복</strong>: 특약이 없으면 임차인은 자신이 고친 범위만 되돌리면 된다. 임차인이 미루더라도 임대인이 받을 수 있는 손해는 실제 공사를 끝낸 날까지가 아니라 임대인이 스스로 원상회복할 수 있었던 기간까지의 임대료다(대법원 1990. 10. 30. 선고 90다카12035 판결). 소송이 끝나기를 기다리며 비워 둔 기간은 임대인의 부담으로 남을 수 있다.</li>
+      <li><strong>매입한 건물</strong>: 매수인은 종전 소유자 때 밀린 임대료를 임차인에게 청구할 수 없지만, 보증금을 돌려줄 때는 그 금액을 공제할 수 있다(대법원 2017. 3. 22. 선고 2016다218874 판결). 매매계약의 정산표에 연체액을 따로 적어야 하는 이유다.</li>
+      <li><strong>통지</strong>: 해지나 정산의 의사표시는 도달해야 효력이 생긴다(민법 제111조). 반송되지 않은 내용증명은 도달한 것으로 추정되지만(대법원 2000. 10. 27. 선고 2000다20052 판결), 문이 닫혀 돌아온 우편에는 이 추정이 미치지 않는다. 이유 없이 수취를 거부했다면 거부한 때 효력이 생긴다(대법원 2020. 8. 20. 선고 2019두34630 판결). 소재를 알 수 없으면 공시송달로 넘어간다(민법 제113조).</li>
+    </ul>
+
+    <p>보증금 재원이 대주의 질권이 걸린 계좌에 있으면 반환 시점도 대주의 동의에 달린다. 질권이 걸린 채권은 질권자의 동의 없이 소멸시키거나 불리하게 바꿀 수 없기 때문이다(민법 제352조). 퇴거 예정일이 정해지면 대주 동의 일정을 함께 잡는다.</p>
+
+    <h2 id="sec-insolvency">회생과 파산은 반대로 움직인다</h2>
+
+    <p>임차인이 회생절차에 들어가면 계약을 이어 갈지 끝낼지는 관리인이 고른다. 임대인은 어느 쪽인지 답하라고 최고할 수 있다. 답이 없을 때의 결과가 회생과 파산에서 반대다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>쟁점</th><th>회생</th><th>파산</th></tr></thead>
+        <tbody>
+          <tr><td>해지를 정하는 쪽</td><td>관리인이 해지와 이행 중 선택(채무자회생법 제119조)</td><td>임대인과 파산관재인 모두 해지 통고 가능(민법 제637조). 임대인의 통고는 6개월, 파산관재인의 통고는 1개월 뒤 효력</td></tr>
+          <tr><td>임대인이 묻고 답이 없으면</td><td>30일이 지나면 해지권을 포기한 것으로 본다 → 계약 유지</td><td>정한 기간이 지나면 해지한 것으로 본다(채무자회생법 제335조) → 계약 종료</td></tr>
+          <tr><td>해지에 따른 손해배상</td><td>회생채권으로 신고(제121조)</td><td>민법 제637조에 따른 해지 통고라면 서로 청구할 수 없다</td></tr>
+          <tr><td>이행을 선택한 뒤의 임대료</td><td>공익채권(제179조 제1항 제7호)</td><td>재단채권(제473조 제7호)</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="table-caption">임차인이 파산하면 민법 제637조와 채무자회생법 제335조가 함께 문제 된다. 둘의 적용 관계는 해석이 갈릴 수 있어, 어느 조문에 따른 통지인지 문서에 밝혀 둔다.</figcaption>
+    </figure>
+
+    <p>계약서에 임차인의 회생 신청을 해지 사유로 적어 두는 경우가 많다. 대법원은 이런 도산해지조항이 일률적으로 무효는 아니라고 했다. 그러면서도 임대차처럼 양쪽의 의무가 모두 남은 계약에서는 관리인의 선택권을 정한 법의 취지에 비추어 달리 볼 여지를 남겼다(대법원 2007. 9. 6. 선고 2005다38263 판결). 조항만 믿고 후속 임차인을 정하면 위험하다.</p>
+
+    <div class="callout scene">
+      <div class="callout-label">실무 예시 · 전대 구조에서 임차인이 도산하면</div>
+      <p>한 회사가 건물을 빌려 여러 전차인에게 다시 빌려준 구조라면, 그 회사가 도산해도 전차인의 영업은 이어질 수 있다. 임대인은 전차인과의 관계를 새로 정해야 한다.</p>
+      <p>임대인이 동의한 전대라면 전차인은 임대인에게 직접 의무를 진다(민법 제630조). 임대차를 합의로 끝내면 전차인의 권리가 살아남고(제631조), 해지 통고로 끝내면 전차인에게도 알려야 한다(제638조). 연체를 이유로 해지하면 전차인에게 통지하지 않아도 대항할 수 있다(대법원 2012. 10. 11. 선고 2012다55860 판결).</p>
+      <p>종료 방식에 따라 전차인과 직접 계약할지, 인도를 받아 새로 임대할지가 달라진다. 판단에는 전차인 명단과 전대 동의서가 필요하다.</p>
+    </div>
+
+    <h2 id="sec-vat">못 받은 임대료에도 부가가치세는 나온다</h2>
+
+    <p>계속 공급하는 임대용역의 공급시기는 대가를 ‘받기로 한 때’다(부가가치세법 시행령 제29조 제1항 제4호). 약정한 납부일이 지나면 돈이 들어오지 않아도 부가가치세를 신고하고 내야 한다. 임차인의 파산이나 강제집행으로 회수할 수 없다고 확정된 뒤에야 대손세액공제로 돌려받는다(부가가치세법 제45조). 그때까지는 받지 못한 임대료에 대한 부가가치세를 먼저 부담한다.</p>
+
+    <p>중도해지 합의금은 성격에 따라 갈린다. 임대용역의 공급 없이 해약의 대가로 받는 위약금은 과세대상이 아니다(부가가치세법 기본통칙 4-0-1). 실제로 사용한 기간의 임대료라면 이름이 손해배상금이어도 과세될 수 있다. 합의서에 인도일, 금액의 산식, 지급 명목을 함께 적어야 나중에 설명이 된다.</p>
+
+    <h2 id="sec-loan">대출 만기에는 계좌의 담보부터 본다</h2>
+
+    <p>담보대출에는 이자유보금과 보증금 등을 넣어 두는 계좌가 따라붙고, 대주는 이 계좌를 담보로 묶는다. 만기를 연장하거나 일부를 갚을 때 이 돈을 쓰려면 계좌가 어떤 방식으로 묶여 있는지부터 확인한다. 방식에 따라 푸는 절차가 다르다.</p>
+
+    <figure class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>묶는 방식</th><th>성격</th><th>푸는 절차</th></tr></thead>
+        <tbody>
+          <tr><td>예금채권 질권</td><td>법이 정한 담보권. 은행에 통지하거나 승낙을 받아야 대항할 수 있다(민법 제349조)</td><td>질권자의 동의나 질권 해지, 통장과 증서 반환</td></tr>
+          <tr><td>지급정지</td><td>대출약정과 은행 내부 절차에 따른 사용 제한</td><td>대주 승인 뒤 해제 신청</td></tr>
+          <tr><td>인출 동의 조항</td><td>대출약정상 의무. 어기면 기한이익상실 사유가 될 수 있다</td><td>집행일 며칠 전까지 자금 용도를 적어 동의 요청</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p>만기를 연장할 때는 약정서 초안을 받기 전에 다음 항목을 정리한다.</p>
+
+    <ul>
+      <li>상환일 당일의 이자에 종전 금리와 새 금리 중 무엇을 적용하는가</li>
+      <li>근저당권 변경등기가 필요한가, 후순위 대주의 동의와 대주간 약정 변경이 따라오는가</li>
+      <li>보험금청구권 질권의 기간이 새 만기를 덮는가</li>
+      <li>DSCR 기준에 못 미칠 때 배당과 운용보수의 지급이 멈추는가</li>
+      <li>신탁형이라면 신탁업자의 운용지시 접수 마감이 언제인가</li>
+    </ul>
+
+    <p>연장 판단은 투자자에게 설명할 수 있어야 한다. 대법원은 운용사의 의무 위반으로 생긴 투자자의 손해가 수익증권의 잔존가치를 확정할 수 있게 된 때 현실로 발생한다고 보았다(대법원 2023. 11. 30. 선고 2019다224238 판결). 회수액은 연장 시점보다 한참 뒤에 확정될 수 있으므로, 연장과 매각, 대환을 비교한 검토서를 그때까지 보관한다.</p>
+
+    <div class="callout">
+      <div class="callout-label">단계별로 미리 받아 둘 서류</div>
+      <p><strong>계약할 때</strong> 시설 인도 상태의 도면과 사진, 통지 주소와 간주도달 조항, 전대 동의 절차<br><strong>운용 중</strong> 분기별 전차인 명단, 월별 청구서와 검침 기록, 계좌별 담보 설정 현황<br><strong>끝낼 때</strong> 퇴거일 합동점검표, 정산 산식이 적힌 합의서, 대주 동의서</p>
+    </div>
+
+    <hr>
+
+    <h2 id="sec-source">참고 자료</h2>
+
+    <figure class="table-wrap">
+      <table class="src">
+        <thead><tr><th>출처</th><th>확인 내용</th></tr></thead>
+        <tbody>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/민법" target="_blank" rel="noopener">민법</a></td><td>제111조, 제113조, 제349조, 제352조, 제428조의2, 제629조~제631조, 제635조, 제637조, 제638조, 제640조, 제652조 / 2026-12-27 조회</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/상가건물임대차보호법" target="_blank" rel="noopener">상가건물 임대차보호법</a></td><td>제2조 제3항, 제10조의8, 제15조</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/상가건물임대차보호법시행령" target="_blank" rel="noopener">상가건물 임대차보호법 시행령</a></td><td>제2조 — 지역별 보증금액</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/채무자회생및파산에관한법률" target="_blank" rel="noopener">채무자 회생 및 파산에 관한 법률</a></td><td>제119조, 제121조, 제179조, 제335조, 제473조</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/부가가치세법" target="_blank" rel="noopener">부가가치세법</a></td><td>제3조, 제45조</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/법령/부가가치세법시행령" target="_blank" rel="noopener">부가가치세법 시행령</a></td><td>제5조의2, 제29조 제1항 제4호</td></tr>
+          <tr><td><a class="link" href="https://albup.co.kr/page/interpretation_detail.php?com_idx=7250" target="_blank" rel="noopener">부가가치세 해석사례(기본통칙 4-0-1 인용)</a></td><td>공급 없이 받는 위약금의 과세 제외</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2009다40967)" target="_blank" rel="noopener">대법원 2009다40967 판결</a></td><td>창고·공장의 상가건물 해당 여부</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2006도9157)" target="_blank" rel="noopener">대법원 2006도9157 판결</a></td><td>단전·단수와 업무방해</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2009다88303)" target="_blank" rel="noopener">대법원 2009다88303 판결</a></td><td>계약인수의 요건과 효과</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(92다45308)" target="_blank" rel="noopener">대법원 92다45308 판결</a></td><td>무단 전대와 해지권</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2005다8323,8330)" target="_blank" rel="noopener">대법원 2005다8323, 8330 판결</a></td><td>보증금 공제와 증명책임</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(90다카12035)" target="_blank" rel="noopener">대법원 90다카12035 판결</a></td><td>원상회복 지체에 따른 손해의 범위</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2016다218874)" target="_blank" rel="noopener">대법원 2016다218874 판결</a></td><td>건물 양수인의 연체차임 공제</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2000다20052)" target="_blank" rel="noopener">대법원 2000다20052 판결</a></td><td>내용증명의 도달 추정</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2019두34630)" target="_blank" rel="noopener">대법원 2019두34630 판결</a></td><td>우편물 수취 거부와 의사표시의 효력</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2005다38263)" target="_blank" rel="noopener">대법원 2005다38263 판결</a></td><td>도산해지조항의 효력</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2012다55860)" target="_blank" rel="noopener">대법원 2012다55860 판결</a></td><td>차임연체 해지와 전차인 통지</td></tr>
+          <tr><td><a class="link" href="https://www.law.go.kr/판례/(2019다224238)" target="_blank" rel="noopener">대법원 2019다224238 판결</a></td><td>투자자 손해의 발생 시점</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p class="source-note">2026년 12월 27일 기준 법령과 공개자료로 정리했다. 개별 거래에 대한 법률·세무 자문이 아니며, 실제 적용에는 전문가의 검토가 필요하다.</p>
+  </div>
+</article>
+
+<footer class="article-foot">
+  <a class="foot-back" href="index.html">← 아카이브로 돌아가기</a>
+  <nav class="pager" aria-label="이전/다음 글">
+    <a class="prev" href="reports_insights_fund-legal-practice_1.html"><span class="pg-dir">← Insights</span><span class="pg-title">펀드가 산 건물인데, 등기부에는 왜 은행이 적혀 있을까</span></a>
+    <a class="next disabled" href="#"><span class="pg-dir">다음 →</span><span class="pg-title">—</span></a>
+  </nav>
+</footer>
+
+<script src="assets_report.js"></script>
+</body>
+</html>
