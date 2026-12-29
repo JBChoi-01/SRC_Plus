@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "공사비는 왜 쉽게 내려오지 않는가",
+  "topic": "건설공사비",
+  "cat": "issues",
+  "date": "261229",
+  "author": "tmdqor4",
+  "published": false
+}
+</script>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://srcplus.vercel.app/assets_report.css">
+<style>
+  .preview-banner{position:sticky;top:0;z-index:99;padding:.68rem 1rem;background:#803f38;color:#fff;text-align:center;font:500 .72rem/1.4 'IBM Plex Mono',monospace;letter-spacing:.07em}
+  .toc-label{font-family:var(--font-sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-bottom:.7rem}.toc a::before{content:none}
+  .article{background:#f1f2f2!important}.article .prose,.article .prose p,.article .prose li,.article .prose td,.article .prose th,.article .prose h2,.article .prose h3{color:#18191a!important}
+  .keybox{margin:1.45rem 0;padding:1rem 1.15rem;background:#e8ebed;border-left:4px solid #667b90}.keybox h3{margin:0 0 .55rem;font-size:1.04rem}.keybox p:last-child,.keybox ul:last-child{margin-bottom:0}
+  .source-ribbon{margin:1.2rem 0 1.55rem;padding:.82rem .95rem;border:1px solid #c9d1d6;background:#f7f8f8;color:#4c5963;font-size:.84rem;line-height:1.62}.source-ribbon b{color:#38556e}
+  .scope-map{margin:1.5rem 0 1.8rem;padding:1rem;background:#e8ebed;border:1px solid #d8d9d8}.scope-root{padding:1rem 1.05rem;background:#2f3a44;color:#fff}.scope-root span,.scope-card span,.metric-kicker{display:block;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.07em}.scope-root span{color:#b9cad8}.scope-root strong{display:block;margin:.25rem 0 .3rem;font-size:1.12rem}.scope-root small{display:block;color:#d8dfe4;font-size:.78rem;line-height:1.52}.scope-children{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:.62rem;margin-top:.62rem}.scope-card{padding:.86rem .9rem;background:#f7f8f8;border-top:3px solid #7d8e9f}.scope-card.core{border-top-color:#667b90;background:#fff}.scope-card span{color:#667b90}.scope-card strong{display:block;margin:.22rem 0 .28rem;font-size:.95rem}.scope-card small{display:block;color:#5c6266;font-size:.77rem;line-height:1.55}.scope-inner{display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem;margin-top:.62rem}.scope-inner div{padding:.55rem .6rem;background:#eef0f1;color:#4c565d;font-size:.74rem;line-height:1.5}.scope-inner b{display:block;color:#28333b;font-size:.76rem}
+  .cost-table{width:100%;margin:1.2rem 0 1.7rem;border-collapse:collapse;font-size:.86rem;line-height:1.58}.cost-table th,.cost-table td{padding:.72rem .7rem;border-bottom:1px solid #cdd2d3;text-align:left;vertical-align:top}.cost-table th{color:#4a5963;font-weight:700}.cost-table td:first-child{width:8.5rem;color:#38556e;font-weight:700}
+  .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:1.35rem 0 1.1rem;border-top:3px solid #667b90}.stat-strip div{padding:.8rem .85rem;border-right:1px solid #cdd2d3;background:#e8ebed}.stat-strip div:last-child{border-right:0}.stat-strip span{display:block;color:#667b90;font:500 .62rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}.stat-strip strong{display:block;margin:.3rem 0 .14rem;font-size:1.16rem}.stat-strip small{color:#5b6165;font-size:.76rem;line-height:1.45}
+  .data-figure{margin:1.45rem 0 1.8rem}.chart-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin:0 0 .65rem}.chart-head strong{font-size:.96rem}.chart-head span,.data-figure figcaption{color:#66686b;font-size:.82rem;line-height:1.55}.index-svg{display:block;width:100%;height:auto;background:#f7f8f8;border:1px solid #d8d9d8}.index-svg .grid{stroke:#d8d9d8;stroke-width:1}.index-svg .axis,.index-svg .legend,.index-svg .label{font-family:'Noto Sans KR',sans-serif;fill:#66686b;font-size:12px}.index-svg .line-total{fill:none;stroke:#38556e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.index-svg .line-building{fill:none;stroke:#9c625b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.index-svg .dot-total{fill:#38556e}.index-svg .dot-building{fill:#9c625b}.figure-caption{display:block;margin-top:.62rem;color:#66686b;font-size:.81rem;line-height:1.6}
+  .materials-table{width:100%;border-collapse:collapse;margin:1.1rem 0 .7rem;font-size:.84rem;line-height:1.55}.materials-table th,.materials-table td{padding:.65rem .68rem;border-bottom:1px solid #cdd2d3;text-align:left;vertical-align:top}.materials-table th{color:#4a5963;font-weight:700}.materials-table .up{color:#38556e!important;font-weight:700}.materials-table .down{color:#8b4940!important;font-weight:700}.materials-table .muted{color:#61686c}.materials-table .num{text-align:right;font-variant-numeric:tabular-nums}
+  .driver-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:1.35rem 0 1.65rem}.driver-card{padding:.92rem;background:#e8ebed;border-top:4px solid #667b90}.driver-card:nth-child(2){border-top-color:#a7645b}.driver-card:nth-child(3){border-top-color:#7d7767}.driver-card span{display:block;color:#667b90;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}.driver-card:nth-child(2) span{color:#8b4940}.driver-card:nth-child(3) span{color:#635c4c}.driver-card h3{margin:.25rem 0 .37rem;font-size:.98rem;line-height:1.4}.driver-card p{margin:0!important;color:#4e565b!important;font-size:.82rem!important;line-height:1.62!important}
+  .formula{margin:1.25rem 0 1.4rem;padding:1rem 1.1rem;background:#303b45;color:#eef0f1}.formula .eq{font-size:1.03rem;line-height:1.55}.formula b{color:#b7cadc}.formula .eq-note{margin-top:.45rem;color:#d2d9dd;font-size:.82rem;line-height:1.55}
+  .boundary-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.35rem 0 1.65rem}.boundary-card{padding:1rem;background:#e8ebed;border-top:4px solid #667b90}.boundary-card.out{border-top-color:#7d7767;background:#f3f4f4}.boundary-card span{display:block;color:#667b90;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.06em}.boundary-card.out span{color:#635c4c}.boundary-card h3{margin:.28rem 0 .45rem;font-size:1rem}.boundary-card ul{margin:0;padding-left:1.05rem}.boundary-card li{margin:.28rem 0;color:#4c5459;font-size:.81rem;line-height:1.58}
+  .policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:1.35rem 0 1.6rem}.policy-card{padding:.95rem .9rem;background:#e8ebed;border-top:4px solid #667b90}.policy-card:nth-child(2){border-top-color:#a7645b}.policy-card:nth-child(3){border-top-color:#7d7767}.policy-card span{display:block;color:#667b90;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}.policy-card:nth-child(2) span{color:#8b4940}.policy-card:nth-child(3) span{color:#635c4c}.policy-card strong{display:block;margin:.26rem 0 .38rem;font-size:.96rem}.policy-card p{margin:0!important;color:#4f565a!important;font-size:.8rem!important;line-height:1.6!important}
+  .footnotes li{margin-bottom:.7rem}.footnotes .link{overflow-wrap:anywhere}
+  @media(max-width:600px){.scope-children,.driver-grid,.policy-grid{grid-template-columns:1fr}.scope-inner{grid-template-columns:1fr}.stat-strip{grid-template-columns:1fr}.stat-strip div{border-right:0;border-bottom:1px solid #cdd2d3}.stat-strip div:last-child{border-bottom:0}.boundary-grid{grid-template-columns:1fr}.chart-head{display:block}.chart-head span{display:block;margin-top:.28rem}.cost-table th,.cost-table td,.materials-table th,.materials-table td{padding:.56rem .45rem}.cost-table td:first-child{width:6.4rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-arrow">←</span><span><span class="brand-mark">RE &amp; Infra</span> Report Archive</span></a>
+    <div class="crumb"><span class="dot"></span><span>Issues</span><span class="crumb-hide">— 시장·정책·딜 이슈</span></div>
+  </div>
+  <div class="progress"></div>
+</header>
+<article class="article">
+  <header class="article-head">
+    <div class="a-eyebrow"><span>Issues</span><span class="idx">01</span><span class="bar"></span></div>
+    <p class="a-topic"></p>
+    <h1 class="a-title"></h1>
+    <p class="a-standfirst"></p>
+    <div class="a-meta"><span>2026 · 12</span></div>
+  </header>
+  <div class="prose">
+    <p class="lead">공사비 상승은 분양가와 사업성, 정비사업의 분담금을 설명하는 익숙한 말이 됐다. 그러나 도급금액은 특정 자재 하나로 결정되지 않는다. 자재와 인력, 현장 운영비가 서로 다른 시차로 반영되고, 성능과 안전 기준, 개발 단계의 요구도 비용 구조에 영향을 준다. 이 글은 최근 지수와 원가 분류를 바탕으로 공사비 상승이 어느 항목에서, 어떤 경로로 나타나는지를 살핀다.</p>
+    <div class="source-ribbon"><b>비용의 범위.</b> 공사비는 시공을 위해 계약·산정되는 비용이고, 총사업비는 토지·금융·설계 등 개발 전반의 비용까지 포함한 사업비다. 건설공사비지수는 개별 현장의 도급금액이 아니라 투입비용의 변동을 보여준다.</div>
+    <nav class="toc" aria-label="목차">
+      <div class="toc-label">목차</div>
+      <ol>
+        <li><a href="#cost-structure">공사원가와 총사업비는 다른 숫자다</a></li>
+        <li><a href="#materials">자재 가격은 높은 수준에서 다시 움직이고 있다</a></li>
+        <li><a href="#labor">노무비·간접비는 어떤 경로로 공사비에 들어오는가</a></li>
+        <li><a href="#standards">친환경 인증과 안전관리는 사업비의 별도 변수다</a></li>
+        <li><a href="#policy">안정화 대책은 무엇을 겨냥했고, 무엇을 말해주지 못하는가</a></li>
+        <li><a href="#outlook">하락보다 상승률 둔화가 현실적인 전망이다</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="cost-structure">공사원가와 총사업비는 다른 숫자다</h2>
+    <p>개발 현장에서 ‘공사비’라는 말은 계약금액, 시공비, 도급공사비처럼 넓게 쓰인다. 그러나 원가를 검토할 때는 시공 과정에서 발생하는 비용과 개발사업 전체에서 발생하는 비용을 구분할 필요가 있다. 공공공사의 예정가격 작성기준은 원가를 재료비·노무비·경비·일반관리비·이윤으로 구분하고, 재료량·노무량·소요량은 설계서와 규격서 등을 근거로 산정하도록 정한다. 민간 계약의 계정과 명칭은 다를 수 있지만, 비용이 어디에서 발생하는지 살피는 기본 틀로는 유효하다.</p>
+    <div class="scope-map" aria-label="공사원가와 총사업비의 관계">
+      <div class="scope-root"><span>DEVELOPMENT BUDGET</span><strong>총사업비</strong><small>토지 취득부터 준공·임대 또는 매각까지 사업을 완수하기 위해 필요한 전체 비용이다.</small></div>
+      <div class="scope-children">
+        <div class="scope-card"><span>OUTSIDE HARD COST</span><strong>토지·보상</strong><small>매입비, 보상비, 취득 관련 세금 등. 시공원가와는 별도다.</small></div>
+        <div class="scope-card core"><span>HARD COST</span><strong>도급공사비</strong><small>실제 시공을 위해 산정·계약되는 비용이다.</small><div class="scope-inner"><div><b>직접공사비</b>자재·현장 인력·장비 등, 특정 공종에 귀속되는 비용</div><div><b>간접공사비·제경비</b>현장관리·가설·보험·안전·품질 등 공사 전반에 공통으로 드는 비용</div><div><b>일반관리비·이윤</b>기업 운영과 시공 수행의 대가</div><div><b>부가가치세</b>계약금액 표기에 포함되는 세금 항목</div></div></div>
+        <div class="scope-card"><span>SOFT &amp; FINANCE COST</span><strong>설계·금융·사업비</strong><small>설계·감리, 인허가·인증, 금융비용, 마케팅, 예비비 등이다.</small></div>
+      </div>
+    </div>
+    <figure class="table-wrap"><table class="cost-table"><thead><tr><th>구분</th><th>무엇이 들어가나</th><th>원가 검토에서 볼 지점</th></tr></thead><tbody>
+      <tr><td>직접공사비</td><td>구조·마감·설비 공종에 직접 투입되는 자재, 작업 인력, 장비·운반 등</td><td>설계 물량, 단가, 공법과 공정별 생산성</td></tr>
+      <tr><td>간접공사비</td><td>현장관리 인력, 가설, 법정경비, 안전·품질관리, 보험·복리후생 등</td><td>공사 기간, 현장 규모, 적용되는 법정·발주 기준</td></tr>
+      <tr><td>일반관리비·이윤·세금</td><td>본사 관리, 사업수행 이윤, 부가가치세 등</td><td>계약조건과 공사원가의 산정 기준</td></tr>
+      <tr><td>공사비 밖 개발비용</td><td>토지비, 설계·감리, 인허가·인증, 금융비용, 분양·임대비, 예비비</td><td>사업기간과 자금조달, 자산의 성능·인증 목표</td></tr>
+    </tbody></table></figure>
+    <p>안전 기준 강화나 에너지 성능 상향은 현장 물량과 사업비에 서로 다른 방식으로 반영된다. 외피·설비·검측의 추가 물량은 공사비에 들어갈 수 있고, 인증 컨설팅이나 금융기관의 ESG 실사, 임대차 마케팅은 개발비용이나 운영비에 가깝다. 같은 사업의 현금 유출이지만 견적과 수익성 검토에서는 출발점이 다르다.</p>
+
+    <h2 id="materials">자재 가격은 높은 수준에서 다시 움직이고 있다</h2>
+    <p>2026년 10월 기준 주요 자재비는 전반적으로 높은 수준을 유지했다. 시멘트와 레미콘의 오름폭은 제한적이지만, 철근은 두 자릿수 상승률을 이어갔다. 철근콘크리트 공종처럼 특정 품목의 투입 비중이 큰 공사에서는 이런 변화가 직접공사비에 더 크게 반영된다.</p>
+    <figure class="data-figure">
+      <div class="chart-head"><strong>주요 건설자재 생산자물가지수의 13개월 흐름</strong><span>2025년 10월=100으로 환산 · 2025.10~2026.10</span></div>
+      <svg class="index-svg" viewBox="0 0 760 285" role="img" aria-labelledby="materials-chart-title materials-chart-desc"><title id="materials-chart-title">포틀랜드시멘트, 레미콘, 일반철근의 13개월 생산자물가지수 변화</title><desc id="materials-chart-desc">2025년 10월을 100으로 환산하면, 포틀랜드시멘트는 100.4, 레미콘은 102.4, 일반철근은 116.5로 변했다.</desc>
+        <line class="grid" x1="66" y1="205" x2="705" y2="205"/><line class="grid" x1="66" y1="171" x2="705" y2="171"/><line class="grid" x1="66" y1="137" x2="705" y2="137"/><line class="grid" x1="66" y1="103" x2="705" y2="103"/><line class="grid" x1="66" y1="69" x2="705" y2="69"/><line class="grid" x1="66" y1="35" x2="705" y2="35"/>
+        <text class="axis" x="56" y="209" text-anchor="end">95</text><text class="axis" x="56" y="175" text-anchor="end">100</text><text class="axis" x="56" y="141" text-anchor="end">105</text><text class="axis" x="56" y="107" text-anchor="end">110</text><text class="axis" x="56" y="73" text-anchor="end">115</text><text class="axis" x="56" y="39" text-anchor="end">120</text>
+        <path d="M68 171 L121 171 L175 171 L228 171 L281 171 L334 171 L388 171 L441 171 L494 171 L547 171 L601 171 L654 168 L700 168" fill="none" stroke="#252d35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M68 171 L121 174 L175 182 L228 185 L281 185 L334 185 L388 155 L441 155 L494 155 L547 155 L601 155 L654 155 L700 155" fill="none" stroke="#ad5545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M68 171 L121 176 L175 178 L228 153 L281 146 L334 129 L388 111 L441 108 L494 77 L547 66 L601 58 L654 59 L700 59" fill="none" stroke="#1879aa" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="700" cy="168" r="4" fill="#252d35"/><rect x="696" y="151" width="8" height="8" fill="#ad5545"/><path d="M700 53 L706 64 L694 64 Z" fill="#1879aa"/>
+        <text class="legend" x="68" y="22" style="fill:#252d35">● 포틀랜드시멘트</text><text class="legend" x="206" y="22" style="fill:#8b4940">■ 레미콘</text><text class="legend" x="290" y="22" style="fill:#1879aa">▲ 일반철근</text>
+        <text class="label" x="700" y="160" text-anchor="end" style="fill:#252d35;font-weight:700">100.4</text><text class="label" x="700" y="147" text-anchor="end" style="fill:#8b4940;font-weight:700">102.4</text><text class="label" x="700" y="51" text-anchor="end" style="fill:#1879aa;font-weight:700">116.5</text>
+        <text class="axis" x="68" y="232" text-anchor="middle">25.10</text><text class="axis" x="228" y="232" text-anchor="middle">26.01</text><text class="axis" x="388" y="232" text-anchor="middle">26.04</text><text class="axis" x="547" y="232" text-anchor="middle">26.07</text><text class="axis" x="700" y="232" text-anchor="middle">26.10</text>
+      </svg>
+      <figcaption>각 품목의 원지수(2020년=100)를 2025년 10월=100으로 다시 환산해, 동일 기간의 변화 폭을 비교했다.</figcaption>
+    </figure>
+    <figure class="data-figure">
+      <div class="chart-head"><strong>같은 기간의 전체 건설공사비지수</strong><span>공식 기준 유지 · 2020년=100 · 2025.10~2026.10</span></div>
+      <svg class="index-svg" viewBox="0 0 760 265" role="img" aria-labelledby="cci-chart-title cci-chart-desc"><title id="cci-chart-title">2025년 10월부터 2026년 10월까지 전체 건설공사비지수</title><desc id="cci-chart-desc">전체 건설공사비지수는 2025년 10월 131.97에서 2026년 10월 139.16으로 상승했다. 2026년 9월 139.49를 기록한 뒤 10월에는 소폭 조정됐다.</desc>
+        <line class="grid" x1="66" y1="205" x2="705" y2="205"/><line class="grid" x1="66" y1="171" x2="705" y2="171"/><line class="grid" x1="66" y1="137" x2="705" y2="137"/><line class="grid" x1="66" y1="103" x2="705" y2="103"/><line class="grid" x1="66" y1="69" x2="705" y2="69"/><line class="grid" x1="66" y1="35" x2="705" y2="35"/>
+        <text class="axis" x="56" y="209" text-anchor="end">130</text><text class="axis" x="56" y="175" text-anchor="end">132</text><text class="axis" x="56" y="141" text-anchor="end">134</text><text class="axis" x="56" y="107" text-anchor="end">136</text><text class="axis" x="56" y="73" text-anchor="end">138</text><text class="axis" x="56" y="39" text-anchor="end">140</text>
+        <path d="M68 172 L121 163 L175 160 L228 146 L281 140 L334 128 L388 84 L441 74 L494 64 L547 59 L601 50 L654 43 L700 49" fill="none" stroke="#38556e" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="68" cy="172" r="3.5" fill="#38556e"/><circle cx="700" cy="49" r="4" fill="#38556e"/>
+        <text class="legend" x="68" y="22" style="fill:#38556e">● 전체 건설공사비지수</text><text class="label" x="68" y="164" text-anchor="middle" style="fill:#38556e;font-weight:700">131.97</text><text class="label" x="700" y="41" text-anchor="end" style="fill:#38556e;font-weight:700">139.16</text>
+        <text class="axis" x="68" y="232" text-anchor="middle">25.10</text><text class="axis" x="228" y="232" text-anchor="middle">26.01</text><text class="axis" x="388" y="232" text-anchor="middle">26.04</text><text class="axis" x="547" y="232" text-anchor="middle">26.07</text><text class="axis" x="700" y="232" text-anchor="middle">26.10(P)</text>
+      </svg>
+      <figcaption>2026년 10월 지수는 전년동월보다 5.45% 높다. 자재 그래프와 같은 기간을 두되, 건설공사비지수는 재료·노무·장비 투입비용을 종합한 공식 지수이므로 원 기준(2020년=100)을 유지했다.</figcaption>
+    </figure>
+    <table class="materials-table" aria-label="주요 건설자재 생산자물가지수 비교"><thead><tr><th>생산자물가지수</th><th class="num">2025년 10월</th><th class="num">2026년 10월</th><th class="num">전년동월 대비</th></tr></thead><tbody>
+      <tr><td>포틀랜드시멘트</td><td class="num">157.1</td><td class="num">157.7</td><td class="num up">+0.4%</td></tr>
+      <tr><td>레미콘</td><td class="num">129.0</td><td class="num">132.1</td><td class="num up">+2.4%</td></tr>
+      <tr><td>일반철근</td><td class="num">146.4</td><td class="num">170.6</td><td class="num up">+16.5%</td></tr>
+    </tbody></table>
+    <p class="figure-caption">자료: 한국은행 생산자물가지수; 한국건설산업연구원 「월간 건설시장동향」 2026년 12월호.</p>
+    <p>시멘트와 레미콘은 낮은 한 자릿수의 상승률을 보였지만 철근은 전년 동월보다 16.5% 올랐다. 주요 투입재가 높은 수준을 유지하거나 다시 오르는 흐름은 전체 건설공사비지수의 상승과 맞물린다. 자재 단가가 달라지면 공종별 물량과 조달계약, 발주 시점에 따라 실제 도급금액에 반영되는 속도와 폭도 달라진다.</p>
+
+    <h2 id="labor">노무비·간접비는 어떤 경로로 공사비에 들어오는가</h2>
+    <p>자재 단가만으로는 공사비의 움직임을 설명하기 어렵다. 직접노무비는 임금 수준과 실제 투입 노무량의 곱으로 결정된다. 견적의 노무량은 설계서와 공법, 작업 여건을 전제로 계산하지만, 현장에서는 공정의 복잡도, 숙련 인력 수급, 작업 간 간섭, 안전·품질 관리 방식에 따라 실제 투입량이 달라질 수 있다.</p>
+    <div class="formula"><div class="eq">직접노무비 = <b>노임단가 × 실제 투입 노무량</b></div><div class="eq-note">단가가 같아도 작업시간·투입 인원이 늘면 총노무비는 커진다.</div></div>
+    <figure class="data-figure">
+      <div class="chart-head"><strong>공사원가에 쓰이는 건설업 시중노임의 장기 상승</strong><span>대한건설협회 · 보통인부·철근공 등 건설현장 127개 직종 · 매년 9월 1일 적용 · 1일 8시간</span></div>
+      <svg class="index-svg" viewBox="0 0 760 265" role="img" aria-labelledby="wage-chart-title wage-chart-desc"><title id="wage-chart-title">2020년부터 2026년까지 건설업 전체 127개 직종 평균 일임금</title><desc id="wage-chart-desc">전체 127개 직종의 평균 일임금은 2020년 226947원에서 2026년 282859원으로 상승했다.</desc>
+        <line class="grid" x1="66" y1="205" x2="705" y2="205"/><line class="grid" x1="66" y1="164" x2="705" y2="164"/><line class="grid" x1="66" y1="123" x2="705" y2="123"/><line class="grid" x1="66" y1="82" x2="705" y2="82"/><line class="grid" x1="66" y1="41" x2="705" y2="41"/>
+        <text class="axis" x="56" y="209" text-anchor="end">220</text><text class="axis" x="56" y="168" text-anchor="end">240</text><text class="axis" x="56" y="127" text-anchor="end">260</text><text class="axis" x="56" y="86" text-anchor="end">280</text><text class="axis" x="56" y="45" text-anchor="end">300</text>
+        <path d="M68 191 L174 173 L281 146 L388 112 L494 94 L601 84 L700 76" fill="none" stroke="#38556e" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="68" cy="191" r="3.8" fill="#38556e"/><circle cx="174" cy="173" r="3.8" fill="#38556e"/><circle cx="281" cy="146" r="3.8" fill="#38556e"/><circle cx="388" cy="112" r="3.8" fill="#38556e"/><circle cx="494" cy="94" r="3.8" fill="#38556e"/><circle cx="601" cy="84" r="3.8" fill="#38556e"/><circle cx="700" cy="76" r="4" fill="#38556e"/>
+        <text class="legend" x="68" y="22" style="fill:#38556e">● 전체 127개 직종 평균 일임금</text>
+        <text class="label" x="68" y="183" text-anchor="middle" style="fill:#38556e;font-weight:700">226,947원</text><text class="label" x="700" y="68" text-anchor="end" style="fill:#38556e;font-weight:700">282,859원</text>
+        <text class="axis" x="68" y="232" text-anchor="middle">2020</text><text class="axis" x="174" y="232" text-anchor="middle">2021</text><text class="axis" x="281" y="232" text-anchor="middle">2022</text><text class="axis" x="388" y="232" text-anchor="middle">2023</text><text class="axis" x="494" y="232" text-anchor="middle">2024</text><text class="axis" x="601" y="232" text-anchor="middle">2025</text><text class="axis" x="700" y="232" text-anchor="middle">2026</text>
+      </svg>
+      <figcaption>‘전체 127개 직종’은 127개 업종이나 기업군이 아니라, 보통인부·철근공 등 전국 건설현장에서 조사하는 건설근로 직종의 묶음이다. 2020년 22만6,947원이던 평균 일임금은 2026년 28만2,859원으로 24.6% 올랐다. 2022~2023년의 상승 폭이 특히 컸고, 최근 상승률은 낮아졌지만 공사원가에 반영되는 노임단가의 수준 자체가 이전으로 되돌아간 것은 아니다.</figcaption>
+    </figure>
+    <div class="driver-grid"><div class="driver-card"><span>WAGE RATE</span><h3>노임단가의 상승</h3><p>직종별 시중노임은 견적 노무단가의 주요 기준이다. 기능인력의 고령화와 신규 진입 감소가 이어지면 숙련이 필요한 직종을 중심으로 현장 지급단가와 계약상 노무단가도 영향을 받는다.</p></div><div class="driver-card"><span>LABOR INPUT</span><h3>투입 노무량의 증가</h3><p>설계 물량이 늘거나 작업당 시간이 길어지면 같은 공종에도 더 많은 인원·시간이 든다. 협소한 도심 현장, 고층·복합 설비, 공정 간 간섭은 작업면을 나누고 대기·이동 시간을 늘려 단위 물량당 투입시간을 키운다.</p></div><div class="driver-card"><span>INDIRECT LABOR</span><h3>현장 관리 인력의 확대</h3><p>안전·품질·공정관리와 협력업체 조정은 직접 시공 인력과 별도로 필요하다. 위험성평가·교육·점검, 품질 기록과 공정 조율의 범위가 넓어질수록 현장 간접노무비의 비중도 커진다.</p></div></div>
+    <p>숙련 기능인력은 직종별 기술뿐 아니라 팀 단위의 작업 순서와 현장 경험이 함께 필요해 대체 인력을 즉시 투입하기 어렵다. 인력 확보가 지연되면 작업조가 분절되고 선후행 공정의 연결이 늦어져, 설계상 같은 물량이라도 실제 작업시간이 늘어날 수 있다. 특히 구조·마감·설비 공종이 촘촘하게 맞물린 현장에서는 한 공정의 지연이 다음 공정의 대기와 재작업으로 이어지기 쉽다.</p>
+    <p>현장 관리 인력은 이런 간섭을 줄이고 공기를 지키기 위한 비용이기도 하다. 공정계획을 조정하고, 협력업체별 작업면을 배분하며, 안전·품질 기준을 확인하고 기록을 남기는 업무가 대표적이다. 직접 시공에 투입되는 인력과 달리 특정 공종의 물량으로 바로 나누기 어렵지만, 공사의 규모와 복잡도, 관리 기준이 높아질수록 간접노무비에 반영되는 이유다.</p>
+    <div class="keybox"><h3>공공 원가 기준은 현장관리 비용의 변화를 어떻게 반영했나</h3><p>조달청은 2026년 공공공사 원가계산 간접공사비 기준을 개정하면서 안전·품질과 현장관리 부담을 반영해 건축공사의 간접노무비율을 전년보다 3.1%p, 기타경비율을 0.8%p 올렸다고 밝혔다. 이는 조달청이 예정가격을 산정할 때 쓰는 기준이며, 모든 민간공사에 자동 적용되는 단가는 아니다. 다만 안전·품질 관리가 현장 간접비의 문제로 원가 기준에 반영되고 있다는 점은 보여준다.</p></div>
+
+    <h2 id="standards">친환경 인증과 안전관리는 사업비의 별도 변수다</h2>
+    <p>공사비 외에도 사업성 검토에서 살펴야 할 비용이 있다. 친환경 인증과 ESG 요구는 설계·컨설팅·시운전·자료 검증을, 안전보건 관리체계는 현장 운영계획과 관리 인력·장비를 요구한다. 성능 사양의 변경은 도급 견적에도 반영될 수 있지만, 인증과 검증에 필요한 업무는 사업비에서 별도로 관리되는 경우가 많다.</p>
+    <div class="boundary-grid"><div class="boundary-card"><span>GREEN CERTIFICATION / ESG</span><h3>친환경 인증과 투자자 요구</h3><ul><li>LEED 목표 등급에 따른 컨설팅, 자료 관리와 시운전·검증</li><li>대주단·투자자의 ESG 실사와 성과 보고</li><li>고성능 자재·설비 사양을 채택할 때의 설계·도급 반영</li></ul></div><div class="boundary-card out"><span>SAFETY MANAGEMENT</span><h3>안전보건 관리체계</h3><ul><li>위험성 평가, 교육·점검, 협력업체 관리와 기록 체계</li><li>현장 안전관리 인력과 안전시설·장비의 운영</li><li>산업안전보건관리비의 별도 계상·집행과 사용내역 관리</li></ul></div></div>
+    <p>LEED는 건물·프로젝트의 친환경 인증이고, GRESB는 부동산 회사·펀드의 ESG 성과를 비교하는 투자자 벤치마크다. 목표 등급이나 투자자 요구가 높아질수록 설계·검증·문서화 비용이 추가된다. 중대재해 처벌 등에 관한 법률은 안전보건 관리체계의 구축·이행을 요구하며, 현장에서는 교육·점검·기록과 협력업체 관리의 중요도를 높였다.</p>
+    <p>산업안전보건관리비는 단순히 총공사비의 일정 비율을 더하는 항목이 아니다. 법령상 대상액은 직접재료비·간접재료비·직접노무비를 합한 금액을 기본으로 하며, 공사 종류와 규모에 따라 요율 또는 기초액을 적용해 산정한다. 공사금액 4천만 원 이상인 현장은 계상된 총액 이상으로 실행예산을 별도 편성하고 사용내역을 보관해야 한다. 대표적인 사용 항목은 안전·보건관리자 임금, 안전시설·보호구·안전장비의 구입 또는 임대, 건강장해 예방 조치, 안전보건교육·기술지도, 위험성평가를 거친 유해·위험요인 개선 비용이다. 반대로 공사를 편하게 하거나 시공 자체를 위해 쓰는 가설·장비처럼 안전 목적이 부수적인 비용은 이 관리비로 처리할 수 없다. 현장 안전을 위한 별도 재원이지만, 일반 현장운영비를 포괄하는 예비비는 아니다.</p>
+
+    <h2 id="policy">안정화 대책은 무엇을 겨냥했고, 무엇을 말해주지 못하는가</h2>
+    <p>정부는 2024년 10월 ‘건설공사비 안정화 방안’을 통해 2026년까지 공사비 상승률을 연 2% 내외로 관리하겠다는 목표를 제시했다. 접근 방식은 가격을 직접 정하는 방식이 아니라 자재 수급, 인력 수급, 공공조달의 병목을 완화하는 것이었다. 같은 달 시멘트·레미콘 수급 안정화 협의체가 출범했고, 해외 시멘트 도입 지원과 골재 공급 확대, 숙련·외국인력 제도 개선, 관급자재 조달 개선이 추진 과제로 제시됐다.</p>
+    <div class="policy-grid"><div class="policy-card"><span>MATERIALS</span><strong>수급·유통 병목</strong><p>핵심 자재의 공급 여건과 불공정 관행, 골재·시멘트의 수급 리스크를 낮추는 데 초점을 뒀다.</p></div><div class="policy-card"><span>LABOR</span><strong>인력의 미스매치</strong><p>숙련 기능인력과 외국인력의 활용을 개선해 공정 차질과 인력 부족을 줄이는 방향이다.</p></div><div class="policy-card"><span>PUBLIC PROCUREMENT</span><strong>조달·예정가격</strong><p>관급자재 납기와 품질, 공공공사비 산정 기준을 보완하는 수단이다.</p></div></div>
+    <figure class="data-figure"><div class="chart-head"><strong>대책 발표 이후 실제 지수와 ‘연 +2%’ 목표 경로</strong><span>기준 시점: 2024.10 · 전체 건설공사비지수 · 2020년=100</span></div>
+      <svg class="index-svg" viewBox="0 0 760 285" role="img" aria-labelledby="policy-chart-title policy-chart-desc"><title id="policy-chart-title">2024년 10월 안정화 대책 발표 이후 건설공사비지수와 연 2퍼센트 비교 경로</title><desc id="policy-chart-desc">전체 건설공사비지수는 2024년 10월 130.29에서 2025년 10월 131.97, 2026년 10월 139.16으로 움직였다. 발표 시점에서 연 2퍼센트씩 상승하는 비교 경로는 2026년 10월 135.56이다.</desc>
+        <line class="grid" x1="66" y1="205" x2="705" y2="205"/><line class="grid" x1="66" y1="164" x2="705" y2="164"/><line class="grid" x1="66" y1="123" x2="705" y2="123"/><line class="grid" x1="66" y1="82" x2="705" y2="82"/><line class="grid" x1="66" y1="41" x2="705" y2="41"/>
+        <text class="axis" x="56" y="209" text-anchor="end">128</text><text class="axis" x="56" y="168" text-anchor="end">131</text><text class="axis" x="56" y="127" text-anchor="end">134</text><text class="axis" x="56" y="86" text-anchor="end">137</text><text class="axis" x="56" y="45" text-anchor="end">140</text>
+        <line x1="88" y1="35" x2="88" y2="205" stroke="#a7645b" stroke-width="1.5" stroke-dasharray="4 4"/><text class="legend" x="96" y="48" style="fill:#8b4940">대책 발표</text>
+        <path d="M88 174 L390 138 L700 102" fill="none" stroke="#a7645b" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+        <path class="line-total" d="M88 174 L390 151 L700 53"/>
+        <circle class="dot-total" cx="88" cy="174" r="4"/><circle class="dot-total" cx="390" cy="151" r="4"/><circle class="dot-total" cx="700" cy="53" r="4"/>
+        <text class="legend" x="270" y="22" style="fill:#38556e">● 실제 지수</text><text class="legend" x="365" y="22" style="fill:#8b4940">– – 연 +2% 비교 경로</text>
+        <text class="label" x="700" y="45" text-anchor="end" style="fill:#38556e;font-weight:700">139.16</text><text class="label" x="700" y="94" text-anchor="end" style="fill:#8b4940;font-weight:700">135.56</text>
+        <text class="axis" x="88" y="232" text-anchor="middle">2024.10</text><text class="axis" x="390" y="232" text-anchor="middle">2025.10</text><text class="axis" x="700" y="232" text-anchor="middle">2026.10(P)</text>
+      </svg>
+      <figcaption>점선은 대책 발표 시점의 실제 지수에 연 2%를 복리 적용한 비교선으로, 정부가 제시한 월별 관리 경로는 아니다. 실제 지수는 발표 뒤 2년간 6.8% 올랐고, 비교 경로의 4.0%를 웃돌았다. 자료: 한국건설기술연구원 건설공사비지수.</figcaption>
+    </figure>
+    <div class="keybox"><h3>지수만으로 대책의 효과를 단정하기 어려운 이유</h3><ul>
+      <li><strong>가격 결과:</strong> 2026년 1~10월 평균 상승률은 4.55%로, 연 2% 내외 관리라는 목표와는 거리가 있다. 2024년 10월부터 2026년 10월까지 전체 지수는 6.8%, 건물건설·건축보수지수는 5.9% 올랐다.</li>
+      <li><strong>정책의 직접 경로:</strong> 수급 협의체·수입 지원·조달 개선은 자재의 가용성, 납기와 공공 예정가격에 영향을 주는 수단이다. 현장 인력의 숙련도와 생산성은 더 긴 시간에 걸쳐 나타난다.</li>
+      <li><strong>동시에 작용한 변수:</strong> 원자재·에너지 가격, 환율, 국내 수요와 공종 구성은 지수에 함께 반영된다. 2025년의 둔화와 2026년의 재상승을 정책 하나로 설명하기 어려운 이유다.</li>
+    </ul></div>
+    <p>10월까지의 결과만 놓고 보면 2026년 공사비 상승률을 연 2% 내외로 관리하겠다는 목표는 달성되지 않았다. 다만 이 결론은 전체 지수의 결과에 관한 판단이다. 대책의 실효성은 가격지수와 함께 시멘트·골재의 실제 수급, 관급자재 납기, 입찰 유찰과 현장 인력 부족이 얼마나 개선됐는지를 확인할 때 더 구체적으로 평가할 수 있다.</p>
+
+    <h2 id="outlook">하락보다 상승률 둔화가 현실적인 전망이다</h2>
+    <p>자재비는 국제 정세·에너지·운송비에 따라 다시 오를 수 있다. 노무비와 현장 간접비, 안전관리 비용은 자재가격보다 천천히 움직이고, 성능 기준과 안전보건 관리의 중요도도 높아지고 있다. 자재 가격의 조정만으로 총공사비가 같은 폭으로 낮아지기 어려운 구조다.</p>
+    <p>공사비의 안정은 과거 가격 수준으로의 복귀보다 상승 속도의 둔화에 가깝다. 2026년 10월 전체 건설공사비지수는 2020년=100 기준 139.16이다. 앞으로의 견적은 자재·노무·현장 간접비가 어느 비중으로 결합되는지, 그리고 인증·안전관리·금융 등 사업비 변수가 어느 시점에 반영되는지에 따라 달라질 가능성이 크다.</p>
+    <div class="callout"><p>공사비는 자재비 하나의 문제가 아니다. 자재·노무·현장 간접비와 공사비 밖의 사업비가 서로 다른 속도로 움직이면서 도급금액과 총사업비를 함께 바꾼다.</p></div>
+    <hr>
+    <div class="footnotes"><div class="footnotes-label">출처 및 주</div><ol>
+      <li>한국건설기술연구원 공사비원가관리센터, <a class="link" href="https://cost.kict.re.kr/">「2026년 10월 건설공사비지수」</a>, 2026.11.29 공표. 전체지수·시설물별 지수와 월별 수치를 사용했다. 2026년 12월 29일 기준 최신 공표치는 10월 잠정치이며, 11월치는 12월 31일 공표 예정이었다.</li>
+      <li>한국건설산업연구원, <a class="link" href="https://cerik.re.kr/uploads/report/3158/%EC%9B%94%EA%B0%84%20%EA%B1%B4%EC%84%A4%EC%8B%9C%EC%9E%A5%EB%8F%99%ED%96%A5%202026%EB%85%84%2012%EC%9B%94%ED%98%B8.pdf#page=10">「월간 건설시장동향」 2026년 12월호</a>; 한국은행 생산자물가지수. 2026년 10월 시멘트·레미콘·철근의 전년동월비와 건설공사비지수의 연중 흐름을 사용했다.</li>
+      <li>기획재정부·국토교통부 등 관계부처 합동, <a class="link" href="https://www.molit.go.kr/USR/NEWS/dtl.jsp?id=95090235">「건설공사비 안정화 방안」</a>, 2024.10.2. 사용자 제공 별첨 포함. 대책의 목표와 수단에 관한 자료이며, 시행효과를 인과적으로 검증한 사후평가 자료는 아니다.</li>
+      <li>국가법령정보센터, <a class="link" href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000284228">「(계약예규) 예정가격 작성기준」</a> 제4조·제5조 등. 공공 원가계산의 비목과 재료량·노무량 산정 원칙을 참고했다. 민간 계약의 비용 분류가 이 기준과 완전히 같다는 뜻은 아니다.</li>
+      <li>대한건설협회, <a class="link" href="https://www.cak.or.kr/lay1/bbs/S1T823C828/A/2/view.do?article_seq=3469">「2021년 하반기 적용 건설업 임금실태조사」</a>, <a class="link" href="https://info.cak.or.kr/lay1/bbs/S1T9C12/A/2/view.do?article_seq=3491">「2022년 하반기 적용 건설업 임금실태조사」</a>, <a class="link" href="https://www.cak.or.kr/lay1/bbs/S1T41C42/A/14/view.do?article_seq=160598">「2026년 하반기 적용 건설업 임금실태조사 보고서」</a> 등. 이 조사는 통계법상 지정통계로 전국 2,000개 건설현장의 보통인부 등 건설근로 직종의 시중노임을 조사한다. 장기 그래프는 2020년 9월 이후 같은 127개 직종 기준을 사용했다. 2025년부터는 신규 직종이 더해져 원 공표치가 132개 직종으로 바뀌었으나, 시계열 비교를 위해 보고서에 병기된 127개 직종 기준 수치를 적용했다.</li>
+      <li>조달청, <a class="link" href="https://www.pps.go.kr/kor/bbs/view.do?bbsSn=2604070008&amp;key=00634">「공사 안전관리 강화 정책에 맞춰 간접공사비 현실화」</a>, 2026.4.7. 공공 예정가격 산정 기준의 간접노무비·기타경비 변경 내용. 해당 제비율은 조달청 공사에 적용되는 기준이다.</li>
+      <li>권현진, 「건설공사의 건축비 상승 실태 및 원인분석」, 한국부동산연구원 정책현안 2024-02, 2024, pp. 5-8, 23-29. 사용자 제공 자료. 공사비 항목 체계와 직접·간접비 구분의 설명에 참고했다.</li>
+      <li>국가법령정보센터, <a class="link" href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000269510">「건축물의 에너지절약설계기준」</a>; <a class="link" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287805">「산업안전보건법」 제72조</a>; <a class="link" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000254546">「건설업 산업안전보건관리비 계상 및 사용기준」</a>(고용노동부고시 제2025-11호). 에너지 성능·안전 관련 의무와 비용 계상의 범위를 참고했다.</li>
+      <li><a class="link" href="https://www.usgbc.org/leed">U.S. Green Building Council, LEED</a>; <a class="link" href="https://www.gresb.com/nl-en/real-estate/">GRESB Real Estate</a>. LEED의 건물·프로젝트 인증과 GRESB의 부동산 회사·펀드 ESG 벤치마크를 구분했다.</li>
+      <li>건설공사비지수는 투입비용 변동을 관찰하는 지표이며, 개별 공사 계약금액·사업비 증감이나 특정 정책의 효과를 단독으로 입증하지 않는다.</li>
+    </ol></div>
+  </div>
+</article>
+<footer class="article-foot"><a class="foot-back" href="index.html">← 아카이브로 돌아가기</a><nav class="pager" aria-label="이전/다음 글"><a class="prev disabled" href="#"><span class="pg-dir">← Issues</span><span class="pg-title">—</span></a><a class="next disabled" href="#"><span class="pg-dir">다음 →</span><span class="pg-title">—</span></a></nav></footer>
+<script src="https://srcplus.vercel.app/assets_report.js"></script>
+</body>
+</html>
