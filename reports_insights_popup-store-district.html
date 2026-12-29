@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "팝업스토어가 만든 상권, 장기적 투자가치가 있는가",
+  "topic": "팝업스토어 상권",
+  "cat": "insights",
+  "date": "261230",
+  "author": "minimanimo-design",
+  "published": true
+}
+</script>
+
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>팝업스토어가 만든 상권, 장기적 투자가치가 있는가</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets_report.css">
+
+<style>
+  .toc-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .toc a::before { content: none; }
+
+  .callout-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  .prose .callout ul { margin: 0; }
+  .prose .callout li {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+  }
+  .prose .callout li:last-child { margin-bottom: 0; }
+
+  .formula { background: #2c2e30; }
+  .formula .eq {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    line-height: 1.9;
+  }
+  .formula .eq b { font-weight: 700; }
+  .formula .eq-note {
+    color: rgba(237, 237, 236, 0.75);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    line-height: 1.7;
+  }
+
+  /* 표 */
+  .prose .table-wrap table { font-variant-numeric: tabular-nums; }
+  .prose .table-wrap thead th { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.02em; }
+  .prose .table-caption {
+    margin: 0.7rem 0 0;
+    font-size: 0.78rem;
+    color: rgba(0, 0, 0, 0.58);
+    line-height: 1.7;
+  }
+
+  /* 그림 */
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--rule-soft);
+  }
+  .chart text { font-family: var(--font-sans); }
+  .chart .c-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .chart .c-lab { font-size: 12px; fill: var(--ink); }
+  .chart .n1 { font-size: 14px; font-weight: 700; fill: #18191a; }
+  .chart .n2 { font-size: 11px; fill: #3a3c3f; }
+  .chart .d1 { font-size: 14px; font-weight: 700; fill: #ffffff; }
+  .chart .d2 { font-size: 11px; fill: #d8d9d8; }
+  .prose figure.fig figcaption {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    line-height: 1.7;
+    color: rgba(0, 0, 0, 0.58);
+  }
+
+  /* 참고문헌 */
+  .prose .ref-lead { font-size: 0.82rem; color: rgba(0, 0, 0, 0.62); line-height: 1.7; }
+  .refs {
+    margin: 1.2rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .refs .ref-item {
+    display: grid;
+    grid-template-columns: 2.4rem 5.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: rgba(0, 0, 0, 0.78);
+    scroll-margin-top: 70px;
+  }
+  .refs .ref-item:target { background: var(--accent-soft); }
+  .refs .rn { font-family: var(--font-mono); color: var(--accent); }
+  .refs .rt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: rgba(0, 0, 0, 0.5);
+    padding-top: 0.1rem;
+  }
+  .refs .rx a { display: block; color: rgba(0, 0, 0, 0.5); word-break: break-all; font-size: 0.74rem; }
+
+  /* 본문 출처 번호 */
+  sup.cite { font-family: var(--font-mono); font-size: 0.62em; line-height: 0; margin-left: 0.12em; white-space: nowrap; }
+  sup.cite a { color: var(--accent); text-decoration: none; }
+  sup.cite a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .prose .table-wrap table { min-width: 520px; }
+    .refs .ref-item { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    .refs .rt { grid-column: 2; padding-top: 0; }
+    .refs .rx { grid-column: 2; }
+    .prose figure.fig.chart { overflow-x: auto; }
+    .chart svg { min-width: 600px; }
+  }
+  @media print {
+    .ref-item, .chart, .formula, .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+
+    <a class="brand" href="index.html">
+      <span class="brand-arrow">←</span>
+      <span>
+        <span class="brand-mark">RE &amp; Infra</span>
+        Report Archive
+      </span>
+    </a>
+
+    <div class="crumb">
+      <span class="dot"></span>
+      <span>Insights</span>
+      <span class="crumb-hide">— 리테일 상권 분석</span>
+    </div>
+
+  </div>
+
+  <div class="progress"></div>
+</header>
+
+
+<article class="article">
+
+<header class="article-head">
+
+  <div class="a-eyebrow">
+    <span>Insights</span>
+    <span class="idx">Popup Retail</span>
+    <span class="bar"></span>
+  </div>
+
+  <p class="a-topic"></p>
+  <h1 class="a-title"></h1>
+
+  <div class="a-meta">
+    <span>2026 · 12</span>
+  </div>
+
+</header>
+
+
+<div class="prose">
+
+<p class="lead">
+2026년 상반기 국내에서 열린 팝업스토어는 2,130건이다. 전년 동기보다 44.9% 늘었다.&#8288;<sup class="cite"><a href="#ref-4" title="벤처스퀘어. 「팝업 하나가 건물값까지 움직인다?...스위트스팟이 데이터로 본 ‘팝업 경제학’」.">[4]</a></sup> 팝업이 모이는 상권에서는 공실이 줄고 임대료가 올랐다. 이 상승이 5년, 10년 뒤에도 유지되는지가 리테일 부동산 투자의 쟁점이다.
+</p>
+
+<div class="callout">
+  <div class="callout-label">핵심 요약</div>
+  <ul>
+    <li>낙관론은 팝업을 장기 수요의 입구로 본다. 팝업 이후 정규 매장과 플래그십, 오피스가 들어선 사례가 근거다.</li>
+    <li>비관론은 임대료의 원천을 문제 삼는다. 팝업 임대료는 매장 매출이 아니라 마케팅 예산에서 나오며, 한번 오른 임대료는 잘 내려오지 않는다.</li>
+    <li>장기 가치는 팝업 자체가 아니라 팝업 다음에 들어오는 수요에 달려 있다. 정규 임차, 오피스, 주거로 수요가 교체되는지가 판단 기준이다.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <div class="toc-label">목차</div>
+  <ol>
+    <li><a href="#sec-background">팝업이 모인 곳에서 임대료가 뛰었다</a></li>
+    <li><a href="#sec-bull">낙관론: 팝업은 장기 수요의 입구다</a></li>
+    <li><a href="#sec-bear">비관론: 임대료가 매출이 아닌 광고비에 기댄다</a></li>
+    <li><a href="#sec-type">거리형과 몰형은 위험의 구조가 다르다</a></li>
+    <li><a href="#sec-check">장기 가치는 팝업 다음의 수요가 정한다</a></li>
+    <li><a href="#sec-sources">참고문헌</a></li>
+  </ol>
+</nav>
+
+
+<h2 id="sec-background">팝업이 모인 곳에서 임대료가 뛰었다</h2>
+
+<p>
+성수는 팝업이 상권을 만든 대표 사례다. 2026년 2분기 성수의 상가 공실률은 4.5%로 서울 6대 가두상권 평균 8.5%의 절반 수준이다.&#8288;<sup class="cite"><a href="#ref-5" title="더비즈 (2026.09.17). 「빈 상가에 팝업스토어, 정규 매장으로 이어질까?」.">[5]</a></sup> 성수 오피스 임대료도 2021년 평당 21만원대에서 2023년 29만원으로 2년 만에 약 40% 상승했다. 팝업은 성수를 넘어 용산과 잠실, 명동으로 번지고 있다.&#8288;<sup class="cite"><a href="#ref-8" title="신혜영 (2026.07.14). 「팝업스토어도 세대교체…패션 가고 IP 뜬다」.">[8]</a></sup>
+</p>
+
+<p>
+임대료 상승 폭은 더 크다. CBRE 코리아에 따르면 명동, 성수, 한남, 도산, 홍대 등 핵심 상권 1층의 평당 임대료는 이미 100만원을 넘었고, 팝업 같은 단기 임대의 임대료는 이를 웃돈다.&#8288;<sup class="cite"><a href="#ref-2" title="CBRE 코리아. 「꼬마빌딩 투자자도 알아야 할, 하이스트리트를 움직이는 법칙」.">[2]</a></sup> 일반 F&amp;B나 개인 매장은 진입 자체가 어려워졌다.
+</p>
+
+<figure class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>성수 연무장길 일대</th><th>변화</th><th>기준</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>권리금</td><td>15~20배</td><td>2021년 대비&#8288;<sup class="cite"><a href="#ref-2" title="CBRE 코리아. 「꼬마빌딩 투자자도 알아야 할, 하이스트리트를 움직이는 법칙」.">[2]</a></sup></td></tr>
+      <tr><td>장기 임대 평당 임대료</td><td>2~3배</td><td>2023년 대비&#8288;<sup class="cite"><a href="#ref-2" title="CBRE 코리아. 「꼬마빌딩 투자자도 알아야 할, 하이스트리트를 움직이는 법칙」.">[2]</a></sup></td></tr>
+      <tr><td>팝업 임대 시세</td><td>2~3배</td><td>일반 상가 임대료 대비&#8288;<sup class="cite"><a href="#ref-19" title="KB의 생각 (2025.03). 「하루 임대료가 천만원?! 팝업의 성지 성수동 요즘 근황」.">[19]</a></sup></td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>
+비교 대상은 가로수길이다. 임대료가 오르며 개성 있는 매장이 밀려났고, 뒤이어 대형 브랜드도 떠났다. 공실률은 40%를 넘는다.&#8288;<sup class="cite"><a href="#ref-18" title="이코노미스트 (2026.09.17). 「공실률 40% 가로수길 vs 4% 성수동… 상가 운명 가른 ‘팝업스토어’」.">[18]</a></sup> 팝업 상권이 성수의 현재에 머무는지, 가로수길의 경로를 따라가는지를 두고 낙관론과 비관론이 갈린다.
+</p>
+
+<figure class="fig chart">
+<svg viewBox="0 0 720 262" role="img" aria-label="팝업 상권의 두 갈래 경로. 팝업이 모이면 유동인구와 임대료가 오른다. 이후 정규 매장과 오피스 수요가 들어오면 장기 수요로 교체되고, 임대료가 매출을 넘어서면 임차인이 이탈해 공실이 길어진다.">
+<defs>
+  <marker id="p-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#18191a"/></marker>
+</defs>
+<text class="c-title" x="24" y="28">팝업 상권의 두 갈래 경로</text>
+<g fill="none" stroke="#18191a" stroke-width="1.4">
+  <polyline points="144,146 176,146" marker-end="url(#p-ink)"/>
+  <polyline points="318,146 344,146 344,91 370,91" marker-end="url(#p-ink)"/>
+  <polyline points="344,146 344,201 370,201" marker-end="url(#p-ink)"/>
+  <polyline points="522,91 554,91" marker-end="url(#p-ink)"/>
+  <polyline points="522,201 554,201" marker-end="url(#p-ink)"/>
+</g>
+<rect x="24" y="116" width="120" height="60" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="84" y="142" text-anchor="middle">팝업 집중</text>
+<text class="n2" x="84" y="161" text-anchor="middle">단기 임대</text>
+<rect x="178" y="116" width="140" height="60" fill="#3a3c3f" stroke="#18191a"/>
+<text class="d1" x="248" y="142" text-anchor="middle">상권 활성화</text>
+<text class="d2" x="248" y="161" text-anchor="middle">유동인구·임대료 상승</text>
+<rect x="372" y="61" width="150" height="60" fill="#c9eed3" stroke="#8fcca0"/>
+<text class="n1" x="447" y="87" text-anchor="middle">수요 교체</text>
+<text class="n2" x="447" y="106" text-anchor="middle">정규 임차·플래그십·오피스</text>
+<rect x="556" y="61" width="140" height="60" fill="#c9eed3" stroke="#8fcca0"/>
+<text class="n1" x="626" y="87" text-anchor="middle">장기 가치 형성</text>
+<text class="n2" x="626" y="106" text-anchor="middle">낙관론의 경로</text>
+<rect x="372" y="171" width="150" height="60" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="447" y="197" text-anchor="middle">임차인 이탈</text>
+<text class="n2" x="447" y="216" text-anchor="middle">임대료가 매출을 초과</text>
+<rect x="556" y="171" width="140" height="60" fill="#ffffff" stroke="#18191a"/>
+<text class="n1" x="626" y="197" text-anchor="middle">공실 장기화</text>
+<text class="n2" x="626" y="216" text-anchor="middle">가로수길의 경로</text>
+</svg>
+<figcaption><b>Figure 1</b> 출발점은 같다. 임대료가 오른 뒤 누가 그 임대료를 내는지에서 경로가 갈린다.</figcaption>
+</figure>
+
+
+<h2 id="sec-bull">낙관론: 팝업은 장기 수요의 입구다</h2>
+
+<h3>단기 임대가 장기 임차인을 고르는 절차가 된다</h3>
+
+<p>
+단기 임대는 브랜드에는 시장 반응을 확인하는 테스트베드이고, 건물주에게는 검증된 임차인을 고르는 과정이다. 쿠시먼앤드웨이크필드 코리아는 성수가 단기 경험형 리테일에서 장기 정착형 리테일로 전환되고 있다고 분석했다.&#8288;<sup class="cite"><a href="#ref-3" title="쿠시먼앤드웨이크필드 코리아. 「‘왜 글로벌 브랜드는 성수에서 팝업 후 플래그십으로 확장할까’ 분석」.">[3]</a></sup> 스위트스팟 발표 자료에서는 성수에서 팝업을 운영한 뒤 플래그십으로 재오픈한 브랜드의 비중이 18%다.&#8288;<sup class="cite"><a href="#ref-4" title="벤처스퀘어. 「팝업 하나가 건물값까지 움직인다?...스위트스팟이 데이터로 본 ‘팝업 경제학’」.">[4]</a></sup> 용산 아이파크몰에서는 키보드 브랜드 스웨그키가 팝업 이후 정규 매장을 열었다.&#8288;<sup class="cite"><a href="#ref-5" title="더비즈 (2026.09.17). 「빈 상가에 팝업스토어, 정규 매장으로 이어질까?」.">[5]</a></sup>
+</p>
+
+<p>
+팝업이 다른 장기 임차인을 부르기도 한다. 청주 서문 CGV 빌딩은 3층이 36개월간 비어 있었다.&#8288;<sup class="cite"><a href="#ref-4" title="벤처스퀘어. 「팝업 하나가 건물값까지 움직인다?...스위트스팟이 데이터로 본 ‘팝업 경제학’」.">[4]</a></sup> 팝업 유치 이후 F&amp;B와 전시 관련 임차인이 들어오면서 건물 공실률은 24%에서 0.9%로 낮아졌다. 다만 이 수치는 운영사 집계이며, 하락분 전체를 팝업의 효과로 보기는 어렵다.&#8288;<sup class="cite"><a href="#ref-5" title="더비즈 (2026.09.17). 「빈 상가에 팝업스토어, 정규 매장으로 이어질까?」.">[5]</a></sup>
+</p>
+
+<p>
+팝업의 호흡이 길어지는 흐름도 있다. 성동구에서 31일 이상 운영된 장기 팝업은 2025년 상반기 31건에서 2026년 상반기 58건으로 늘었다.&#8288;<sup class="cite"><a href="#ref-13" title="스위트스팟, 오픈애즈 (2026.07.15). 「2026년 오픈한 팝업스토어 데이터로 살펴본 오프라인 마케팅 트렌드」.">[13]</a></sup> 단기 임대와 장기 계약 사이에 중간 형태가 생긴 셈이다.
+</p>
+
+<h3>상권이 장기 자본을 부른다</h3>
+
+<p>
+성수에는 사옥과 오피스 투자가 이어졌다. 이지스자산운용이 개발한 팩토리얼 성수는 2,548억원, 평당 약 4,000만원에 매각돼 당시 성수 오피스 최고가를 기록했다.&#8288;<sup class="cite"><a href="#ref-14" title="비즈워치 (2026.01.14). 「‘성수동 올리브영 그 건물’…2548억원 ‘잭팟’」.">[14]</a></sup> 크래프톤이 참여한 펀드는 옛 이마트 본점 부지를 1조 2,000억원에 매입했고,&#8288;<sup class="cite"><a href="#ref-15" title="딜사이트. 크래프톤의 옛 이마트 성수동 본점 부지 매입가와 신사옥 시공사 선정 보도.">[15]</a></sup> 이 자리에 지하 8층~지상 17층 신사옥이 들어선다.&#8288;<sup class="cite"><a href="#ref-6" title="아시아경제 (2026.03.30). 「외국인 몰리는 ‘핫플’인줄만 알았는데…오피스 거래 300% 폭증한 성수」.">[6]</a></sup>
+</p>
+
+<p>
+개별 거래는 기업의 집적으로 이어졌다. 성수동 오피스 거래 규모는 2023년 1,222억원에서 2025년 4,993억원으로 300% 넘게 증가했다. 무신사는 2022년 본사를 강남구에서 성수동으로 옮겼고, 패션 브랜드 아더에러의 오피스도 이전했다. 서울숲 맞은편 삼표레미콘 부지에는 업무, 숙박, 문화, 판매 시설을 갖춘 79층 복합단지가 계획돼 있다.&#8288;<sup class="cite"><a href="#ref-6" title="아시아경제 (2026.03.30). 「외국인 몰리는 ‘핫플’인줄만 알았는데…오피스 거래 300% 폭증한 성수」.">[6]</a></sup>
+</p>
+
+<h3>수요와 공급 모두 팝업을 유지할 동기가 있다</h3>
+
+<p>
+서울시가 팝업 소비자 1,000명을 조사한 결과 연평균 방문 횟수는 3.1회, 1회 지출은 약 5만원이다. 방문 이유는 평소 구매할 수 없는 이벤트 상품(57%), 직접 보고 구매할 수 있는 점(49%), 할인된 가격(39%) 순이다.&#8288;<sup class="cite"><a href="#ref-7" title="경향신문 (2026.07.08). 「팝업스토어 SNS에 내 얼굴이 떡하니…“매장에 들어왔으면 초상권 동의?”」.">[7]</a></sup> 한정된 기간과 수량이라는 조건이 소비의 대상이 된다. 엠브레인의 2023년 조사에서도 방문 경험률은 75.6%, 향후 방문 의향은 80.3%다.&#8288;<sup class="cite"><a href="#ref-17" title="이데일리 (2024.03.17). 「팝업스토어 사랑에 빠진 백화점…공간혁신 나서」. 엠브레인 2023년 말 설문 인용.">[17]</a></sup>
+</p>
+
+<p>
+브랜드도 효과를 얻는다. 스위트스팟 조사에서 응답자의 약 90%가 팝업 방문 후 브랜드 이미지가 긍정적으로 변했다고 답했다. 이 가운데 42.2%는 해당 브랜드의 상품을 구매했거나 구매 의향이 생겼고, 29.8%는 다른 사람에게 추천했다.&#8288;<sup class="cite"><a href="#ref-8" title="신혜영 (2026.07.14). 「팝업스토어도 세대교체…패션 가고 IP 뜬다」.">[8]</a></sup>
+</p>
+
+
+<h2 id="sec-bear">비관론: 임대료가 매출이 아닌 광고비에 기댄다</h2>
+
+<h3>임대료의 원천이 마케팅 예산이다</h3>
+
+<p>
+일반 상가 임차인은 매장 매출에서 임대료를 낸다. 팝업은 주로 마케팅 예산에서 낸다. 팝업의 성과도 매출보다 노출량, 방문자 수, 체류시간으로 측정하는 경우가 많다. 성수에서 팝업을 연 한 기업 관계자는 임대료가 비싸도 브랜드 인지도와 마케팅 측면에서 이만한 상권이 없다고 설명했다.&#8288;<sup class="cite"><a href="#ref-10" title="네이트 뉴스 (2026.04.28). 「하루 임대료 3000만원에도 ‘공실 제로’...성수동 錢의 전쟁」.">[10]</a></sup> CBRE 코리아도 초대형 플래그십의 임차료를 브랜딩 판관비로 보고, 임대료 체계가 매장 매출이 아닌 마케팅 예산에 연동되는 구조로 재편됐다고 진단했다.&#8288;<sup class="cite"><a href="#ref-2" title="CBRE 코리아. 「꼬마빌딩 투자자도 알아야 할, 하이스트리트를 움직이는 법칙」.">[2]</a></sup>
+</p>
+
+<p>
+이 구조에서 임대료와 건물 시세는 매장의 수익성이 아니라 광고비 사이클을 따라간다. 광고비는 기업이 불황에 먼저 줄이는 비용이다.
+</p>
+
+<h3>오른 임대료는 잘 내려오지 않는다</h3>
+
+<p>
+가로수길 건물주들은 자산가치 하락을 우려해 임대료를 낮추지 못했다. 수익형 부동산의 가치는 임대수익에서 역산되므로, 임대료를 내리면 건물의 평가액과 담보 여력이 함께 줄어든다.
+</p>
+
+<div class="formula">
+  <div class="eq">건물 가치 = <b>연간 순임대수익</b> ÷ <b>자본환원율</b></div>
+  <div class="eq-note">임대료 인하는 평가액 하락으로 이어진다. 건물주가 공실을 감수하고 임대료를 유지하는 배경이다.</div>
+</div>
+
+<p>
+연무장길에도 비슷한 징후가 있다. 평당 임대료는 2018년 10만원에서 2022년 15만원으로 50% 올랐는데, 같은 기간 매출은 25.6% 늘었다.&#8288;<sup class="cite"><a href="#ref-11" title="경향신문 (2023.02.21). 「관리비 증액∙갱신주기 축소…성수 ‘핫플’ 연무장길, 젠트리피케이션 미리 막는다」.">[11]</a></sup> 1~2주 단위의 단기 임대는 상가임대차보호법의 연 5% 증액 상한도 적용받지 않는다. 대관료는 50평 기준 하루 약 1,000만원으로 알려졌고,&#8288;<sup class="cite"><a href="#ref-19" title="KB의 생각 (2025.03). 「하루 임대료가 천만원?! 팝업의 성지 성수동 요즘 근황」.">[19]</a></sup> 2026년에는 하루 3,000만원 사례도 보도됐다.&#8288;<sup class="cite"><a href="#ref-10" title="네이트 뉴스 (2026.04.28). 「하루 임대료 3000만원에도 ‘공실 제로’...성수동 錢의 전쟁」.">[10]</a></sup>
+</p>
+
+<p>
+단기 임대료는 장기 임대료의 기준점까지 끌어올린다. 현지 중개업계에서는 팝업 예약을 받으려고 기존 임차인을 내보내는 사례와, 서울숲이나 건대입구로 옮겨 가는 임차인의 사례가 전해진다. 성수는 임차인이 밀려나는 초입에 있다.
+</p>
+
+<h3>수요는 상권이 아니라 콘텐츠를 따라 움직인다</h3>
+
+<p>
+연 3.1회, 회당 5만원은 소비문화의 증거이지만 한 상권을 지속적으로 떠받칠 만큼 두터운 수요는 아니다. 브랜드도 한곳에 오래 머물지 않는다. 2025년 상반기 팝업의 평균 운영 기간은 17.9일로 전년 동기 25.1일보다 7.2일 줄었고, 성동구와 영등포구 같은 핵심 상권일수록 더 짧았다.&#8288;<sup class="cite"><a href="#ref-12" title="다음 뉴스. 「팝업스토어 2.2배 늘고 운영 기간은 7.2일 줄어」.">[12]</a></sup> 장기 팝업의 건수가 늘어도 평균은 짧아지는 방향이다.
+</p>
+
+<p>
+검색 행태도 바뀌었다. 2024년 같은 기간과 비교해 ‘팝업스토어’ 검색량은 44% 줄고 ‘팝업 일정’ 검색량은 63% 늘었다. 지역명을 붙인 팝업 검색은 전년 대비 잠실 200%, 용산 159%, 홍대 18% 증가했다.&#8288;<sup class="cite"><a href="#ref-13" title="스위트스팟, 오픈애즈 (2026.07.15). 「2026년 오픈한 팝업스토어 데이터로 살펴본 오프라인 마케팅 트렌드」.">[13]</a></sup> 소비자는 특정 상권에 머물기보다 콘텐츠가 열리는 곳으로 이동한다.
+</p>
+
+
+<h2 id="sec-type">거리형과 몰형은 위험의 구조가 다르다</h2>
+
+<p>
+용산과 잠실의 팝업 열기는 상당 부분 아이파크몰과 롯데월드몰이라는 대형 몰 안에서 나온다. 같은 팝업 상권이라도 임대료를 정하는 주체가 다르면 위험이 퍼지는 방식도 다르다.
+</p>
+
+<figure class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>구분</th><th>거리형</th><th>몰형</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>사례</td><td>성수 연무장길</td><td>용산 아이파크몰, 잠실 롯데월드몰</td></tr>
+      <tr><td>운영 주체</td><td>개별 건물주</td><td>몰 운영사</td></tr>
+      <tr><td>정규 전환</td><td>건물주와 브랜드의 개별 협상</td><td>몰이 팝업 구성과 전환을 직접 관리</td></tr>
+      <tr><td>주된 위험</td><td>거리 전체로 번지는 임대료 경쟁</td><td>몰 바깥 골목 상권으로의 확산 여부 미검증</td></tr>
+    </tbody>
+  </table>
+  <p class="table-caption">몰형은 임대료 경쟁의 위험이 상대적으로 작을 수 있다. 대신 몰 주변 부동산이 그 효과를 얼마나 나눠 받는지는 확인되지 않았다.</p>
+</figure>
+
+<p>
+가로수길은 팝업을 회복 수단으로 택했다. 2026년 9월 강남구와 가로수길 건물주협의회가 상생협약을 맺었고, 59개소의 소유주가 임대료 인하와 임대조건 완화에 참여했다.&#8288;<sup class="cite"><a href="#ref-16" title="강남구 (2026.09). 「강남구·건물주, 가로수길 부활 맞손…임대료 낮추고 상권 살린다」.">[16]</a></sup> 건물주들은 임대료를 낮춰 신진 브랜드를 단기 팝업으로 입점시킬 계획이다.&#8288;<sup class="cite"><a href="#ref-9" title="네이트 뉴스 (2026.09.18). 「강남 가로수길 공실 해법 찾는다…건물주 70명 “임대료 인하”」.">[9]</a></sup> 임대료 상승의 원인으로 지목되던 팝업이, 임대료를 낮춘 뒤에는 공실을 채우는 수단으로 쓰인다.
+</p>
+
+
+<h2 id="sec-check">장기 가치는 팝업 다음의 수요가 정한다</h2>
+
+<p>
+팝업은 상권의 장기 가치를 보장하는 충분조건이 아니다. 사람과 브랜드를 모으는 출발점에 가깝다. 팝업이 만든 수요가 정규 임차, 플래그십, 오피스, 주거로 교체되면 임대료를 떠받치는 기반이 바뀐다. 교체되지 않으면 임대료는 광고비 사이클에 남는다. 투자 검토 단계에서 확인할 항목은 네 가지다.
+</p>
+
+<ol>
+  <li><strong>전환 가능성.</strong> 해당 상권의 팝업이 정규 임차로 이어진 사례와 비중이 있는가.</li>
+  <li><strong>임대료 부담.</strong> 현재 임대료가 임차인의 매출로 감당할 수준인가.</li>
+  <li><strong>수요 기반.</strong> 팝업 외에 오피스, 주거 같은 다른 수요가 있는가.</li>
+  <li><strong>잔존 집객력.</strong> 팝업이 떠난 뒤에도 사람들이 이 거리에 머물 이유가 있는가.</li>
+</ol>
+
+<p>
+성수는 오피스와 사옥이라는 후속 수요를 확보하는 중이지만 임대료 부담도 함께 커지고 있다. 수요의 교체가 임차인의 이탈보다 먼저 진행되는지가 앞으로의 관찰 지점이다.
+</p>
+
+
+<h2 id="sec-sources">참고문헌</h2>
+
+<p class="ref-lead">2026년 12월 30일 기준으로 정리한 공개 자료다. 수치는 각 자료의 기준 시점을 따랐다.</p>
+
+<div class="refs">
+<div class="ref-item" id="ref-1"><span class="rn">[1]</span><span class="rt">언론 보도</span><span class="rx">신혜영, 이코노믹리뷰 (2026.09.17). 「팝업 뜨자 부동산도 변신… ‘한 달짜리 매장’이 바꾼 상권 공식」.
+    <a href="https://v.daum.net/v/20260917090216248?f=p" target="_blank" rel="noopener">https://v.daum.net/v/20260917090216248?f=p</a></span></div>
+<div class="ref-item" id="ref-2"><span class="rn">[2]</span><span class="rt">업계 자료</span><span class="rx">CBRE 코리아. 「꼬마빌딩 투자자도 알아야 할, 하이스트리트를 움직이는 법칙」.
+    <a href="https://retailinsights-cbrekorea.com/articles/retail-capital-markets" target="_blank" rel="noopener">https://retailinsights-cbrekorea.com/articles/retail-capital-markets</a></span></div>
+<div class="ref-item" id="ref-3"><span class="rn">[3]</span><span class="rt">보도자료</span><span class="rx">쿠시먼앤드웨이크필드 코리아. 「‘왜 글로벌 브랜드는 성수에서 팝업 후 플래그십으로 확장할까’ 분석」.
+    <a href="https://press.ksjchnews.com/newsRead.php?no=1038486" target="_blank" rel="noopener">https://press.ksjchnews.com/newsRead.php?no=1038486</a></span></div>
+<div class="ref-item" id="ref-4"><span class="rn">[4]</span><span class="rt">언론 보도</span><span class="rx">벤처스퀘어. 「팝업 하나가 건물값까지 움직인다?...스위트스팟이 데이터로 본 ‘팝업 경제학’」.
+    <a href="https://www.venturesquare.net/1114165" target="_blank" rel="noopener">https://www.venturesquare.net/1114165</a></span></div>
+<div class="ref-item" id="ref-5"><span class="rn">[5]</span><span class="rt">언론 보도</span><span class="rx">더비즈 (2026.09.17). 「빈 상가에 팝업스토어, 정규 매장으로 이어질까?」.
+    <a href="https://www.the-biz.co.kr/news/articleView.html?idxno=728029" target="_blank" rel="noopener">https://www.the-biz.co.kr/news/articleView.html?idxno=728029</a></span></div>
+<div class="ref-item" id="ref-6"><span class="rn">[6]</span><span class="rt">언론 보도</span><span class="rx">아시아경제 (2026.03.30). 「외국인 몰리는 ‘핫플’인줄만 알았는데…오피스 거래 300% 폭증한 성수」.
+    <a href="https://view.asiae.co.kr/article/2026033013212601656" target="_blank" rel="noopener">https://view.asiae.co.kr/article/2026033013212601656</a></span></div>
+<div class="ref-item" id="ref-7"><span class="rn">[7]</span><span class="rt">언론 보도</span><span class="rx">경향신문 (2026.07.08). 「팝업스토어 SNS에 내 얼굴이 떡하니…“매장에 들어왔으면 초상권 동의?”」.
+    <a href="https://www.khan.co.kr/article/202607080600131#ENT" target="_blank" rel="noopener">https://www.khan.co.kr/article/202607080600131#ENT</a></span></div>
+<div class="ref-item" id="ref-8"><span class="rn">[8]</span><span class="rt">언론 보도</span><span class="rx">신혜영 (2026.07.14). 「팝업스토어도 세대교체…패션 가고 IP 뜬다」.
+    <a href="https://v.daum.net/v/f0gOVpFYcB?f=p" target="_blank" rel="noopener">https://v.daum.net/v/f0gOVpFYcB?f=p</a></span></div>
+<div class="ref-item" id="ref-9"><span class="rn">[9]</span><span class="rt">언론 보도</span><span class="rx">네이트 뉴스 (2026.09.18). 「강남 가로수길 공실 해법 찾는다…건물주 70명 “임대료 인하”」.
+    <a href="https://m.news.nate.com/view/20260918n08207" target="_blank" rel="noopener">https://m.news.nate.com/view/20260918n08207</a></span></div>
+<div class="ref-item" id="ref-10"><span class="rn">[10]</span><span class="rt">언론 보도</span><span class="rx">네이트 뉴스 (2026.04.28). 「하루 임대료 3000만원에도 ‘공실 제로’...성수동 錢의 전쟁」.
+    <a href="https://m.news.nate.com/view/20260428n31202" target="_blank" rel="noopener">https://m.news.nate.com/view/20260428n31202</a></span></div>
+<div class="ref-item" id="ref-11"><span class="rn">[11]</span><span class="rt">언론 보도</span><span class="rx">경향신문 (2023.02.21). 「관리비 증액∙갱신주기 축소…성수 ‘핫플’ 연무장길, 젠트리피케이션 미리 막는다」.
+    <a href="https://www.khan.co.kr/article/202302211350001#ENT" target="_blank" rel="noopener">https://www.khan.co.kr/article/202302211350001#ENT</a></span></div>
+<div class="ref-item" id="ref-12"><span class="rn">[12]</span><span class="rt">언론 보도</span><span class="rx">다음 뉴스. 「팝업스토어 2.2배 늘고 운영 기간은 7.2일 줄어」.
+    <a href="https://v.daum.net/v/0otliHmeUU" target="_blank" rel="noopener">https://v.daum.net/v/0otliHmeUU</a></span></div>
+<div class="ref-item" id="ref-13"><span class="rn">[13]</span><span class="rt">업계 자료</span><span class="rx">스위트스팟, 오픈애즈 (2026.07.15). 「2026년 오픈한 팝업스토어 데이터로 살펴본 오프라인 마케팅 트렌드」.
+    <a href="https://www.openads.co.kr/content/contentDetail?contsId=19913" target="_blank" rel="noopener">https://www.openads.co.kr/content/contentDetail?contsId=19913</a></span></div>
+<div class="ref-item" id="ref-14"><span class="rn">[14]</span><span class="rt">언론 보도</span><span class="rx">비즈워치 (2026.01.14). 「‘성수동 올리브영 그 건물’…2548억원 ‘잭팟’」.
+    <a href="https://news.bizwatch.co.kr/article/real_estate/2026/01/14/0037" target="_blank" rel="noopener">https://news.bizwatch.co.kr/article/real_estate/2026/01/14/0037</a></span></div>
+<div class="ref-item" id="ref-15"><span class="rn">[15]</span><span class="rt">언론 보도</span><span class="rx">딜사이트. 크래프톤의 옛 이마트 성수동 본점 부지 매입가와 신사옥 시공사 선정 보도.
+    <a href="https://dealsite.co.kr/articles/116835" target="_blank" rel="noopener">https://dealsite.co.kr/articles/116835</a></span></div>
+<div class="ref-item" id="ref-16"><span class="rn">[16]</span><span class="rt">지자체 발표</span><span class="rx">강남구 (2026.09). 「강남구·건물주, 가로수길 부활 맞손…임대료 낮추고 상권 살린다」.
+    <a href="https://www.gangnam.go.kr/board/B_000031/1075366/view.do?mid=ID05_040101" target="_blank" rel="noopener">https://www.gangnam.go.kr/board/B_000031/1075366/view.do?mid=ID05_040101</a></span></div>
+<div class="ref-item" id="ref-17"><span class="rn">[17]</span><span class="rt">언론 보도</span><span class="rx">이데일리 (2024.03.17). 「팝업스토어 사랑에 빠진 백화점…공간혁신 나서」. 엠브레인 2023년 말 설문 인용.
+    <a href="https://v.daum.net/v/20240317152449558" target="_blank" rel="noopener">https://v.daum.net/v/20240317152449558</a></span></div>
+<div class="ref-item" id="ref-18"><span class="rn">[18]</span><span class="rt">언론 보도</span><span class="rx">이코노미스트 (2026.09.17). 「공실률 40% 가로수길 vs 4% 성수동… 상가 운명 가른 ‘팝업스토어’」.
+    <a href="https://economist.co.kr/article/view/ecn202609170020" target="_blank" rel="noopener">https://economist.co.kr/article/view/ecn202609170020</a></span></div>
+<div class="ref-item" id="ref-19"><span class="rn">[19]</span><span class="rt">업계 자료</span><span class="rx">KB의 생각 (2025.03). 「하루 임대료가 천만원?! 팝업의 성지 성수동 요즘 근황」.
+    <a href="https://kbthink.com/main/real-estate/basic-information/first-time-real-estate/2025/first-time-real-estate-250310.html" target="_blank" rel="noopener">https://kbthink.com/main/real-estate/basic-information/first-time-real-estate/2025/first-time-real-estate-250310.html</a></span></div>
+</div>
+
+</div>
+</article>
+
+
+<footer class="article-foot">
+
+<a class="foot-back" href="index.html">
+← 아카이브로 돌아가기
+</a>
+
+<nav class="pager" aria-label="이전/다음 글">
+<a class="prev disabled" href="#">
+  <span class="pg-dir">← 이전</span>
+  <span class="pg-title">—</span>
+</a>
+
+<a class="next disabled" href="#">
+  <span class="pg-dir">다음 →</span>
+  <span class="pg-title">—</span>
+</a>
+</nav>
+
+</footer>
+
+<script src="assets_report.js"></script>
+
+</body>
+</html>
