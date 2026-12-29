@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<script type="application/json" id="report-meta">
+{
+  "title": "땅은 남기고, 용적은 옮긴다",
+  "topic": "용적이양제 · TDR",
+  "cat": "research",
+  "date": "261229",
+  "author": "tmdqor4",
+  "published": true
+}
+</script>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://srcplus.vercel.app/assets_report.css">
+<style>
+  .article{background:#f1f2f2!important}
+  .article .prose,.article .prose p,.article .prose li,.article .prose h2,.article .prose h3{color:#18191a!important}
+  .toc-label{font-family:var(--font-sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-bottom:.7rem}
+  .toc a::before{content:none}
+  .subsection-heading{margin:2.65rem 0 1rem!important;padding-top:1rem;border-top:1px solid #9aa7ae;font-size:1.08rem!important;line-height:1.45}
+  .source-ribbon{margin:1.25rem 0 1.65rem;padding:.82rem .98rem;border:1px solid #c9d1d6;background:#f7f8f8;color:#4c5963;font-size:.84rem;line-height:1.62}
+  .source-ribbon b{color:#38556e}
+  .tag{display:inline-block;margin:0 .18rem .18rem 0;padding:.12rem .35rem;border:1px solid #aeb9c0;color:#455864;background:#fff;font:500 .62rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.04em;vertical-align:middle}
+  .tag.proposal{border-color:#b8867d;color:#814b42}
+  .tag.analysis{border-color:#a9a28e;color:#635c4c}
+  .keybox{margin:1.45rem 0;padding:1rem 1.12rem;background:#e8ebed;border-left:4px solid #667b90}
+  .keybox h3{margin:0 0 .52rem;font-size:1.04rem}
+  .keybox p:last-child{margin-bottom:0}
+  .figure-caption{display:block;margin-top:.62rem;color:#66686b;font-size:.82rem;line-height:1.56}
+  .tdr-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.55rem;align-items:stretch;margin:1.45rem 0 .3rem}
+  .flow-card{padding:.95rem .88rem;background:#e8ebed;border-top:4px solid #667b90}
+  .flow-card.send{border-top-color:#a7645b}
+  .flow-card .eyebrow{display:block;color:#667b90;font:500 .67rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .flow-card.send .eyebrow{color:#8b4940}
+  .flow-card strong{display:block;margin:.26rem 0 .38rem;font-size:.96rem}
+  .flow-card small{display:block;color:#55585a;font-size:.78rem;line-height:1.55}
+  .flow-arrow{align-self:center;color:#667b90;font-size:1.12rem}
+  .flow-core{padding:.95rem .7rem;text-align:center;background:#303b45;color:#f2f3f3}
+  .flow-core span{display:block;color:#b5c7d8;font:500 .63rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .flow-core strong{display:block;margin:.25rem 0;font-size:.87rem;color:#fff}
+  .flow-core small{display:block;color:#d2d9dd;font-size:.7rem;line-height:1.45}
+  .terms{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.35rem 0 1.55rem}
+  .term{padding:.75rem .72rem;background:#e8ebed;border-top:3px solid #667b90}
+  .term span{display:block;color:#667b90;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.04em}
+  .term strong{display:block;margin:.21rem 0 .28rem;font-size:.88rem}
+  .term small{display:block;color:#55585a;font-size:.74rem;line-height:1.5}
+  .math-note{margin:1.25rem 0 1.5rem;padding:1rem 1.12rem;background:#303b45;color:#eef0f1}
+  .math-note .eq{font-size:1rem;line-height:1.6}
+  .math-note b{color:#b5c7d8}
+  .math-note .eq-note{margin-top:.48rem;color:#d2d9dd;font-size:.83rem;line-height:1.56}
+  .mini-list{margin:1.1rem 0 1.6rem;padding:0;list-style:none;border-top:1px solid #d1d4d4}
+  .mini-list li{display:grid;grid-template-columns:6.7rem 1fr;gap:.75rem;padding:.72rem 0;border-bottom:1px solid #d1d4d4;font-size:.88rem;line-height:1.62}
+  .mini-list strong{color:#38556e}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.3rem 0 1.55rem}
+  .case-card{display:flex;flex-direction:column;background:#e8ebed;border-top:4px solid #667b90}
+  .case-card:nth-child(2){border-top-color:#a7645b}
+  .case-card:nth-child(3){border-top-color:#7d7767}
+  .case-card-head{padding:.84rem .9rem .68rem;border-bottom:1px solid #cbd0d1}
+  .case-no{display:block;color:#667b90;font:500 .64rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.07em}
+  .case-card:nth-child(2) .case-no{color:#8b4940}.case-card:nth-child(3) .case-no{color:#635c4c}
+  .case-card h3{margin:.22rem 0 .22rem;font-size:1rem;line-height:1.36}
+  .case-card .case-tag{display:block;color:#555b5e;font-size:.76rem;line-height:1.48}
+  .case-steps{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;list-style:none}
+  .case-steps li{position:relative;padding:.56rem .85rem .56rem 1.9rem;border-bottom:1px solid #d1d5d6;color:#41474b;font-size:.8rem;line-height:1.52}
+  .case-steps li::before{position:absolute;left:.86rem;top:.65rem;width:.5rem;height:.5rem;border-radius:50%;background:#667b90;content:''}.case-card:nth-child(2) .case-steps li::before{background:#a7645b}.case-card:nth-child(3) .case-steps li::before{background:#7d7767}
+  .case-detail{margin:auto 0 0;padding:.8rem .88rem;background:#f6f7f7;color:#4f565a;font-size:.8rem;line-height:1.62}
+  .case-detail b{display:block;margin-bottom:.22rem;color:#202428;font-size:.82rem}
+  .case-compare{width:100%;margin:1.15rem 0 1.55rem;border-collapse:collapse;font-size:.82rem;line-height:1.55}
+  .case-compare th,.case-compare td{padding:.62rem .65rem;border-bottom:1px solid #cdd2d3;text-align:left;vertical-align:top}.case-compare th{color:#4a5963;font-weight:700}.case-compare td:first-child{width:8.3rem;color:#38556e;font-weight:700}
+  .history{margin:1.3rem 0 1.55rem;border-top:1px solid #cfd2d2}
+  .history-item{display:grid;grid-template-columns:6.1rem 1fr;gap:.85rem;padding:.78rem 0;border-bottom:1px solid #cfd2d2}
+  .history-item time{color:#667b90;font:500 .72rem/1.45 'IBM Plex Mono',monospace;letter-spacing:.04em}
+  .history-item strong{display:block;margin-bottom:.22rem;font-size:.92rem}
+  .history-item small{display:block;color:#55585a;font-size:.82rem;line-height:1.58}
+  .status-box{margin:1.35rem 0;padding:1rem 1.08rem;border:1px solid #cfd2d2;background:#f7f7f6}
+  .status-box .status{display:inline-block;margin-bottom:.48rem;padding:.18rem .42rem;color:#fff;background:#8b4940;font:500 .67rem/1.3 'IBM Plex Mono',monospace;letter-spacing:.04em}
+  .status-box p{margin:0;font-size:.9rem;line-height:1.68}
+  .valuation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin:1.25rem 0 1.5rem}
+  .valuation-card{padding:.93rem .98rem;background:#e8ebed;border-left:3px solid #667b90}
+  .valuation-card.red{border-left-color:#a7645b;background:#f4eeee}
+  .valuation-card .label{display:block;margin-bottom:.33rem;color:#667b90;font:500 .66rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .valuation-card.red .label{color:#8b4940}
+  .valuation-card strong{display:block;margin-bottom:.32rem;font-size:.95rem}
+  .valuation-card p{margin:0;font-size:.84rem;line-height:1.62}
+  .model-map{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:1.25rem 0 1.55rem}
+  .model-map section{padding:.92rem .98rem;background:#e8ebed;border-top:3px solid #667b90}
+  .model-map .map-label{display:block;margin-bottom:.34rem;color:#667b90;font:500 .66rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .model-map strong{display:block;margin-bottom:.35rem;font-size:.94rem;line-height:1.45}
+  .model-map p{margin:0;color:#55595b;font-size:.83rem;line-height:1.58}
+  .calc-step{margin:1.15rem 0 .45rem;font-size:.98rem;line-height:1.55}
+  .calc-step .step-no{display:inline-block;min-width:1.55rem;margin-right:.32rem;color:#fff;background:#8b4940;text-align:center;font:500 .72rem/1.55 'IBM Plex Mono',monospace}
+  .route-list{margin:1.25rem 0 1.5rem;border-top:1px solid #cfd2d2}
+  .route{display:grid;grid-template-columns:9.7rem 1fr;gap:.85rem;padding:.78rem 0;border-bottom:1px solid #cfd2d2}
+  .route strong{color:#38556e;font-size:.9rem}
+  .route span{color:#4f5457;font-size:.85rem;line-height:1.58}
+  .site-story{margin:1.3rem 0;padding:1.05rem 1.08rem;background:#e8ebed;border-left:3px solid #667b90}
+  .site-story .label{display:block;margin-bottom:.3rem;color:#667b90;font:500 .66rem/1.35 'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .site-story h3{margin:.05rem 0 .45rem;font-size:1.04rem}
+  .site-story p{margin:.4rem 0;font-size:.87rem;line-height:1.68}
+  .site-story p:last-child{margin-bottom:0}
+  .issue-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.64rem;margin:1.25rem 0 1.55rem}
+  .issue{padding:.88rem .92rem;background:#e8ebed;border-top:3px solid #a7645b}
+  .issue strong{display:block;margin-bottom:.29rem;font-size:.93rem}
+  .issue span{display:block;color:#55585a;font-size:.82rem;line-height:1.58}
+  .sources{margin:1.65rem 0 .4rem;padding-top:1.2rem;border-top:1px solid #bec3c4}
+  .sources h3{margin:0 0 .62rem;font-size:.98rem}
+  .sources p{margin:0 0 .7rem;color:#5c6265!important;font-size:.8rem;line-height:1.55}
+  .sources ul{margin:.35rem 0 0;padding-left:1.1rem}
+  .sources li{margin:.38rem 0;color:#555b5e!important;font-size:.78rem;line-height:1.55}
+  .sources a{color:#38556e}
+  @media(max-width:680px){
+    .tdr-flow{grid-template-columns:1fr;gap:.35rem}
+    .flow-arrow{transform:rotate(90deg);justify-self:center}
+    .terms,.valuation-grid,.issue-grid,.case-grid,.model-map{grid-template-columns:1fr}
+    .mini-list li,.history-item,.route{grid-template-columns:1fr;gap:.2rem}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-arrow">←</span><span><span class="brand-mark">RE &amp; Infra</span> Report Archive</span></a>
+    <div class="crumb"><span class="dot"></span><span>Research</span><span class="crumb-hide">— 도시계획·토지권리</span></div>
+  </div>
+  <div class="progress"></div>
+</header>
+<article class="article">
+  <header class="article-head">
+    <div class="a-eyebrow"><span>Research</span><span class="idx">02</span><span class="bar"></span></div>
+    <p class="a-topic"></p>
+    <h1 class="a-title"></h1>
+    <p class="a-standfirst"></p>
+    <div class="a-meta"><span>2026 · 12</span></div>
+  </header>
+  <div class="prose">
+    <p class="lead"><strong>용적이양제</strong>는 국내 도시계획 문맥에서 쓰는 제도명이다. <strong>TDR(Transfer of Development Rights)</strong>은 개발 가능량을 다른 입지로 이전하는 제도군을 가리키는 영문 통칭으로, 특히 미국에서 다양한 보전형 모델이 발전했다. 두 표현을 같은 말처럼 섞어 쓰면 제도 차이가 흐려진다. 이 글에서는 해외 사례를 설명할 때는 TDR, 서울시의 제안과 국내 논의를 설명할 때는 용적이양제라고 부른다.</p>
+
+    <div class="source-ribbon"><b>읽는 기준.</b> 해외의 TDR 사례는 운영 중인 공공 제도를, 서울형 용적이양제는 2025년 컨퍼런스 발표안과 2025~26년 공개 의회자료를 중심으로 정리했다. <span class="tag">현행·운영</span>은 확인된 제도, <span class="tag proposal">발표안·용역</span>은 아직 법제화되지 않은 설계, <span class="tag analysis">분석</span>은 필자의 해석이다.</div>
+
+    <nav class="toc" aria-label="목차">
+      <div class="toc-label">목차</div>
+      <ol>
+        <li><a href="#concept">용적이양제는 무엇을 옮기는가</a></li>
+        <li><a href="#global">해외 사례: 뉴욕·도쿄·샌프란시스코</a></li>
+        <li><a href="#seoul">서울형은 왜 다시 등장했나</a></li>
+        <li><a href="#sites">풍납토성·부산 경사지와 선도사업의 현재</a></li>
+        <li><a href="#limits">한계와 시사점</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="concept">용적이양제는 무엇을 옮기는가</h2>
+
+    <div class="tdr-flow" aria-label="용적이양제의 기본 흐름">
+      <section class="flow-card send"><span class="eyebrow">SENDING AREA</span><strong>보전·제한 토지</strong><small>문화유산, 경관, 녹지처럼 개발을 낮게 유지할 공익적 이유가 있는 곳이다. 이양 뒤에는 그 제한이 장기적으로 유지돼야 한다.</small></section>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <section class="flow-core"><span>PUBLIC PLAN</span><strong>계획상 교환</strong><small>물량 산정 · 가치 환산<br>심의 · 기록 · 인허가</small></section>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <section class="flow-card"><span class="eyebrow">RECEIVING AREA</span><strong>계획적 고밀화 지역</strong><small>교통·하수·경관·일조를 감당할 수 있는 곳에만 추가 연면적을 허용하고, 공공기여와 도시설계를 조건으로 붙인다.</small></section>
+    </div>
+    <span class="figure-caption">핵심은 ‘미사용분을 현금으로 바꾼다’가 아니라, 양도지의 보전과 양수지의 추가 허가를 하나의 도시계획 거래로 묶는 데 있다.</span>
+
+    <div class="terms" aria-label="용적이양제를 읽는 네 가지 단어">
+      <section class="term"><span>01 · RATIO</span><strong>용적률</strong><small>대지면적 대비 연면적의 비율이다. 300%는 면적 자체가 아니라 비율이다.</small></section>
+      <section class="term"><span>02 · QUANTITY</span><strong>용적량</strong><small>실제로 허용되는 연면적의 크기다. 대지면적이 달라지면 같은 용적률도 물량은 달라진다.</small></section>
+      <section class="term"><span>03 · EXCHANGE</span><strong>교환비율</strong><small>양도지 1㎡의 개발 가능량을 양수지 몇 ㎡로 바꿀지 정하는 변환 규칙이다.</small></section>
+      <section class="term"><span>04 · PRICE</span><strong>거래가격</strong><small>그 교환물량을 얼마에 거래할지의 문제다. 교환비율과 거래가격은 같은 숫자가 아니다.</small></section>
+    </div>
+
+    <h3>‘용적률을 옮긴다’는 말은 편의상 표현이다</h3>
+    <p>용적률은 비율이기 때문에, 퍼센트포인트만 그대로 옮기면 토지 면적의 차이를 놓친다. 예컨대 1,000㎡ 땅의 용적률 100%는 연면적 1,000㎡지만, 10,000㎡ 땅의 100%는 10,000㎡다. 그래서 실제 설계에서는 ‘300%를 판다’보다 <strong>몇 ㎡의 추가 연면적을 어느 비율로 환산할지</strong>가 더 정확한 질문이 된다.</p>
+
+    <div class="math-note">
+      <div class="eq">실제 개발 가능량 = <b>대지면적 × 용적률</b></div>
+      <div class="eq-note">따라서 용적이양제의 기본 단위는 보통 연면적 기준의 용적량으로 잡고, 양도지와 양수지의 위치·토지가치·규제 강도 차이는 별도의 교환비율과 가격으로 조정한다. 어떤 기준으로 환산하고 가격을 정할지는 제도마다 다르다.</div>
+    </div>
+
+    <div class="mini-list">
+      <li><strong>동량 이전</strong><span>양도지 1㎡의 용적량을 양수지 1㎡로 바꾼다. 가장 단순하지만, 입지별 경제가치 차이를 설명하기 어렵다.</span></li>
+      <li><strong>환산 이전</strong><span>공시지가·규제 강도·기반시설 부담 등을 반영한 교환계수를 둔다. 형평성은 높일 수 있지만, 산식 자체가 정책 논쟁의 대상이 된다.</span></li>
+      <li><strong>가격 협상</strong><span>물량은 공공이 정하고 가격은 당사자가 협상한다. 시장성을 살릴 수 있으나, 거래가 드물면 가격 발견이 어렵다.</span></li>
+    </div>
+
+    <div class="keybox">
+      <h3>용적이양제는 하나의 ‘권리 상품’이 아니라 제도 묶음이다</h3>
+      <p>양도지를 어떻게 지정하는지, 이양 뒤 보전을 어떻게 강제하는지, 양수지의 상한을 어디에 두는지, 가치와 세금을 어떻게 처리하는지가 모두 맞물린다. 해외의 성공 사례도 거래기법 하나가 아니라 <strong>도시계획·등기·심의·시장관리</strong>를 함께 설계했다는 데 의미가 있다.</p>
+    </div>
+
+    <h2 id="global">해외 사례: 같은 ‘이양’도 운영 방식은 다르다</h2>
+    <p>세 도시 모두 보전이 필요한 건물이나 지역에서 남는 개발 가능량을 더 크게 지을 곳으로 옮긴다. 다만 누가 이전을 승인하고, 어디까지 옮길 수 있으며, 보전의 대가를 어떻게 관리하는지는 서로 다르다. 아래는 각 도시의 제도를 같은 순서로 읽은 것이다.</p>
+
+    <div class="case-grid" aria-label="해외 용적이양제 사례 비교">
+      <section class="case-card">
+        <div class="case-card-head"><span class="case-no">CASE 01 · SAN FRANCISCO</span><h3>역사건축물 유지비를 만드는 보전형 TDR</h3><span class="case-tag">도시의 건축 규칙과 허가 절차로 거래 이력을 관리</span></div>
+        <ol class="case-steps"><li>역사적 가치가 인정된 건물 중, 허용량보다 작게 지어진 건물을 양도지로 정한다.</li><li>남은 개발 가능량을 다운타운 등 정해진 양수지의 새 개발에 붙인다.</li><li>거래는 민간이 하지만, 이전 물량은 시가 기록하고 매각대금 일부는 보전·복원에 쓴다.</li></ol>
+        <div class="case-detail"><b>Old Mint의 의미</b>2004년 샌프란시스코는 구 조폐국 부지의 개발 가능량을 인접 C-3 상업지구로 이전할 수 있도록 규정을 고쳤다. 핵심은 한 건물의 ‘특혜’가 아니라, 보전 대상과 받을 지역을 도시 규칙에서 사전에 연결했다는 점이다.</div>
+      </section>
+      <section class="case-card">
+        <div class="case-card-head"><span class="case-no">CASE 02 · TOKYO</span><h3>한 지구의 총량 안에서 재배분하는 특례용적률</h3><span class="case-tag">권리자 합의와 도시계획 결정이 함께 필요한 지구형 모델</span></div>
+        <ol class="case-steps"><li>도시는 공공시설 여건을 갖춘 구역을 특례용적률 적용지구로 도시계획 결정한다.</li><li>지구의 총 지정용적률 범위 안에서, 권리자 합의에 따라 부지별 용적률을 다시 배분한다.</li><li>개별 건축계획은 허가를 받아야 하며, 가격은 권리자 간 합의로 정한다.</li></ol>
+        <div class="case-detail"><b>도쿄역 복원 사례</b>도쿄역사 보전·복원에 필요한 200%를 남기고 약 700%를 주변 6개 빌딩에 이전했다. 따라서 이 사례는 도시 전체의 자유거래보다, 지정 지구 안의 총량관리와 역사 보전을 결합한 모델에 가깝다.</div>
+      </section>
+      <section class="case-card">
+        <div class="case-card-head"><span class="case-no">CASE 03 · NEW YORK</span><h3>랜드마크 이전과 공공 조건을 묶는 조닝형 TDR</h3><span class="case-tag">양수 범위와 추가 밀도를 구역별 규칙·심사로 제한</span></div>
+        <ol class="case-steps"><li>랜드마크가 쓰지 못한 개발 가능량을 일정 반경의 양수지로 옮길 수 있게 한다.</li><li>양수지는 구역별 허용 범위에서만 추가 밀도를 받고, 인허가 절차를 거친다.</li><li>그랜드센트럴 주변처럼 특별지구에서는 유지관리·보행·교통 등 공공 조건을 함께 심사한다.</li></ol>
+        <div class="case-detail"><b>제도의 변화</b>뉴욕은 랜드마크 TDR의 양수 가능 범위를 같은 블록·맞은편 블록·교차로까지 넓히고, 구역에 따라 양수지 밀도를 20~30%까지 높일 수 있게 했다. 이전 자체보다 ‘받을 수 있는 곳’을 구체적으로 정하는 장치가 핵심이다.</div>
+      </section>
+    </div>
+
+    <table class="case-compare" aria-label="해외 용적이양제 사례의 차이">
+      <thead><tr><th>구분</th><th>샌프란시스코</th><th>도쿄</th><th>뉴욕</th></tr></thead>
+      <tbody>
+        <tr><td>작동 단위</td><td>역사건축물과 양수 개발사업</td><td>특례용적률 적용지구 전체</td><td>랜드마크와 정해진 인접·특별지구</td></tr>
+        <tr><td>공공의 역할</td><td>대상 인증, 허가·기록 관리</td><td>지구 결정, 특례용적률 지정</td><td>양수 범위·추가 밀도·특별허가 심사</td></tr>
+        <tr><td>가격 형성</td><td>민간 거래</td><td>권리자 간 합의</td><td>민간 거래를 전제로 구역별 절차 적용</td></tr>
+        <tr><td>보전 장치</td><td>매각대금 일부를 유지·복원에 사용</td><td>역사 보전과 지구 총량관리를 결합</td><td>랜드마크의 계속적 유지관리 및 공공 조건</td></tr>
+      </tbody>
+    </table>
+
+    <div class="keybox">
+      <h3>사례가 공통으로 보여주는 것</h3>
+      <p>세 사례의 공통점은 용적을 독립된 상품처럼 먼저 거래하지 않는다는 데 있다. <strong>양도지의 보전의무, 양수지의 허용 범위, 이전 기록, 추가 개발의 공공 조건</strong>을 먼저 정하고, 그 틀 안에서 거래를 허용한다. 서울에 필요한 질문도 ‘몇 %를 넘길 수 있나’보다 이 네 가지를 누가 어떤 근거로 정할 것인가에 가깝다.</p>
+    </div>
+
+    <h2 id="seoul">서울형은 왜 다시 등장했나</h2>
+    <p>한국의 논의는 해외 TDR을 그대로 들여오는 데서 출발하지 않는다. 국내 법체계에서 용적률은 독립적으로 팔 수 있는 토지 소유권의 일부라고 정리돼 있지 않고, 건축·도시계획 인허가와 맞물려 작동한다. 서울형은 이 차이를 전제로, 다른 법률의 중복 규제로 법정 용적을 다 쓰기 어려운 땅과 계획적 고밀화가 가능한 땅을 연결하려는 <strong>지역형 도시관리 모델</strong>로 제안됐다.</p>
+
+    <div class="history" aria-label="서울 용적이양 논의의 흐름">
+      <div class="history-item"><time>2010–13</time><div><strong>선행연구와 초기 논의</strong><small>서울형 적용 가능성, 결합개발과 거래 방식, 개발권의 법적 성격·가치산정이 연구됐다. 그러나 일반 제도화로 이어지지는 못했다.</small></div></div>
+      <div class="history-item"><time>2014–23</time><div><strong>제도 공백</strong><small>양도·양수지 선정 기준, 권리공시, 가치평가, 조세와 상위법 근거가 정리되지 않은 채 논의가 멈췄다. 단순한 정책 의지보다 실행 규칙의 부재가 문제였다.</small></div></div>
+      <div class="history-item"><time>2024–25</time><div><strong>서울형 실행모델 재검토</strong><small>서울시는 실행모델과 조례안 연구를 진행하고, 풍납토성·북촌·남대문 일대 등을 양도지 후보로 언급했다. 2025년 컨퍼런스에서 법리·가치산정·관리체계가 공개 논의됐다.</small></div></div>
+      <div class="history-item"><time>2025. 8</time><div><strong>‘용적 결합관리제’ 실행모델 제시</strong><small>서울시는 전문가 토론회에서 한 양도지의 미사용 용적을 여러 양수지에 나누는 1대N 구조를 ‘용적 결합관리제’로 설명했다. 기존 결합건축의 1대1 구조를 지구단위계획 차원의 다대다 관리로 확장하려는 구상이었다.</small></div></div>
+      <div class="history-item"><time>2025–26</time><div><strong>선도모델 검토와 법제 협의</strong><small>후보지 발굴·양도·양수 매칭·가치산정·운영기준을 다루는 용역이 추진됐다. 다만 국토교통부는 국토계획법 등 상위법 개정이 필요하다는 입장을 유지했고, 서울시의회 공개자료는 2025년 8월 이후 양 기관 협의가 중단된 상태라고 적시했다.</small></div></div>
+    </div>
+
+    <h3>과거에 시행되지 못한 이유는 ‘시장성’ 이전의 문제였다</h3>
+    <p>첫째, 무엇을 거래 가능한 대상으로 볼지 불분명했다. 개발 잠재력을 독립 물권처럼 만들면 소유권 체계와 충돌할 수 있고, 행정상 허가의 조건으로 보면 제3자 승계와 담보·등기의 방식이 어렵다. 둘째, 양도지의 손실과 양수지의 개발이익을 어떻게 환산할지 합의된 기준이 없었다. 셋째, 세금·회계·관리대장·이중 사용 방지 규칙이 비어 있었다. 넷째, 정작 추가 밀도를 받을 양수지를 주민 수용성과 기반시설 측면에서 고르기 어려웠다. 이런 문제는 조례 문구만으로 끝나는 문제가 아니다.</p>
+
+    <div class="status-box">
+      <span class="status">2026 PUBLIC RECORDS · STATUS CHECK</span>
+      <p><strong>2026년 12월 기준, 서울형 용적이양제 운영 조례의 제정·시행이나 독립된 ‘1호 선도사업’의 공식 고시, 실제 용적 거래는 확인되지 않는다.</strong> 서울시의회 공개자료는 2025~26년 선도모델 사업화 용역을 확인하는 한편, 국토교통부가 상위법 개정이 필요하다는 입장을 유지하며 양 기관 협의가 2025년 8월 이후 중단된 상태라고 설명한다. 따라서 서울형은 현재 시행 제도가 아니라, 실행모델 검토와 법제 논의가 멈춰 선 상태로 읽는 편이 정확하다.</p>
+    </div>
+
+    <h3 id="valuation" class="subsection-heading">서울형 검토안의 구조: 계획 경로·교환 물량·거래 가격</h3>
+    <p>서울형 검토안은 <strong>① 사업별 계획·허가 경로, ② 양도·양수할 용적량의 환산, ③ 거래가격의 결정</strong>을 하나의 실행체계로 구성한다. 대상지의 성격에 맞는 경로를 적용하고, 공시지가 기반 표준산식으로 교환물량과 예상가치를 계산한 뒤, 감정평가와 당사자 합의로 실제 거래가격을 정하는 구조다. 아래 내용은 <span class="tag proposal">서울형 검토안</span>이며, 현행 조례나 고시된 공식이 아니다.</p>
+
+    <div class="model-map" aria-label="서울형 용적이양제 검토안의 구성">
+      <section>
+        <span class="map-label">01 · PLAN ROUTE</span>
+        <strong>계획·허가 경로</strong>
+        <p>대상지 성격에 따라 결합건축·지구단위계획·정비계획 중 <strong>하나</strong>를 고른다.</p>
+      </section>
+      <section>
+        <span class="map-label">02 · QUANTITY</span>
+        <strong>교환 물량</strong>
+        <p>개별공시지가 비율과 보정계수로, 양수지가 원하는 면적에 대응하는 양도 물량을 계산한다.</p>
+      </section>
+      <section>
+        <span class="map-label">03 · PRICE</span>
+        <strong>거래 가격</strong>
+        <p>표준산식으로 예측하고 감정평가를 함께 비교한 뒤, 당사자가 합의한다.</p>
+      </section>
+    </div>
+
+    <h3>1. 계획·허가 경로</h3>
+    <p>용적이양의 내용은 양도·양수지가 몇 개인지, 대상지가 어떤 사업 구역에 있는지에 따라 서로 다른 도시계획·건축 절차에 반영된다. 검토안은 다음 세 경로를 제시했다.</p>
+    <div class="route-list">
+      <div class="route"><strong>결합건축 방식</strong><span>건축법상 결합건축허가로 두 대지를 통합 적용하는 방식이다. 도시관리계획을 바꾸지 않아도 되는 1대1 필지 단위 이양에 적합하다.</span></div>
+      <div class="route"><strong>지구단위계획 방식</strong><span>계획결정에 양도지의 용적률 하향과 양수지의 상향을 함께 담는 방식이다. 여러 보전필지와 여러 양수지를 묶는 1대N 또는 다대다 관리에 적합하다.</span></div>
+      <div class="route"><strong>정비계획 방식</strong><span>정비계획 안에서 양도지와 양수지의 용적률을 조정하는 방식이다. 두 대상지가 같은 도시정비사업 구역 안에 있을 때 활용하는 경로다.</span></div>
+    </div>
+    <h3>2. 교환 물량과 가격 산정</h3>
+    <p>검토안은 <strong>‘교환 물량 → 단위 용적가치 → 거래금액’</strong>의 순서로 계산하는 표준산식을 제시했다. 공시지가는 교환 물량을 환산하는 기준으로, 미실현 개발수익은 단위가치를 가늠하는 기준으로 쓴다.</p>
+
+    <p class="calc-step"><span class="step-no">01</span><strong>양수지가 원하는 용적량에서 ‘양도 필요 용적’을 역산한다</strong></p>
+    <div class="math-note">
+      <div class="eq">양도 필요 용적 <b>S<sub>v</sub> = (B<sub>p</sub> ÷ S<sub>p</sub>) × B<sub>v</sub> × C<sub>f</sub></b></div>
+      <div class="eq-note">S<sub>v</sub>: 양도지가 양수지로 이양해야 할 용적량 · B<sub>v</sub>: 양수지가 매입하고자 하는 용적량 · S<sub>p</sub>, B<sub>p</sub>: 양도·양수지의 평균 개별공시지가 · C<sub>f</sub>: 지역 간 가격 차이에 따른 거래 편중을 조정하기 위한 보정계수.</div>
+    </div>
+    <p>검토안의 예시에서는 양수지가 2,000㎡를 원하고, 양도지의 평균 개별공시지가는 ㎡당 500만원, 양수지는 1,000만원일 때 4,000㎡를 양도해야 한다. 공시지가 비율이 2배이므로 양도지 용적량 2가 양수지 용적량 1로 환산되는 구조다. 여기서 공시지가는 <strong>가격을 바로 정하는 값이 아니라 교환해야 할 물량을 바꾸는 기준</strong>이라는 점이 중요하다.</p>
+
+    <p class="calc-step"><span class="step-no">02</span><strong>양도지의 단위 용적가치는 ‘미실현 수익의 차이’로 계산한다</strong></p>
+    <div class="math-note">
+      <div class="eq">단위 용적가치 <b>S<sub>w</sub> = (T<sub>vw</sub> − L<sub>vw</sub>) ÷ S<sub>v</sub></b></div>
+      <div class="eq-note">T<sub>vw</sub>: 양도지가 조례상 용적률을 모두 적용해 개발했을 때의 수익 현재가치 · L<sub>vw</sub>: 실제 제한된 용적률로 개발했을 때의 수익 현재가치 · S<sub>v</sub>: 양도 가능한 용적량. 두 현재가치의 차이를 이양 가능한 물량으로 나눠 1㎡당 가치를 구한다.</div>
+    </div>
+    <p>이 단계는 토지가격 자체보다 <strong>규제로 인해 실현하지 못한 개발사업의 경제가치</strong>를 보려는 장치다. 그래서 용도, 분양·임대수입, 공사비와 금융비, 개발기간 같은 가정이 들어간다. 공시지가만으로는 이 부분을 설명할 수 없고, 반대로 수익가치만 쓰면 가정에 따른 편차가 커지는 이유도 여기에 있다.</p>
+
+    <p class="calc-step"><span class="step-no">03</span><strong>거래금액은 교환비율과 단위가치를 결합해 산출한다</strong></p>
+    <div class="math-note">
+      <div class="eq">양도할 용적의 가치 <b>S<sub>tw</sub> = (R<sub>p</sub> ÷ S<sub>p</sub>) × R<sub>v</sub> × S<sub>w</sub></b></div>
+      <div class="eq-note">R<sub>p</sub>: 양수지 평균 개별공시지가 · R<sub>v</sub>: 양수지가 매입하고자 하는 용적량 · S<sub>w</sub>: 양도지의 단위 용적가치. 검토안 예시에서는 양도 필요 물량 4,000㎡와 단위가치 ㎡당 450만원을 결합해 총 180억원을 계산한다.</div>
+    </div>
+    <p>이 표준산식은 <strong>교환 물량과 거래가격을 분리</strong>한다. 첫 번째 식은 ‘양수지 2,000㎡를 얻기 위해 양도지는 얼마를 내놓아야 하는가’를, 두 번째는 ‘양도지 1㎡의 경제가치는 얼마인가’를, 세 번째는 ‘그 결과 거래금액이 얼마인가’를 다룬다. 개발수익의 가정과 보정계수를 어떻게 공개·검증할지는 여전히 별도 쟁점이다.</p>
+
+    <div class="valuation-grid">
+      <section class="valuation-card red">
+        <span class="label">STANDARD FORMULA · PROPOSAL</span>
+        <strong>표준산식: 예측 가능한 출발점</strong>
+        <p>개별공시지가와 보정계수로 교환물량을, 미실현 용적의 수익가치로 단위가치를 계산한다. 같은 기준으로 예측값을 제시한다는 장점이 있지만, 개별 사업의 수익성 차이를 완전히 담기는 어렵다.</p>
+      </section>
+      <section class="valuation-card red">
+        <span class="label">APPRAISAL · PROPOSAL</span>
+        <strong>감정평가: 표준산식과 함께 비교할 검증값</strong>
+        <p>검토안은 미실현 용적을 개발했을 경우와 현 상태의 감정평가 차이를 표준산식과 함께 비교하고, 당사자 합의와 서울시 중재로 실제 가격을 정하는 방안을 제시한다.</p>
+      </section>
+    </div>
+
+    <h3>양수지의 허용 범위</h3>
+    <p>서울형 검토안은 용적이양을 상한용적률 범위 안에서 운용하는 틀을 제시한다. 일반상업지역은 최대 1,300%를 예시로 들되, 실제 허용량은 해당 부지의 법정 상한, 조례상 기준, 지구단위계획·정비계획, 그리고 교통·경관·기반시설 수용능력을 함께 통과해야 한다. 즉 양수지 사업자가 양도지 물량만큼 자동으로 더 지을 수 있는 것이 아니다. 도시계획위원회 심의를 통한 예외 가능성도 검토됐지만, 이는 상위법 해석과 입법 정비가 필요한 <strong>제안 단계</strong>다.</p>
+
+    <div class="keybox">
+      <h3>거래는 민간 합의로 하되, 정보와 기록은 공적으로 관리한다</h3>
+      <p>검토안은 도입 초기에는 사업 특성에 따라 당사자 간 자율거래를 허용하되, 표준산식과 감정평가를 비교해 합의하고 서울시가 중재하는 방식을 제시했다. 장기적으로는 양도·양수지와 용적량을 공시하고, 사업정보 제공·매칭·가치평가·거래내용 공시를 맡는 전문 중개기구를 두는 방안도 담았다. 이는 거래를 공공이 직접 가격결정하는 모델이라기보다, <strong>정보 비대칭과 이중 사용을 줄이는 관리 인프라</strong>에 가깝다.</p>
+    </div>
+
+    <h2 id="sites">풍납토성·부산 경사지와 선도사업의 현재</h2>
+    <p>후보지는 ‘개발이 어려운 곳’이라는 이유만으로 선정될 수 없다. 공익상 보전 필요가 뚜렷하고, 실제로 개발을 억제하는 규제가 있으며, 반대편에 추가 밀도를 감당할 양수지가 있어야 한다. 이 세 조건을 모두 충족하는지를 따져야 한다.</p>
+
+    <section class="site-story">
+      <span class="label">SEOUL · SENDING-AREA CANDIDATE</span>
+      <h3>풍납토성 인근: 보전의 논리는 강하지만, 용적이양제가 보상의 대체재는 아니다</h3>
+      <p>풍납토성 일대는 문화유산 보전과 재산권 제약이 장기간 충돌해 온 곳으로, 서울시가 초기 양도지 후보로 언급한 이유가 분명하다. 용적이양제는 개발을 낮게 유지하는 대가를 다른 개발지의 추가 용적과 연결하는 보완 수단이 될 수 있다.</p>
+      <p><strong>다만 한계도 명확하다.</strong> 특별법상 보전·지원, 매입·보상, 정비와 이주 문제를 용적이양제 하나로 대체할 수는 없다. 이양 가능한 물량·대금이 토지주별 손실을 충분히 보전할지도 별도 검증이 필요하다. 풍납은 ‘모든 규제 토지에 적용할 모델’보다, 보전·주민지원·양수지 공공기여를 묶어 검증할 수 있는 제한적 실험지에 가깝다.</p>
+    </section>
+
+    <section class="site-story">
+      <span class="label">BUSAN · POLICY DISCUSSION STAGE</span>
+      <h3>부산 경사지: 용적이양제는 재생 패키지의 한 조각일 뿐이다</h3>
+      <p>부산의 산복도로·경사지에는 경관, 급경사, 접근성, 노후 주택, 소방과 생활 인프라 문제가 겹쳐 있다. 2026년 도시건축포럼에서 경사지 보전과 개발을 연결하는 용적이양제 논의가 등장한 것은 의미가 있지만, 시행 조례나 확정 선도사업이 만들어졌다는 뜻은 아니다.</p>
+      <p>경사 때문에 사업성이 낮다는 사실과 공익상 개발을 제한해야 한다는 사실은 다르다. 따라서 양도지로 검토하려면 보전 목적을 먼저 특정하고, 양수지의 교통·하수·학교·경관 수용능력을 확인해야 한다. 거래대금도 외부 토지주의 이익으로 끝나지 않고 골목 안전·접근성·주거 정비에 환류될 때 설득력이 생긴다.</p>
+    </section>
+
+    <div class="status-box">
+      <span class="status">PILOT · WHAT IS CONFIRMED</span>
+      <p>서울의 ‘선도사업’은 후보지역을 찾고, 양도·양수지역 매칭, 용적가치 산정, 합의조정과 운영기준을 설계하기 위한 사업화 용역으로 추진됐다. 다만 현재까지 실제 이양이 이루어진 선도사업이나 1호 대상지의 공식 고시는 확인되지 않는다. 풍납토성·북촌 등은 검토 후보로 거론됐을 뿐, 확정된 양도지라고 볼 수 없다.</p>
+    </div>
+
+    <h2 id="limits">한계와 시사점: 거래를 열기 전에 정할 것들</h2>
+    <p>용적이양제의 난점은 아이디어가 아니라 집행이다. 한국형 모델은 네 가지 질문에 답하지 못하면 작은 선도사업도 금융·인허가·주민 수용성에서 멈출 수 있다.</p>
+
+    <div class="issue-grid">
+      <section class="issue"><strong>권리관계</strong><span>누가 양도에 동의해야 하는가. 공동소유자, 담보권자, 임차인, 정비사업 권리자가 얽힌 필지에서 이양 뒤의 개발제한을 제3자에게도 대항할 수 있는지 명확해야 한다.</span></section>
+      <section class="issue"><strong>가치와 세금</strong><span>공시지가 기반 산식과 감정평가가 다를 때 무엇을 기준으로 할지, 거래대금의 과세자산·과세시점과 양수인의 원가 처리를 어떻게 할지 정해야 한다.</span></section>
+      <section class="issue"><strong>양수지의 외부효과</strong><span>보존의 편익이 양도지에 집중되는 동안, 교통 혼잡·일조·경관 부담은 양수지 주민이 질 수 있다. 기반시설 비용과 공공기여를 허가 조건으로 연결해야 한다.</span></section>
+      <section class="issue"><strong>시장과 공감대</strong><span>양도지는 많아도 양수지 수요가 없으면 가격이 형성되지 않는다. 반대로 인기 역세권에 수요가 몰리면 토지가격 상승과 특혜 논란이 커진다. 주민에게는 보전의 목적과 양수지의 반대급부가 함께 보여야 한다.</span></section>
+    </div>
+
+    <h3>시사점: 제도의 도입 여부보다 검증 순서가 먼저다</h3>
+    <p>용적이양제는 보전 때문에 발생한 손실을 오직 현금보상으로만 다루기 어려운 도시에서 검토할 수 있는 선택지다. 그렇다고 곧바로 넓은 개발권 시장을 여는 방식이 답은 아니다. 우선 보전 목적이 뚜렷한 양도지와 기반시설 여유가 검증된 양수지를 연결하고, 이해관계가 비교적 단순한 한두 건에서 용적량 산정·가격 공개·권리 기록·세무 처리·주민 환류를 검증하는 접근이 현실적이다.</p>
+    <p>특히 현재 서울형은 제도 시행 이전의 법제 협의 단계에서 멈춰 있다. 따라서 ‘용적이양제가 필요하다’는 당위와 ‘조례만으로 실제 거래를 열 수 있는가’는 분리해 판단해야 한다. 성패의 기준도 거래액이 아니라, <strong>보전은 실제로 유지되고 추가 밀도는 도시가 감당할 수 있는가</strong>여야 한다.</p>
+
+    <div class="sources">
+      <h3>참고자료</h3>
+      <p>서울형의 산정·운영 내용은 2025년 검토안이며 현행 제도와 구분해 읽어야 한다. 아래 자료 중 컨퍼런스 자료·용역자료는 제안 또는 검토안이지 법령·공식 고시가 아니다.</p>
+      <ul>
+        <li>사용자 제공, <em>서울시 용적이양제 컨퍼런스 내용</em>, 2025. 서울형의 양도·양수지 기준, 공시지가 기반 교환계수, 감정평가 병행, 법리·조세 쟁점에 관한 발표자료.</li>
+        <li>서울특별시, <a href="https://mediahub.seoul.go.kr/archives/2013510">「서울시, 지속가능한 도시 미래 열어줄 ‘용적이양제’ 국내 첫 도입」</a>, 2025.2; 뉴스1, <a href="https://www.news1.kr/realestate/general/5895578">「용적률 사고파는 서울시 '용적 결합 관리제'」</a>, 2025.8. 서울형 도입 구상과 1대N 결합관리 실행모델 설명.</li>
+        <li>서울특별시의회, <a href="https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0067623.pdf?time=20260420134031">「서울형 용적이양 선도사업 추진방안 마련」</a>, 2025~26 공개 예산·업무자료; <a href="https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069742.pdf?time=20260625153552">제333회 시의회 정례회 자료</a>. 선도지역 후보 발굴, 매칭·가치산정·운영기준 마련의 추진 상태 확인.</li>
+        <li>서울특별시의회, <a href="https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070137.pdf?time=20260624083922">「법령·제도개선 건의사항」</a>; <a href="https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071330.pdf?time=20260419043012">용적이양제 도입 관련 검토자료</a>. 국토계획법 개정 건의, 국토교통부와의 협의 중단 상태 등 제도 현황 확인.</li>
+        <li>김지엽·송시강·남진, <a href="https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001749696">「용적이양제 도입을 위한 법적 타당성과 법리구성」</a>, 『국토계획』 48권 1호, 2013; 이인성·배재흠, 「용적이양제도를 위한 용적거래방식의 적용가능성 검토」, 『한국도시설계학회지』 14권 3호, 2013. 국내 선행연구.</li>
+        <li>NYC Landmarks Preservation Commission, <a href="https://www.nyc.gov/site/lpc/applications/tdr-resources.page">TDR Resources</a>; NYC Department of City Planning, <a href="https://zr.planning.nyc.gov/article-viii/chapter-1/81-632">Zoning Resolution §81-632</a>. 뉴욕 랜드마크·특별지구 TDR의 범위와 심사 조건.</li>
+        <li>일본 국토교통성, <a href="https://www.mlit.go.jp/toshi/city/sigaiti/content/001375513.pdf">「特例容積率適用地区 制度概要」</a>. 특례용적률 적용지구의 지정·권리자 합의·총량관리 구조.</li>
+        <li>San Francisco Planning, <a href="https://generalplan.sfplanning.org/Central_SoMa.htm">Central SoMa Plan</a>; <a href="https://default.sfplanning.org/meetingarchive/planning_dept/sf-planning.org/index.aspx-page%3D1154.html">Old Mint Planning Code Amendment</a>. 역사자원 TDR의 대상·보전 목적과 Old Mint의 이전 허용 규정.</li>
+        <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260517&amp;lsiSeq=285675">「풍납토성 보존 및 관리에 관한 특별법」</a>; 부산광역시 주최 <a href="https://www.sasang.go.kr/board/view.sasang?boardId=BBS_0000330&amp;dataSid=558703&amp;menuCd=DOM_000000113015002000&amp;startPage=1">제55차 열린부산·도시건축포럼</a> 자료. 풍납 보전 체계와 부산 경사지 논의의 현재 위치 확인.</li>
+        <li>한국감정원 블로그, <a href="https://m.blog.naver.com/kabblog/70145658896">2012년 용적이양제 선행 논의 아카이브</a>. 역사적 맥락 참고용.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<footer class="article-foot">
+  <a class="foot-back" href="index.html">← 아카이브로 돌아가기</a>
+  <nav class="pager" aria-label="이전/다음 글">
+    <a class="prev disabled" href="#"><span class="pg-dir">← Research</span><span class="pg-title">—</span></a>
+    <a class="next disabled" href="#"><span class="pg-dir">다음 →</span><span class="pg-title">—</span></a>
+  </nav>
+</footer>
+<script src="https://srcplus.vercel.app/assets_report.js"></script>
+</body>
+</html>
