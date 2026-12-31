@@ -1,0 +1,801 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>SRC Plus</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e9f20b7-adf3-8052-8d3d-e6c7c7e06a60" class="page sans"><header><h1 class="page-title" dir="auto">SRC Plus</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3e9f20b7-adf3-80e7-8504-ea08461f25cc" class="" dir="auto">부동산 조각투자, 다 어디로 갔나?</h1><h3 id="3e9f20b7-adf3-8097-b10f-f99a5ce9d783" class="" dir="auto">샌드박스에서 출발한 ‘부동산 조각투자’, 제도권으로 안착하기까지</h3><p id="3e9f20b7-adf3-801d-98e2-fa95e2a8021b" class="" dir="auto">커피 한 잔 가격으로 건물에 투자하고, 임대수익과 매각차익을 나눠 받는다. 부동산 조각투자는 개인이 접근하기 어려웠던 상업용 부동산 투자의 문턱을 낮추며 등장했다. 카사, 소유, 펀블과 같은 플랫폼은 전액이 아닌 소액 지분으로도 고가의 건물 투자에 참여할 수 있는 기회를 제공했다. </p><p id="3f6f20b7-adf3-80ab-820b-ce797cc0dbdf" class="" dir="auto">최근 부동산 조각투자 시장의 제도화가 본격화되면서 기존 플랫폼의 사업구조에도 변화가 나타나고 있다. 부동산 조각투자 상품은 일반적으로 부동산을 신탁한 후 발행하는 <strong>비금전신탁 수익증권</strong>에 해당한다. 과거에는 <strong>금융규제 샌드박스</strong>를 통해 발행과 유통에 관한 규제 특례를 적용받아, 카사·펀블·소유 등 초기 플랫폼 사업자들이 <strong>수익증권 발행 주선부터 자체 유통시장 운영까지</strong> 수행할 수 있었다. 그러나 <strong>제도화 이후</strong>에는 <strong>발행·유통 분리 원칙</strong>이 적용되면서 수익증권 투자중개업 인가를 받은 발행 플랫폼은 상품의 발행과 투자자 모집을 담당하고, 유통은 별도의 장외거래소 인가를 받은 사업자가 담당하는 구조로 전환되고 있다.</p><p id="3e9f20b7-adf3-8093-9a63-c7d174a6d7fc" class="" dir="auto">이러한 제도 변화에 따라 초기 플랫폼들의 대응도 서로 다른 양상을 보이고 있다. <strong>카사</strong>는 2026년 8월 자체 서비스를 종료하고 <strong>장외거래소 인가</strong>를 위해 KDX 컨소시엄에 지분출자 방식으로 참여하며 제도권 <strong>유통시장</strong>에 간접적으로 참여하는 방향을 선택했다. 반면 <strong>펀블</strong>은 인가 취득에 실패한 이후 서비스를 중단하고 <strong>파산 절차</strong>에 들어갔다. 소유의 운영사인 <strong>루센트블록</strong>은 <strong>장외거래소 추가 인가</strong>를 통한 시장 진입을 추진하고 있다. 이처럼 제도화 과정에서 기존 사업자들은 사업 철수, 컨소시엄 참여, 독자적인 인가 도전 등 서로 다른 경로를 선택하고 있다. </p><p id="3e9f20b7-adf3-80d8-b28e-f032d4ebea36" class="" dir="auto">이 변화를 이해하려면 조각투자가 어떤 권리를 사고파는 상품인지, 샌드박스가 어떤 영업을 허용했는지, 정식 인가에서는 무엇을 요구했는지 살펴볼 필요가 있다.</p><h2 id="3e9f20b7-adf3-803a-9483-f465787e31a4" class="" dir="auto">핵심요약</h2><h2 id="3e9f20b7-adf3-806a-99f3-d3f8c2b6a73d" class="" dir="auto">목차</h2><ol type="1" id="3e9f20b7-adf3-80b9-a32b-ee71ee6bffc4" class="numbered-list" start="1" dir="auto"><li>부동산 조각투자란?</li></ol><ol type="1" id="3e9f20b7-adf3-8007-a07e-fab9b09d6b37" class="numbered-list" start="2" dir="auto"><li>제도적 변화</li></ol><ol type="1" id="3e9f20b7-adf3-8024-bf79-d3ef8e24b0ab" class="numbered-list" start="3" dir="auto"><li>플랫폼 현황</li></ol><ol type="1" id="3e9f20b7-adf3-80ea-8613-f01e6b507e97" class="numbered-list" start="4" dir="auto"><li>시사점</li></ol><hr id="3e9f20b7-adf3-8041-96e2-ec23ede9e75a" dir="auto"/><h2 id="3e9f20b7-adf3-80a5-ba5d-d046e5a870f5" class="" dir="auto">1. 부동산 조각투자란?</h2><h3 id="3e9f20b7-adf3-8005-a59d-e59347c8db19" class="" dir="auto">건물에서 나오는 수익을 나누어 갖는 투자</h3><p id="3e9f20b7-adf3-8098-b037-c2ebff19328b" class="" dir="auto">부동산 조각투자는 부동산을 기초로 만들어진 투자상품을 여러 투자자가 나누어 매입하는 방식이다. 투자자가 보유하는 것은 통상 개별적으로 등기된 건물 지분이 아니라, 상품의 계약과 구조에 따라 임대수익과 처분대금 등을 분배받을 권리이다. 투자자들은 투자지분에 비례하여 부동산 임대 수익 및 매각 수익을 수취할 수 있고, 유통 플랫폼 내 유동화 수익증권 거래를 통해 매매차익을 획득할 수 있다. </p><p id="3f6f20b7-adf3-80e7-896b-d5086283745e" class="" dir="auto">따라서 투자자가 얻을 수 있는 수익 구조는 아래과 같다. 보유 중 분배금을 받았더라도 수익증권 가격이나 최종 부동산 매각가격이 하락하면 전체 투자수익은 손실이 될 수 있으므로 분배수익과 원금 회수는 함께 검토해야 한다. </p><table id="3e9f20b7-adf3-8087-9706-fb6eeb82f8e5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-8067-90ec-fe4dd566f1b3" dir="ltr"><th id="HbD@" class="simple-table-header-color simple-table-header">구분</th><th id=":DDl" class="simple-table-header-color simple-table-header" style="width:396px">수익·회수 방식</th></tr></thead><tbody><tr id="3e9f20b7-adf3-80c3-9a78-e3cc87f6733c" dir="ltr"><td id="HbD@" class="">보유 중 분배금</td><td id=":DDl" class="" style="width:396px">임대료 등에서 비용을 제외한 금액을 분배</td></tr><tr id="3e9f20b7-adf3-80d4-8923-e1aae6a37732" dir="ltr"><td id="HbD@" class="">수익증권 매도</td><td id=":DDl" class="" style="width:396px">보유한 증권을 다른 투자자에게 판매</td></tr><tr id="3e9f20b7-adf3-802e-a6e1-de73178425e1" dir="ltr"><td id="HbD@" class="">부동산 매각 후 정산</td><td id=":DDl" class="" style="width:396px">부동산 처분대금에서 비용 등을 정산한 뒤 배분</td></tr></tbody></table><p id="3f6f20b7-adf3-8051-9d13-f98c2941fda3" class="" dir="auto">기존에도 개인투자자는 부동산펀드와 리츠를 통해 부동산에 간접투자할 수 있었으나, 사모 부동산펀드는 높은 최소 투자금액과 투자자 자격 요건으로 일반 개인의 참여가 제한적이었다. 공모 부동산펀드는 일반 개인도 투자할 수 있지만 상품 공급과 중도 환매 등에 제약이 존재한다. 리츠의 경우 소액투자가 가능하나, 다수의 부동산으로 구성된 포트폴리오에 투자하는 경우가 많아 투자자가 원하는 개별 부동산을 선택하기 어렵다는 한계가 있다. 반면 <strong>부동산 조각투자</strong>는 개별 부동산을 소액으로 선택하여 투자할 수 있어 일반 개인투자자의 접근이 제한적이었던 상업용 부동산 시장의 진입장벽을 낮추고, 투자 선택의 폭을 확대시켜주었다.</p><p id="3e9f20b7-adf3-8059-9b67-de5aaa78eac8" class="" dir="auto">
+</p><h2 id="3e9f20b7-adf3-80b5-91d1-eddbfceb8b86" class="" dir="auto">2. 제도적 변화: 샌드박스에서 정식 인가로</h2><h3 id="3e9f20b7-adf3-80c7-9baa-e5d0c0058be9" class="" dir="auto">기존 샌드박스의 허용 범위</h3><p id="3e9f20b7-adf3-8073-a7c7-ce229af8ce1d" class="" dir="auto">돈이 아닌 건물 같은 자산을 맡기는 것을 비금전신탁이라고 한다. </p><p id="3e9f20b7-adf3-8022-9082-e0633066c32e" class="" dir="auto">부동산 조각투자상품은 법적 형식이 비금전신탁 수익증권임에 따라 투자자 모집 및 유통 채널 운영을 위해서는 자본시장법상 투자중개업 인가, 거래소 허가 등을 받아야 한다. 또한 현행법상 발행·유통 겸업 금지 원칙에 따라 발행사가 별도로 유통시장을 열 수 없기 때문에 대부분의 조각투자플랫폼 기업은 발행만 가능하고, 유통은 불가했다. 그러나 <strong>비금전신탁수익증권</strong>의경우 금융혁신법에 따라 지정된 사업자의 경우 금<strong>융규제 샌드박스를 통해</strong> 한시적으로 시범사업이 허용되었다. 이를 통해 플랫폼은 상품의 발행을 주선하고 투자자를 모집한 뒤, 플랫폼 내에서 투자자 간 거래까지 지원할 수 있었다.</p><p id="3f6f20b7-adf3-80b0-8381-c2cdbc3d74f0" class="" dir="auto">1) 발행: 건물주의 본인 소유 부동산 플랫폼 상장 요청 → 상장 시 매각금액 감정 → 부동산 소유권 신탁사 이전 → 부동산 조각투자 플랫폼 기업의 투자 공모 → 신탁사의 공모대금 수취 및 투자자에게 유동화 수익증권 발행 → 부동산 가격 변동 및 임대수익에 따라 투자자의 매매차익, 배당 및 매각수익 수취</p><p id="3f6f20b7-adf3-80f9-95d5-f33ed8c13294" class="" dir="auto">2) 유통: 발행과 유통을 겸업할 경우 시세조작과 투자금 손실 위험이 있어 금융위원회가 요구한 투자자 보호 조건 이행 필요(투자설명자료와 광고의 기준·절차를 마련하고 약관·계약서 교부, 투자자 예치금은 외부 금융기관에 별도 예치·신탁하고 도산 시에도 투자자에게 반환, 물적 설비 및 전문인력 확보 등)</p><p id="3f6f20b7-adf3-807d-861b-e8df70902f4b" class="" dir="auto"><br/>*현재 국내 자본시장법상 증권의 종류는 6가지이며, 정형적 증권 4가지와 비정형적 증권인 신종증권 2가지로 구성된다. </p><p id="3f6f20b7-adf3-805b-8419-fb0ce6561276" class="" dir="auto">[정형적 증권] 법적 구조와 권리 관계가 명확하게 정립된 증권</p><ul id="3f6f20b7-adf3-804d-b998-c41ab83430b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>지분증권 (주식):</strong> 회사의 소유 지분을 나타내는 증권입니다. 주주로서 기업의 이익을 배당받을 권리(배당청구권)와 주주총회에서 의결권을 행사할 권리를 가집니다.</li></ul><ul id="3f6f20b7-adf3-80b1-985a-ec309da8411e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>채무증권 (채권):</strong> 발행 주체(국가, 공공기관, 기업 등)가 자금을 조달하기 위해 발행하는 채무 증서입니다. 만기일과 이자율이 정해져 있어 정기적인 이자 수익을 얻을 수 있습니다.</li></ul><ul id="3f6f20b7-adf3-8059-8bef-f6b1b17aeac3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>수익증권:</strong> 신탁 재산에 대한 수익권을 표시하는 증권입니다. 주로 펀드(투자신탁)에 투자했을 때 투자자가 받는 증권이 이에 해당합니다.</li></ul><ul id="3f6f20b7-adf3-8055-acfa-dcf7048accc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>파생결합증권:</strong> 기초자산(주가, 원자재, 환율 등)의 가격 변동에 연동되어 수익률이 결정되는 증권입니다. 대표적으로 <strong>ELS(주가연계증권)</strong>나 <strong>DLS(파생결합증권)</strong>가 있습니다.</li></ul><p id="3f6f20b7-adf3-80e0-b25a-e781f4c7bf37" class="" dir="auto">[비정형적 증권] 기존의 주식이나 채권처럼 권리 내용이 정형화되어 있지 않은 비정형 증권(신종증권)</p><p id="3f6f20b7-adf3-80a6-b8d1-c5111d411b5d" class="" dir="auto"><strong>투자계약증권: </strong>2인 이상의 투자자가 공동 사업에 돈을 대고, 내가 직접 사업을 하는 게 아니라 <strong>타인이 수행한 사업 결과에 따라 손익을 배분받는 계약상의 권리(</strong>미술품 조각투자, 한우 조각투자)</p><p id="3f6f20b7-adf3-806c-9b47-fe11c7a017af" class="" dir="auto"><strong>비금전신탁 수익증권: </strong>돈이 아닌 <strong>부동산, 음원 저작권, 특허권 같은 비금전 재산</strong>을 신탁회사에 맡기고, 거기서 나오는 임대료나 저작권료 등의 <strong>수익을 쪼개서 받을 수 있는 권리(</strong>부동산 빌딩 조각투자, 음원 저작권 조각투자)</p><h3 id="3e9f20b7-adf3-8028-b739-c6df200c95d6" class="" dir="auto">제도화 이후에는 발행과 유통을 구분</h3><p id="3e9f20b7-adf3-8077-b136-efbe833c1472" class="" dir="auto">2025년 발행을 주선하는 ‘수익증권 투자중개업’과 유통시장을 운영하는 ‘수익증권 장외거래중개업’ 인가가 신설되면서, 기존 플랫폼은 발행과 유통 중 주력 업무를 선택해 인가를 받아야 했다. 자신이 발행을 주선한 상품을 거래시키면서 시장 운영자로서 그 상품에 유리한 조건을 제공할 수 있는 이해상충을 줄이려는 취지이다. </p><table id="3e9f20b7-adf3-80ce-97da-f4f8124494d2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-8077-8fdf-f35409c69826" dir="ltr"><th id="NwRU" class="simple-table-header-color simple-table-header">지정</th><th id="@\yP" class="simple-table-header-color simple-table-header">발행 증권업 스몰라이센스</th><th id="}a;|" class="simple-table-header-color simple-table-header">유통장외거래소</th></tr></thead><tbody><tr id="3f6f20b7-adf3-8065-8972-eb289976fdcc" dir="ltr"><td id="NwRU" class="">성격</td><td id="@\yP" class="">발행</td><td id="}a;|" class="">유통</td></tr><tr id="3e9f20b7-adf3-807c-8a84-e234c89c839e" dir="ltr"><td id="NwRU" class="">인가 단위</td><td id="@\yP" class="">수익증권 투자중개업</td><td id="}a;|" class="">수익증권 장외거래중개업</td></tr><tr id="3e9f20b7-adf3-8017-a68c-d10eb6438c3d" dir="ltr"><td id="NwRU" class="">자본요건</td><td id="@\yP" class="">10억 원</td><td id="}a;|" class="">60억 원</td></tr><tr id="3e9f20b7-adf3-8068-bd73-ed5617684f1f" dir="ltr"><td id="NwRU" class="">인력요건</td><td id="@\yP" class="">전산전문인력 2명 등</td><td id="}a;|" class="">전산전문인력 8명, 매매체결전문인력 1명 등</td></tr><tr id="3e9f20b7-adf3-80d5-87cf-fdb48d9ed3f0" dir="ltr"><td id="NwRU" class="">주요 역량</td><td id="@\yP" class="">자산 발굴, 가치평가, 상품 구성, 투자자 모집</td><td id="}a;|" class="">주문처리, 거래체결, 결제연동, 시장감시</td></tr><tr id="3e9f20b7-adf3-80c8-8d74-eb461b4fd2ce" dir="ltr"><td id="NwRU" class="">경쟁력</td><td id="@\yP" class=""><strong>기초자산별 전문성·신뢰성</strong></td><td id="}a;|" class=""><strong>안정적 주문처리·거래체결·결제연동 및 불공정거래예방 등</strong></td></tr><tr id="3f6f20b7-adf3-805d-affa-d2adc2346fc3" dir="ltr"><td id="NwRU" class="">기존 플랫폼이 수취하던 수수료</td><td id="@\yP" class="">공모액의 1.3%<br/>배당시 배당액의 2.0%<br/>매각시 매각차익의 7.0%</td><td id="}a;|" class="">거래금액의 0.2%</td></tr></tbody></table><ul id="3e9f20b7-adf3-8033-bb6b-f148ebf8ac3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>수익증권 투자중개업:</strong> 상품의 발행 주선과 투자자 모집 등을 담당하는 인가</li></ul><ul id="3e9f20b7-adf3-808d-beb8-ce8e6185c469" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>수익증권 장외거래중개업:</strong> 여러 투자자의 거래를 연결하는 장외거래소 운영을 위한 인가</li></ul><p id="3e9f20b7-adf3-80bb-9ec0-e173bb9b51f1" class="" dir="auto">
+</p><hr id="3e9f20b7-adf3-80a0-a607-cdab143d9a68" dir="auto"/><h2 id="3e9f20b7-adf3-80e6-b441-da9b70725ab4" class="" dir="auto">3. 플랫폼 현황: 종료, 간접 참여, 독자 인가</h2><h3 id="3e9f20b7-adf3-80d4-bc43-df1a8cf24a15" class="" dir="auto">같은 출발점에서 서로 다른 경로로</h3><table id="3e9f20b7-adf3-8092-a93a-cd3b001fb59b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-805d-89b4-e07bd5c35d5c" dir="ltr"><th id=":Fh[" class="simple-table-header-color simple-table-header">구분</th><th id="R@HK" class="simple-table-header-color simple-table-header" style="width:435px">현황</th></tr></thead><tbody><tr id="3e9f20b7-adf3-8011-9452-ef1ac7cdd886" dir="ltr"><td id=":Fh[" class=""><strong>카사·카사코리아</strong></td><td id="R@HK" class="" style="width:435px">2026년 8월 10일 자체 서비스 종료. KDX 지분출자 참여</td></tr><tr id="3e9f20b7-adf3-803b-b114-f5ae4ebd1ad5" dir="ltr"><td id=":Fh[" class=""><strong>펀블·펀드블록글로벌</strong></td><td id="R@HK" class="" style="width:435px">2026년 5월 서비스 종료, 7월 3일 운영사 파산 선고 보도</td></tr><tr id="3e9f20b7-adf3-8074-8144-c0897f577af3" dir="ltr"><td id=":Fh[" class=""><strong>소유·루센트블록</strong></td><td id="R@HK" class="" style="width:435px">발행 측 인가 신청을 철회하고 장외거래소 인가에 도전. <br/>2026년 2월 예비인가 대상 미선정, 8월 추가 인가 요청</td></tr></tbody></table><p id="3e9f20b7-adf3-8066-b525-c346ee590a5d" class="" dir="auto">자료: <a href="https://www.fsc.go.kr/no010101/86295">금융위원회</a>, <a href="https://v.daum.net/v/20260811114137486">카사</a>, <a href="https://bizhankook.com/articles/139232.html">펀블</a>, <a href="https://www.etnews.com/20260812000394">루센트블록</a></p><p id="3f6f20b7-adf3-8075-8096-d0548f4f0fb0" class="" dir="auto"><strong>기존 샌드박스 사업자</strong>는 발행업무와 유통업무를 겸영하고 있으나, 향후 <strong>발행-유통 분리 원칙</strong>에 따라 발행과 유통 중 <strong>하나의 업무를 선택</strong>하여 <strong>인가를 신청</strong>하여야 했고, 25년 6월월 발행 스몰라이센스가 신설된 이후 부동산<strong> 조각투자 샌드박스 사업자</strong>는<strong> 모두 발행 인가를 신청하였다. </strong>그러나 카사는 발행 인가를 받지 못하고, 컨소시엄을 통해 장외거래중개업 인가에 간접적으로 참여하였다. 루센트블록은 발행 인가신청을 철회하고, 장외거래소 인가로 변경하였으나 인가에 실패하여 추가 요청 중인 상황이다.<br/></p><h3 id="3e9f20b7-adf3-8047-843d-d061e2883017" class="" dir="auto">카사: 자체 서비스는 종료하고, KDX 출자로 수익증권 장외거래중개업 인가 참여</h3><p id="3e9f20b7-adf3-80db-b16c-f153009f3de9" class="" dir="auto">카사는 2026년 8월 서비스를 종료했다. 혁신금융서비스 지정기간 종료 이후 수익증권 투자중개업 인가를 취득하지 못했기 때문이다. 다만 2025년 10월 카사코리아가 KDX에 지분출자하는 방식으로 장외거래소 인가에 간접 참여해 자체 서비스가 종료되기 전부터 컨소시엄 참여를 진행했다는 점이 확인된다. 따라서 카사의 행보는 자체 플랫폼 운영 종료와 KDX 출자를 통한 제도권 유통시장 간접 참여로 정리할 수 있다.</p><h3 id="3e9f20b7-adf3-805d-99f0-dbc301ddf031" class="" dir="auto">펀블: 서비스 종료 이후 공매 절차 진행</h3><p id="3e9f20b7-adf3-8078-b078-c1025da9dc94" class="" dir="auto">펀블은 2026년 5월 서비스를 종료했고, 운영사인 펀드블록글로벌은 지난 7월 파산 선고를 받은 것으로 보도됐다. 남은 신탁 부동산은 공매 절차를 통해 투자 수익자에게 처분 대금을 지급하고 수익증권을 말소할 예정이다.</p><h3 id="3e9f20b7-adf3-8051-a2f0-c3306cbfa808" class="" dir="auto">루센트블록: 장외거래소 인가 추가 요청 중</h3><p id="3e9f20b7-adf3-802c-b9b7-d4be65c79698" class="" dir="auto">소유를 운영하는 루센트블록은 발행 인가 신청을 철회하고 장외거래소 인가에 도전했지만 이번 심사에서는 선정되지 못해 추가 인가 요청 중인 상태이다.</p><hr id="3e9f20b7-adf3-8091-93f6-fb2297a58aa5" dir="auto"/><h2 id="3e9f20b7-adf3-8047-8f82-d22e1b8add6d" class="" dir="auto">4. 시사점: 제도화 이후에도 남는 과제</h2><h3 id="3e9f20b7-adf3-8048-b32e-c2cc1ea54c26" class="" dir="auto">샌드박스의 실효성</h3><p id="3e9f20b7-adf3-806a-bce7-d465e3d504da" class="" dir="auto">기존 부동산 조각투자 사업자들이 투자중개업 인가에 실패하여 발행 사업을 이어가지 못하고, 장외거래소 인가로 방향을 전환하는 모습은 샌드박스의 실효성을 돌아보게 한다. 금융당국은 발행 분야에서 기초자산에 대한 전문성과 시범사업 경험을 활용할 수 있다고 기대했지만, 실제로 그 경험이 정식 사업으로 이어지기 어려웠다. 특히 부동산 발굴·평가·상품 구성 과정에서 쌓은 역량과 장외거래소에 요구되는 주문처리·결제·시장감시 역량은 성격이 다르다. 샌드박스 지정이 정식 인가를 보장할 수는 없지만, 사업자가 축적한 경험을 활용할 수 있도록 전환 요건을 조기에 명확히 안내하고 준비기간과 협업 경로를 마련하는 것은 중요하다. 결국 샌드박스의 성과는 시범서비스의 출시뿐 아니라, 검증된 사업모델이 정식 인가와 지속 가능한 영업으로 얼마나 연결됐는지까지 살펴 평가해야 한다.</p><h3 id="3e9f20b7-adf3-8041-8637-e7a5e7648c8b" class="" dir="auto"><strong>유통시장 통합에 따른 유동성 개선 가능성과 과제</strong></h3><p id="3e9f20b7-adf3-8028-a732-c88b0b2fc929" class="" dir="auto">기존 부동산 조각투자는 플랫폼별로 발행과 유통이 이루어져 투자자와 거래량이 분산되는 구조적 한계가 있었다. 제도화 이후 별도의 장외거래소를 중심으로 유통시장이 통합될 경우, 서로 다른 플랫폼에서 발행된 수익증권의 매수·매도 주문이 집중되면서 거래 유동성이 개선되고 시장 수요를 반영한 거래가격 형성이 보다 원활해질 것으로 기대된다. 이는 투자자가 보유한 수익증권을 매도할 수 있는 기회를 확대하고, 신규 투자자의 시장 진입에도 긍정적으로 작용할 수 있다. 다만 부동산 조각투자는 개별 자산별로 거래가 이루어지는 특성상 거래 수요가 충분하지 않으면 유통시장이 마련되더라도 실제 거래 활성화로 이어지지 않을 수 있다. 따라서 제도권 유통시장 구축과 함께 양질의 기초자산 확보, 지속적인 신규 상품 공급, 투자자 기반 확대가 병행되어야 할 것이다.</p><h3 id="3e9f20b7-adf3-808a-810b-e1750d0d138b" class="" dir="auto"><strong>금융권 중심의 시장 재편과 핀테크 혁신의 지속 가능성</strong></h3><p id="3e9f20b7-adf3-80a1-a8f3-e29a026c4f44" class="" dir="auto">부동산 조각투자는 초기 핀테크 기업들이 금융규제 샌드박스를 활용해 개척한 시장이지만, 제도화 이후에는 기존 금융기관을 중심으로 시장 주도권이 재편되는 모습이다. 실제로 대신파이낸셜그룹은 2023년 카사코리아의 지분 90%를 인수하며 조각투자 시장에 진출했으며, 2026년 장외거래소 예비인가에서는 증권사와 기존 거래소 등이 주도하는 KDX와 NXT컨소시엄이 선정되었다. 반면 시장을 개척했던 일부 플랫폼은 정식 인가 취득에 실패하거나 사업을 중단하는 등 독자적인 영업을 지속하는 데 어려움을 겪고 있다. 이는 제도화 과정에서 요구되는 자본력과 금융 인프라, 내부통제 역량 등이 기존 금융기관에 상대적으로 유리하게 작용할 수 있음을 보여준다. 금융기관의 참여는 시장 안정성과 투자자 보호 측면에서 긍정적일 수 있으나, 혁신적인 사업모델을 발굴한 초기 기업들이 제도권 진입 과정에서 경쟁력을 잃고 기존 금융권의 새로운 수익사업으로 편입될 가능성도 존재한다. 따라서 제도화가 시장의 안정성 확보에 그치지 않고, 기존 금융기관과 혁신기업 간 공정한 경쟁 및 협업을 촉진하는 방향으로 이루어질 필요가 있다.</p><hr id="3e9f20b7-adf3-8084-bcba-f0615c509f5e" dir="auto"/><h2 id="3e9f20b7-adf3-80ce-bec7-e6e198224190" class="" dir="auto">결론</h2><p id="3e9f20b7-adf3-8038-94d8-c476ebb0c98c" class="" dir="auto">부동산 조각투자는 개인투자자의 상업용 부동산 투자 접근성을 높이며 새로운 투자시장을 열었으며, 제도화 과정에서 시장 구조 또한 변화하고 있다. 발행과 유통의 분리는 이해상충을 방지하고 투자자 보호를 강화하는 동시에, 분산되어 있던 거래 수요를 통합해 시장 유동성을 개선할 수 있다는 점에서 긍정적인 변화이다. 또한 금융기관의 참여 확대는 시장의 안정성과 신뢰도를 높이고, 조각투자 시장이 성장할 수 있는 기반을 마련할 것으로 기대된다. 다만 제도화 과정에서 초기 플랫폼 사업자들이 축적한 전문성과 혁신 역량이 지속적으로 활용될 수 있는 환경을 조성하는 것 역시 중요한 과제이다. 결국 부동산 조각투자 시장의 성공적인 제도화는 안정적인 유통시장 구축과 투자자 보호를 바탕으로, 기존 금융기관과 혁신기업이 각자의 강점을 발휘하며 지속 가능한 투자 생태계를 형성하는 데 달려 있을 것이다.</p><p id="3e9f20b7-adf3-80f3-b599-d59e231029dc" class="" dir="auto">
+</p><hr id="3e9f20b7-adf3-8013-98e9-e1793dd81fd0" dir="auto"/><h2 id="3e9f20b7-adf3-8059-b650-e03a0a3e19cf" class="" dir="auto">참고 자료</h2><h3 id="3e9f20b7-adf3-8058-a71b-ef3625e96979" class="" dir="auto">제도·정책</h3><table id="3e9f20b7-adf3-8036-b944-d9f7d87616cd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-80f5-aef0-c26e85c3b971" dir="ltr"><th id="pqp}" class="simple-table-header-color simple-table-header">출처</th></tr></thead><tbody><tr id="3e9f20b7-adf3-8035-8392-fb283ed3382d" dir="ltr"><td id="pqp}" class=""><a href="https://www.fsc.go.kr/po010106/83931">금융위원회, 조각투자 샌드박스 제도화 방안, 2025.02.03</a></td></tr><tr id="3e9f20b7-adf3-8063-be13-ea623b8607c6" dir="ltr"><td id="pqp}" class=""><a href="https://www.fsc.go.kr/no010101/85244">금융위원회, 조각투자 장외거래소 신규인가 운영방안, 2025.09.04</a></td></tr><tr id="3e9f20b7-adf3-80a3-a8e6-fc970afb2aab" dir="ltr"><td id="pqp}" class=""><a href="https://www.fsc.go.kr/no010101/86295">금융위원회, 수익증권 장외거래중개업 예비인가, 2026.02.13</a></td></tr><tr id="3e9f20b7-adf3-80b3-8559-ec9729ca4b1f" dir="ltr"><td id="pqp}" class=""><a href="https://www.fsc.go.kr/no010101/79386">금융위원회, 토큰증권 발행·유통 규율체계 정비방안, 2023.02.06</a></td></tr><tr id="3e9f20b7-adf3-80f7-ad89-f4a83efd8b7a" dir="ltr"><td id="pqp}" class=""><a href="https://www.fsc.go.kr/no010101/87650">금융위원회, 토큰증권 정책방향, 2026.09.04</a></td></tr></tbody></table><h3 id="3e9f20b7-adf3-80ce-801d-fda869e04c58" class="" dir="auto">연구·리포트</h3><table id="3e9f20b7-adf3-804b-b131-d28319a69054" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-80a3-a70c-f1a14aab5754" dir="ltr"><th id="EXke" class="simple-table-header-color simple-table-header">출처</th></tr></thead><tbody><tr id="3e9f20b7-adf3-8055-bf68-ec22a17fa993" dir="ltr"><td id="EXke" class="">삼일PwC경영연구원, 조각투자의 이해 및 STO시장 전망</td></tr></tbody></table><h3 id="3e9f20b7-adf3-8066-90ae-c7dcb6ff70d4" class="" dir="auto">플랫폼·시장 동향</h3><table id="3e9f20b7-adf3-8062-8d30-ca7e00eb44d2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9f20b7-adf3-80e8-9dfa-f44f04360668" dir="ltr"><th id="HV_e" class="simple-table-header-color simple-table-header">출처</th></tr></thead><tbody><tr id="3e9f20b7-adf3-8076-9f96-c884e787a1f2" dir="ltr"><td id="HV_e" class=""><a href="https://v.daum.net/v/20260811114137486">비즈한국, 카사 서비스 종료, 2026.08.11</a></td></tr><tr id="3e9f20b7-adf3-800b-8776-ea1d15225a85" dir="ltr"><td id="HV_e" class=""><a href="https://v.daum.net/v/20260918171804958">한국금융신문, KDX·넥스체인지 본인가 준비, 2026.09.18</a></td></tr><tr id="3e9f20b7-adf3-8096-affb-d404fb90d8aa" dir="ltr"><td id="HV_e" class=""><a href="https://bizhankook.com/articles/139232.html">비즈한국, 펀블 파산, 2026.07.07</a></td></tr><tr id="3e9f20b7-adf3-804a-8f76-c898c2527c97" dir="ltr"><td id="HV_e" class=""><a href="https://www.etnews.com/20260812000394">전자신문, 루센트블록 추가 인가 요청, 2026.08.12</a></td></tr></tbody></table><p id="3e9f20b7-adf3-808c-bbde-c788456e60a6" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
